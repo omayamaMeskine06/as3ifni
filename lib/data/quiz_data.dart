@@ -1,0 +1,126 @@
+import '../models/quiz_question.dart';
+
+const List<QuizQuestion> quizQuestions=[
+    QuizQuestion(
+        id: 1,
+        category: 'General First Aid',
+        difficulty: 'Beginner',
+        question: 'If someone is bleeding a lot, what do we need to do?',
+        options: [
+        'Wash it',
+        'Keep it still and supported',
+        'Wait for the bleeding to stop',
+        'Press on it hard',
+        ],
+        correctIndex: 3,
+    ),
+    QuizQuestion(
+        id: 2,
+        category: 'General First Aid',
+        difficulty: 'Beginner',
+        question: 'If you think someone has broken a bone, what should you do?',
+        options: [
+            'Keep the injury moving',
+            'Help keep it still and supported',
+            'Massage the area',
+            'Ask them to walk on it',
+        ],
+        correctIndex: 1,
+    ), 
+    QuizQuestion(
+    id: 3,
+    category: 'General First Aid',
+    difficulty: 'Beginner',
+    question: 'Which number reaches Civil Protection in Algeria?',
+    options: ['17', '14', '1548', '115'],
+    correctIndex: 1,
+  ),  
+    QuizQuestion(
+    id: 4,
+    category: 'General First Aid',
+    difficulty: 'Beginner',
+    question: 'Someone has a nosebleed. What is the best way to help?',
+    options: [
+      'Tilt their head back',
+      'Lean them forward and pinch the soft part of the nose',
+      'Lie them flat on their back with their head up',
+      'Push tissue deep into the nostril',
+    ],
+    correctIndex: 1,
+  ), 
+   QuizQuestion(
+    id: 5,
+    category: 'General First Aid',
+    difficulty: 'Beginner',
+    question: 'What is the best first step for a minor burn?',
+    options: [
+      'Put butter on it',
+      'Put toothpaste on it and spread it all over the burn',
+      'Put ice directly on it',
+      'Cool it under running cool water',
+      
+    ],
+    correctIndex: 3,
+  ),
+  QuizQuestion(
+    id: 6,
+    category: 'General First Aid',
+    difficulty: 'Intermediate',
+    question: 'Which of these can you use to press on a bleeding wound?',
+    options: ['Your hand', 'A clean cloth', 'A T-shirt', 'All of these'],
+    correctIndex: 3,
+  ),
+  QuizQuestion(
+    id: 7,
+    category: 'General First Aid',
+    difficulty: 'Intermediate',
+    question: 'How long should you keep pressing on a serious bleed?',
+    options: [
+      'Until you get tired',
+      'For 5 minutes only',
+      'Until help arrives',
+      'Until the blood looks dark',
+    ],
+    correctIndex: 2,
+  ),
+  QuizQuestion(
+    id: 8,
+    category: 'General First Aid',
+    difficulty: 'Intermediate',
+    question: 'If an object is stuck in a deep cut, what should you do?',
+    options: [
+      'Pull it out quickly and make sure nothing is in the cut',
+      'Leave it in and press firmly around it',
+      'Wash it out with running water',
+      'Ignore it and cover it up',
+    ],
+    correctIndex: 1,
+  ),
+  QuizQuestion(
+    id: 9,
+    category: 'General First Aid',
+    difficulty: 'Intermediate',
+    question: 'An unresponsive person is breathing. How should you position them?',
+    options: [
+      'Sitting upright and put their head up',
+      'Face down on their stomach',
+      'On their side with their head tilted back',
+      'Standing against a wall',
+    ],
+    correctIndex: 2,
+  ),
+    QuizQuestion(
+    id: 10,
+    category: 'General First Aid',
+    difficulty: 'Intermediate',
+    question: 'A choking person can still cough forcefully. What should you do?',
+    options: [
+      'Slap them on the back immediately',
+      'Encourage them to keep coughing',
+      'Give them water to drink',
+      'Press hard on their stomach',
+    ],
+    correctIndex: 1,
+  ),
+        
+];
