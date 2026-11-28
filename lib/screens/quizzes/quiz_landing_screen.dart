@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'quiz_colors.dart';
 import '../../data/quiz_categories.dart';
 import '../../models/quiz_category.dart';
+import '../../data/mastery_levels.dart';
 
 
 
@@ -98,6 +99,7 @@ class _ProgressCard extends StatelessWidget{
     const _ProgressCard({super.key,required this.percent});
     @override
     Widget build(BuildContext context){
+        final next = nextLevelName(percent);
         return Container(
             padding:const EdgeInsets.all(20),
             decoration:BoxDecoration(
@@ -150,7 +152,7 @@ class _ProgressCard extends StatelessWidget{
                             ),
                             SizedBox(height: 5),
                             Text(
-                            'Safety Explorer',
+                            levelName(percent),
                             style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 17,
@@ -159,7 +161,8 @@ class _ProgressCard extends StatelessWidget{
                             ),
                             SizedBox(height: 5),
                             Text(
-                            'Complete one more quiz to reach the next level.',
+                            next == null? 'You reached the top level!'
+                                :'Keep going to reach $next!',
                             style: TextStyle(color: Colors.white70, fontSize: 11),
                             ),
                         ],
@@ -192,11 +195,13 @@ class _Difficulty extends StatelessWidget {
                             child: GestureDetector(
                    
                                  onTap:()=>onChanged(level),
-                                 child:Container(
+                                 child:AnimatedContainer(
+                                    duration: const Duration(milliseconds: 200),
+                                    curve: Curves.easeInOut,
                                     padding: const EdgeInsets.symmetric(vertical: 10),
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
-                                        color:level==selected?Colors.white:Colors.transparent,
+                                        color:level==selected?Colors.white:Colors.white.withValues(alpha: 0),
                                         borderRadius:BorderRadius.circular(11),
                                     ),
                                     child:Text(
