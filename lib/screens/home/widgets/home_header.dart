@@ -5,7 +5,11 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.only(
+        left: 20,
+        right: 20,
+        top: 16,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -29,13 +33,62 @@ class HomeHeader extends StatelessWidget {
           const Spacer(),
 
           // Notifications
-          IconButton(
-            onPressed: () {
-            null;
-            },
-            icon: const Icon(Icons.notifications_none),
-            iconSize: 27,
+          Container(
+  width: 42,
+  height: 42,
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(14),
+    boxShadow: [
+      BoxShadow(
+        color: const Color(0xFF1D2A3A).withValues(alpha: 0.06),
+        blurRadius: 15,
+        offset: const Offset(0, 5),
+      ),
+    ],
+  ),
+  child: Material(
+    color: Colors.transparent,
+    child: InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: () {
+        // Notifications action will be implemented later.
+      },
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          const Icon(
+            Icons.notifications_none,
+            size: 21,
+            color: Color(0xFF17243A),
           ),
+
+          Positioned(
+            top: 8,
+            right: 9,
+            child: Container(
+              width: 11,
+              height: 11,
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+              ),
+              alignment: Alignment.center,
+              child: Container(
+                width: 7,
+                height: 7,
+                decoration: const BoxDecoration(
+                  color: Color(0xFFE53945),
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  ),
+)
         ],
       ),
     );
