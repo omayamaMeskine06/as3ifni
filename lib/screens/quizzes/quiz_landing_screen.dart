@@ -3,7 +3,7 @@ import 'quiz_colors.dart';
 import '../../data/quiz_categories.dart';
 import '../../models/quiz_category.dart';
 import '../../data/mastery_levels.dart';
-
+import 'quiz_flow_screen.dart';
 
 
 class QuizLandingScreen extends StatefulWidget {
@@ -16,6 +16,7 @@ class QuizLandingScreen extends StatefulWidget {
 
 class _QuizLandingScreenState extends State<QuizLandingScreen> {
     String selectedDifficulty='Beginner';
+    int numbertoShow=5;
 
     @override
     Widget build (BuildContext context){
@@ -74,11 +75,13 @@ class _QuizLandingScreenState extends State<QuizLandingScreen> {
                                 itemBuilder:(context, i )=>_CategoryCard(
                                     category:categories[i],
                                     onTap:(){
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                            SnackBar(
-                                                content:Text('${categories[i].title} : level: $selectedDifficulty'),
+                                        Navigator.of(context).push(MaterialPageRoute(
+                                            builder: (_)=>QuizFlowScreen(
+                                                category: categories[i].title,
+                                                level: selectedDifficulty,
+                                                number:numbertoShow,
                                             ),
-                                        );
+                                        ),);
                                     },
                                 ),
                             ),
