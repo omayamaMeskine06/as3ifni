@@ -8,6 +8,7 @@ class QuizQuestionScreen extends StatefulWidget{
     final int number;
     final int total;
     final void Function(bool isCorrect) onNext;
+    final VoidCallback? onClose;
 
     
     const QuizQuestionScreen({super.key,
@@ -15,6 +16,7 @@ class QuizQuestionScreen extends StatefulWidget{
     required this.number,
     required this.total,
     required this.onNext,
+    this.onClose,
   });
   @override
   State<QuizQuestionScreen> createState()=>_QuizQuestionScreenState();
@@ -46,13 +48,22 @@ class QuizQuestionScreen extends StatefulWidget{
                     Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                            Text(
-                            'Question $number of $total',
-                            style: TextStyle(
-                                color: Colors.grey.shade600,
-                                fontSize: 12,
-                            ),
-                            ),
+                            Row(
+                                children: [
+                                    if (widget.onClose != null)
+                                    GestureDetector(
+                                        onTap: widget.onClose,
+                                        child: const Padding(
+                                        padding: EdgeInsets.only(right: 8),
+                                        child: Icon(Icons.close, size: 20, color: QuizzColors.navy),
+                                        ),
+                                    ),
+                                    Text(
+                                    'Question $number of $total',
+                                    style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                                    ),
+                                ],
+                                ),
                             Text(
                             question.difficulty,
                             style: const TextStyle(

@@ -48,11 +48,35 @@ class _QuizFlowScreenState extends State<QuizFlowScreen>{
         _start();
         
     }
+    Future<void> _confirmExit() async {
+        final leave = await showDialog<bool>(
+            context: context,
+            builder: (ctx) => AlertDialog(
+            title: const Text('Leave quiz?'),
+            content: const Text('Your progress in this quiz will be lost.'),
+            actions: [
+                TextButton(
+                onPressed: () => Navigator.of(ctx).pop(false),
+                child: const Text('Keep going'),
+                ),
+                TextButton(
+                onPressed: () => Navigator.of(ctx).pop(true),
+                child: const Text('Leave'),
+                ),
+            ],
+            ),
+        );
+        if (leave == true && mounted) {
+            Navigator.of(context).pop();
+        }
+        }
 
     @override
   Widget build(BuildContext context) {
+    final bool inQuiz = _picked.isNotEmpty && !_finished;
+    final Widget body;
     if (_picked.isEmpty) {
-      return const Scaffold(
+      body= const Scaffold(
         backgroundColor: QuizzColors.bg,
         body: Center(
           child: Text(
@@ -62,20 +86,28 @@ class _QuizFlowScreenState extends State<QuizFlowScreen>{
         ),
       );
     }
-    if (_finished) {
-        return QuizResultsScreen(
+    else if (_finished) {
+        body= QuizResultsScreen(
             score: _score,
             total: _picked.length,
             onRestart: () => setState(_start),
             onBack: () => Navigator.of(context).pop(),
         );
-    }
-    return QuizQuestionScreen(
+    }else{
+    body= QuizQuestionScreen(
       key: ValueKey(_index),
       question: _picked[_index],
       number: _index + 1,
       total: _picked.length,
       onNext: _onNext,
+      onClose:_confirmExit,
+    );}
+    return PopScope(
+    canPop: !inQuiz,
+    onPopInvokedWithResult: (didPop, result) {
+      if (!didPop) _confirmExit();
+    },
+    child: body,
     );
     
     
