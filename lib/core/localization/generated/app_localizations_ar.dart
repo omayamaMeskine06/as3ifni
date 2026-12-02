@@ -978,4 +978,48 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get about_medicalReview =>
       'يجب أن يراجع مختصون مؤهلون في الإسعافات الأولية الإرشادات الطبية قبل نشرها. كما يجب التحقق من معلومات خدمات الطوارئ بالرجوع إلى المصادر الجزائرية الرسمية.';
+
+  @override
+  String get sos_notStartedYet => 'لم يبدأ بعد';
+
+  @override
+  String get sos_notRetrievedYet => 'لم يتم تحديده بعد';
+
+  @override
+  String get sos_assistanceAvailable =>
+      'المساعدة في حالات الطوارئ متاحة أدناه.';
+
+  @override
+  String get sos_notLoadedYet => 'لم يتم تحميله بعد';
+
+  @override
+  String get sos_locationRetrieving => 'جارٍ تحديد الموقع...';
+
+  @override
+  String sos_locationRetrieved(String accuracy) {
+    return 'تم تحديد الموقع (±$accuracy م)';
+  }
+
+  @override
+  String get sos_locationServiceDisabled =>
+      'يرجى تشغيل خدمة الموقع في هاتفك لتحديد موقعك الحالي.';
+
+  @override
+  String get sos_locationPermissionDenied => 'تم رفض إذن الموقع';
+
+  @override
+  String get sos_locationPermissionDeniedForever =>
+      'إذن الموقع محظور من الإعدادات';
+
+  @override
+  String get sos_locationFailed => 'تعذر تحديد الموقع';
+
+  @override
+  String get sos_openLocationSettings => 'فتح إعدادات الموقع';
+
+  @override
+  String get sos_openAppSettings => 'فتح إعدادات التطبيق';
+
+  @override
+  String get sos_retryLocation => 'إعادة المحاولة';
 }

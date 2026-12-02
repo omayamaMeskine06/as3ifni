@@ -1,0 +1,93 @@
+
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class AppTopBar extends StatelessWidget {
+  const AppTopBar({
+    super.key,
+    required this.title,
+    this.onBack,
+    this.onMenu,
+  });
+
+  final String title;
+  final VoidCallback? onBack;
+  final VoidCallback? onMenu;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 64,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 18),
+        child:
+Row(
+  children: [
+    _TopBarButton(
+      icon: Icons.arrow_back,
+      onTap: onBack ?? () => Navigator.maybePop(context),
+    ),
+
+    const Spacer(),
+
+    SizedBox(
+      width: 190,
+      child: Text(
+        title,
+        maxLines: 1,
+        overflow: TextOverflow.visible,
+        textAlign: TextAlign.center,
+        style: GoogleFonts.plusJakartaSans(
+          fontSize: 15,
+          fontWeight: FontWeight.w600,
+          color: const Color(0xFF1B1F3B),
+        ),
+      ),
+    ),
+
+    const Spacer(),
+
+    _TopBarButton(
+      icon: Icons.menu,
+      onTap: onMenu,
+    ),
+  ],
+)
+
+      ),
+    );
+  }
+}
+
+class _TopBarButton extends StatelessWidget {
+  const _TopBarButton({
+    required this.icon,
+    this.onTap,
+  });
+
+  final IconData icon;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.white,
+      elevation: 2,
+      shadowColor: const Color(0xFF1B1F3B).withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: SizedBox(
+          width: 42,
+          height: 42,
+          child: Icon(
+            icon,
+            size: 20,
+            color: const Color(0xFF1B1F3B),
+          ),
+        ),
+      ),
+    );
+  }
+}

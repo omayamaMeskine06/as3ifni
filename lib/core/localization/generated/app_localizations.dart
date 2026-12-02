@@ -1885,6 +1885,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Medical guidance must be reviewed by qualified first-aid professionals before publication. Emergency service information should be verified with official Algerian sources.'**
   String get about_medicalReview;
+
+  /// No description provided for @sos_notStartedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started yet'**
+  String get sos_notStartedYet;
+
+  /// No description provided for @sos_notRetrievedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not retrieved yet'**
+  String get sos_notRetrievedYet;
+
+  /// No description provided for @sos_assistanceAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency assistance is available below.'**
+  String get sos_assistanceAvailable;
+
+  /// No description provided for @sos_notLoadedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not loaded yet'**
+  String get sos_notLoadedYet;
+
+  /// No description provided for @sos_locationRetrieving.
+  ///
+  /// In en, this message translates to:
+  /// **'Retrieving location...'**
+  String get sos_locationRetrieving;
+
+  /// No description provided for @sos_locationRetrieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Location retrieved (±{accuracy} m)'**
+  String sos_locationRetrieved(String accuracy);
+
+  /// No description provided for @sos_locationServiceDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Please turn on your phone\'s Location to retrieve your current location.'**
+  String get sos_locationServiceDisabled;
+
+  /// No description provided for @sos_locationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission denied'**
+  String get sos_locationPermissionDenied;
+
+  /// No description provided for @sos_locationPermissionDeniedForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission blocked in settings'**
+  String get sos_locationPermissionDeniedForever;
+
+  /// No description provided for @sos_locationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not retrieve location'**
+  String get sos_locationFailed;
+
+  /// No description provided for @sos_openLocationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Location Settings'**
+  String get sos_openLocationSettings;
+
+  /// No description provided for @sos_openAppSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open App Settings'**
+  String get sos_openAppSettings;
+
+  /// No description provided for @sos_retryLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get sos_retryLocation;
 }
 
 class _AppLocalizationsDelegate

@@ -981,4 +981,48 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get about_medicalReview =>
       'Medical guidance must be reviewed by qualified first-aid professionals before publication. Emergency service information should be verified with official Algerian sources.';
+
+  @override
+  String get sos_notStartedYet => 'Not started yet';
+
+  @override
+  String get sos_notRetrievedYet => 'Not retrieved yet';
+
+  @override
+  String get sos_assistanceAvailable =>
+      'Emergency assistance is available below.';
+
+  @override
+  String get sos_notLoadedYet => 'Not loaded yet';
+
+  @override
+  String get sos_locationRetrieving => 'Retrieving location...';
+
+  @override
+  String sos_locationRetrieved(String accuracy) {
+    return 'Location retrieved (±$accuracy m)';
+  }
+
+  @override
+  String get sos_locationServiceDisabled =>
+      'Please turn on your phone\'s Location to retrieve your current location.';
+
+  @override
+  String get sos_locationPermissionDenied => 'Location permission denied';
+
+  @override
+  String get sos_locationPermissionDeniedForever =>
+      'Location permission blocked in settings';
+
+  @override
+  String get sos_locationFailed => 'Could not retrieve location';
+
+  @override
+  String get sos_openLocationSettings => 'Open Location Settings';
+
+  @override
+  String get sos_openAppSettings => 'Open App Settings';
+
+  @override
+  String get sos_retryLocation => 'Retry';
 }

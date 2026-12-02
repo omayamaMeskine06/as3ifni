@@ -54,10 +54,26 @@ class _HomeScreenState extends State<HomeScreen>{
         ),
       ),
        bottomNavigationBar: BottomNavBar(
-        currentIndex: 0,
-        onTap: (index) {
-          // Navigation logic will be added later.
-        },
+          currentIndex: 0,
+          onTap: (index) {
+            switch (index) {
+              case 0:
+                break;
+
+              case 1:
+                // First Aid — connect when its screen is ready.
+                break;
+
+              case 2:
+              Navigator.pushReplacementNamed(context, '/news');
+                // News — connect when its screen is ready.
+                break;
+
+              case 3:
+                Navigator.pushReplacementNamed(context, '/settings');
+                break;
+            }
+          },
         ),
     );
   }

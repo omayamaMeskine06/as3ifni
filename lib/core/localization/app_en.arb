@@ -297,5 +297,26 @@
   "about_description": "As3ifni helps people act with greater confidence during emergencies through clear guidance, local contacts and accessible public-safety information.",
   "about_mission": "Our mission is to make the first moments of an emergency less confusing for everyone.",
   "about_acknowledgments": "Acknowledgments",
-  "about_medicalReview": "Medical guidance must be reviewed by qualified first-aid professionals before publication. Emergency service information should be verified with official Algerian sources."
+  "about_medicalReview": "Medical guidance must be reviewed by qualified first-aid professionals before publication. Emergency service information should be verified with official Algerian sources.",
+  "sos_notStartedYet": "Not started yet",
+  "sos_notRetrievedYet": "Not retrieved yet",
+  "sos_assistanceAvailable": "Emergency assistance is available below.",
+  "sos_notLoadedYet": "Not loaded yet",
+  "sos_locationRetrieving": "Retrieving location...",
+"sos_locationRetrieved": "Location retrieved (±{accuracy} m)",
+"@sos_locationRetrieved": {
+  "placeholders": {
+    "accuracy": {
+      "type": "String"
+    }
+  }
+},
+"sos_locationServiceDisabled": "Location services are turned off",
+"sos_locationPermissionDenied": "Location permission denied",
+"sos_locationPermissionDeniedForever": "Location permission blocked in settings",
+"sos_locationFailed": "Could not retrieve location",
+"sos_locationServiceDisabled": "Please turn on your phone's Location to retrieve your current location.",
+"sos_openLocationSettings": "Open Location Settings",
+"sos_openAppSettings": "Open App Settings",
+"sos_retryLocation": "Retry"
 }

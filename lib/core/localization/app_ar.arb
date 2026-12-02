@@ -297,5 +297,26 @@
   "about_description": "يساعد تطبيق أسعفني الأشخاص على التصرف بثقة أكبر أثناء الطوارئ من خلال إرشادات واضحة وجهات اتصال محلية ومعلومات متاحة حول السلامة العامة.",
   "about_mission": "مهمتنا هي جعل اللحظات الأولى من حالات الطوارئ أقل إرباكاً للجميع.",
   "about_acknowledgments": "شكر وتقدير",
-  "about_medicalReview": "يجب أن يراجع مختصون مؤهلون في الإسعافات الأولية الإرشادات الطبية قبل نشرها. كما يجب التحقق من معلومات خدمات الطوارئ بالرجوع إلى المصادر الجزائرية الرسمية."
+  "about_medicalReview": "يجب أن يراجع مختصون مؤهلون في الإسعافات الأولية الإرشادات الطبية قبل نشرها. كما يجب التحقق من معلومات خدمات الطوارئ بالرجوع إلى المصادر الجزائرية الرسمية.",
+  "sos_notStartedYet": "لم يبدأ بعد",
+  "sos_notRetrievedYet": "لم يتم تحديده بعد",
+  "sos_notLoadedYet": "لم يتم تحميله بعد",
+  "sos_assistanceAvailable": "المساعدة في حالات الطوارئ متاحة أدناه.",
+  "sos_locationRetrieving": "جارٍ تحديد الموقع...",
+"sos_locationRetrieved": "تم تحديد الموقع (±{accuracy} م)",
+"@sos_locationRetrieved": {
+  "placeholders": {
+    "accuracy": {
+      "type": "String"
+    }
+  }
+},
+"sos_locationServiceDisabled": "خدمات الموقع معطلة",
+"sos_locationPermissionDenied": "تم رفض إذن الموقع",
+"sos_locationPermissionDeniedForever": "إذن الموقع محظور من الإعدادات",
+"sos_locationFailed": "تعذر تحديد الموقع",
+"sos_locationServiceDisabled": "يرجى تشغيل خدمة الموقع في هاتفك لتحديد موقعك الحالي.",
+"sos_openLocationSettings": "فتح إعدادات الموقع",
+"sos_openAppSettings": "فتح إعدادات التطبيق",
+"sos_retryLocation": "إعادة المحاولة"
 }
