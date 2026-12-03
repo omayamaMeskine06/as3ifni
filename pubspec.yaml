@@ -69,12 +69,32 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
-
-  # To add assets to your application, add an assets section, like this:
   assets:
-      - assets/images/
-      - assets/icons/
-      - assets/audio/emergency_siren.wav
+
+    - assets/images/
+    - assets/images/guide_storyset_132_images_newVersion/guide_storyset/rcp/ 
+    - assets/images/guide_storyset_132_images_newVersion/guide_storyset/plaie/ 
+    - assets/images/guide_storyset_132_images_newVersion/guide_storyset/brulure/ 
+    - assets/images/guide_storyset_132_images_newVersion/guide_storyset/pls/
+
+      
+    - assets/icons/
+    - assets/audio/emergency_siren.wav
+
+
+    - assets/images/guide_storyset_132_images_newVersion/guide_storyset/co/ 
+    - assets/images/guide_storyset_132_images_newVersion/guide_storyset/lva/
+    # CPR images
+    # Bleeding images
+    # Burns images
+    # co images
+    # Fainting images
+    
+  # To add assets to your application, add an assets section, like this:
+  #assets:
+   #   - assets/images
+   #   - assets/icons
+
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
