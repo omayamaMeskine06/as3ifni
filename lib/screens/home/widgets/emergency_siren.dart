@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
- import 'package:as3ifni/screens/siren/siren_screen.dart';
+import 'package:as3ifni/screens/settings/siren/siren_screen.dart';
 class EmergencySiren extends StatelessWidget {
   const EmergencySiren({super.key});
 

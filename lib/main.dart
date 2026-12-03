@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -6,15 +5,22 @@ import 'screens/home/home_screen.dart';
 import 'screens/emergency/emergency_num_screen.dart';
 import 'screens/contacts/contacts_screen.dart';
 import 'screens/settings/settings_screen.dart';
+import 'screens/news/news_screen.dart';
+import 'screens/settings/widgets/language_screen.dart';
 
+import 'core/localization/locale_controller.dart';
+import 'core/localization/generated/app_localizations.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
-import 'core/localization/generated/app_localizations.dart';
-import 'screens/news/news_screen.dart';
+import 'screens/settings/widgets/offline_content_screen.dart';
+import 'screens/settings/widgets/privacy_permissions_screen.dart';
+import 'screens/settings/widgets/about_screen.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await ThemeController.loadTheme();
+  await LocaleController.loadLocale();
 
   runApp(const MyApp());
 }
@@ -27,33 +33,42 @@ class MyApp extends StatelessWidget {
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: ThemeController.themeMode,
       builder: (context, currentTheme, child) {
-        return MaterialApp(
-          title: 'As3ifni',
-          debugShowCheckedModeBanner: false,
+        return ValueListenableBuilder<Locale>(
+          valueListenable: LocaleController.locale,
+          builder: (context, currentLocale, child) {
+            return MaterialApp(
+              title: 'As3ifni',
+              debugShowCheckedModeBanner: false,
 
-          theme: AppTheme.lightTheme,
-          darkTheme: AppTheme.darkTheme,
-          themeMode: currentTheme,
+              theme: AppTheme.lightTheme,
+              darkTheme: AppTheme.darkTheme,
+              themeMode: currentTheme,
 
-          supportedLocales: const [
-            Locale('en'),
-            Locale('ar'),
-          ],
+              locale: currentLocale,
 
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
+              supportedLocales: const [Locale('en'), Locale('ar')],
 
-          initialRoute: '/',
-          routes: {
-            '/': (context) => const HomeScreen(),
-            '/emergency': (context) => const EmergencyNumScreen(),
-            '/contacts': (context) => const ContactsScreen(),
-            '/settings': (context) => SettingsScreen(),
-            '/news': (context) => const NewsScreen(),
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+
+              initialRoute: '/',
+              routes: {
+                '/': (context) => const HomeScreen(),
+                '/emergency': (context) => const EmergencyNumScreen(),
+                '/contacts': (context) => const ContactsScreen(),
+                '/settings': (context) => const SettingsScreen(),
+                '/news': (context) => const NewsScreen(),
+                '/language': (context) => const LanguageScreen(),
+                '/offline-content': (context) => const OfflineContentScreen(),
+                '/privacy-permissions': (context) =>
+                    const PrivacyPermissionsScreen(),
+                '/about': (context) => const AboutScreen(),
+              },
+            );
           },
         );
       },
