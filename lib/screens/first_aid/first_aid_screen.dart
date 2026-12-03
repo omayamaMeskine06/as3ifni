@@ -4,7 +4,7 @@ import 'guide_screen.dart';
 import '../../data/first_aid_data.dart';
 import '../../models/first_aid_guide.dart';
 import 'widgets/topic_card.dart';
-
+import 'package:as3ifni/widgets/bottom_navigation.dart';
 class FirstAidScreen extends StatefulWidget {
   const FirstAidScreen({super.key});
 
@@ -179,6 +179,24 @@ class _FirstAidScreenState extends State<FirstAidScreen> {
             ),
         ],
       ),
+      bottomNavigationBar: BottomNavBar(
+  currentIndex: 1,
+  onTap: (index) {
+    switch (index) {
+      case 0:
+        Navigator.pushReplacementNamed(context, '/');
+        break;
+      case 1:
+        break;
+      case 2:
+        Navigator.pushReplacementNamed(context, '/news');
+        break;
+      case 3:
+        Navigator.pushReplacementNamed(context, '/settings');
+        break;
+    }
+  },
+),
     );
   }
 }

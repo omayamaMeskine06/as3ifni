@@ -189,8 +189,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               break;
 
             case 1:
-              // First Aid — connect when its screen is ready.
-              break;
+              Navigator.pushReplacementNamed(context, '/first-aid');
 
             case 2:
               Navigator.pushReplacementNamed(context, '/news');

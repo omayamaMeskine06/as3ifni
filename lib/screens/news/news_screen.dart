@@ -43,8 +43,7 @@ class NewsScreen extends StatelessWidget {
               break;
 
             case 1:
-              // First Aid will be connected later.
-              break;
+              Navigator.pushReplacementNamed(context, '/first-aid');
 
             case 2:
               // Already on News.
