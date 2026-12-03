@@ -35,7 +35,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   geolocator: ^14.1.2
-  permission_handler: ^13.0.2
+  permission_handler: 12.0.3
   url_launcher: ^6.3.3
   sqflite: ^2.4.6
   path: ^1.9.1
@@ -45,6 +45,7 @@ dependencies:
   intl: ^0.20.3
   flutter_localizations:
     sdk: flutter
+  google_fonts: 8.2.1
 
 dev_dependencies:
   flutter_test:
@@ -56,23 +57,31 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
 # The following section is specific to Flutter packages.
 flutter:
-
+  generate: true
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
   assets:
+
     - assets/images/
     - assets/images/guide_storyset_132_images_newVersion/guide_storyset/rcp/ 
     - assets/images/guide_storyset_132_images_newVersion/guide_storyset/plaie/ 
     - assets/images/guide_storyset_132_images_newVersion/guide_storyset/brulure/ 
     - assets/images/guide_storyset_132_images_newVersion/guide_storyset/pls/
+
+      
+    - assets/icons/
+    - assets/audio/emergency_siren.wav
+
+
     - assets/images/guide_storyset_132_images_newVersion/guide_storyset/co/ 
     - assets/images/guide_storyset_132_images_newVersion/guide_storyset/lva/
     # CPR images
@@ -85,6 +94,7 @@ flutter:
   #assets:
    #   - assets/images
    #   - assets/icons
+
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -111,3 +121,9 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icons/as3ifni_logo_white_background.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/as3ifni_symbol_only.png"
