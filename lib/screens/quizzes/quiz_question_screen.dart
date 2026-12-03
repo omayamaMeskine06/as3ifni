@@ -48,6 +48,7 @@ class QuizQuestionScreen extends StatefulWidget{
                     Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
+                            
                             Row(
                                 children: [
                                     if (widget.onClose != null)
@@ -85,6 +86,12 @@ class QuizQuestionScreen extends StatefulWidget{
                         ), 
                     ),
                     SizedBox(height: 20),
+
+                    Expanded(
+                    child: SingleChildScrollView(
+                    child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                     Container(
                         width: double.infinity,
                         height: 160,
@@ -161,6 +168,10 @@ class QuizQuestionScreen extends StatefulWidget{
                                     ),
                                     ),
                                 ),
+                                ],
+                                ),
+                            ),
+                            ),
                                 SizedBox(
                                 width: double.infinity,
                                 child: ElevatedButton(
@@ -226,7 +237,7 @@ class   _Options extends StatelessWidget{
         OptionResult.wrong => QuizzColors.coral,
         OptionResult.none => isSelected ? QuizzColors.teal : QuizzColors.grayish,
         };
-        final bool filled = result != OptionResult.none || isSelected;
+        
 
         return GestureDetector( 
         onTap:onTap,

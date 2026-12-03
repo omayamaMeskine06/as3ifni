@@ -17,6 +17,7 @@ class QuizLandingScreen extends StatefulWidget {
 class _QuizLandingScreenState extends State<QuizLandingScreen> {
     String selectedDifficulty='Beginner';
     int numbertoShow=5;
+    
 
     @override
     Widget build (BuildContext context){
@@ -60,7 +61,20 @@ class _QuizLandingScreenState extends State<QuizLandingScreen> {
                                 },
                             ),
                             SizedBox(height: 16),
-                            GridView.builder(
+                            AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 350),
+                                layoutBuilder: (current, previous) => Stack(
+                                alignment: Alignment.topCenter,
+                                children: [...previous, if (current != null) current],
+                                ),
+                                                               
+                                switchInCurve: Curves.easeOutCubic,
+                                switchOutCurve: Curves.easeInCubic,
+                                transitionBuilder: (child, animation) {
+                                return FadeTransition(opacity: animation, child: child);
+                                },
+                            child: GridView.builder(
+                                key: ValueKey(selectedDifficulty),
                                 physics : const NeverScrollableScrollPhysics(),
                                 gridDelegate:/*how the cells are arranged*/  
                                 const SliverGridDelegateWithFixedCrossAxisCount(
@@ -84,7 +98,7 @@ class _QuizLandingScreenState extends State<QuizLandingScreen> {
                                         ),);
                                     },
                                 ),
-                            ),
+                            ),),
 
                         ],
                     ),

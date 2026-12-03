@@ -7,13 +7,13 @@ class QuizQuestion{
     final int correctIndex;
     
 
-    const QuizzColors({
-        required this.id;
-        required this.category;
-        required this.difficulty;
-        required this.question;
-        required this.options;
-        required this.correctIndex;
+    const QuizQuestion({
+        required this.id,
+        required this.category,
+        required this.difficulty,
+        required this.question,
+        required this.options,
+        required this.correctIndex,
 
     });
 
