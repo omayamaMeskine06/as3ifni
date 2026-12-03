@@ -4,7 +4,7 @@ import '../../data/quiz_categories.dart';
 import '../../models/quiz_category.dart';
 import '../../data/mastery_levels.dart';
 import 'quiz_flow_screen.dart';
-
+import '../../widgets/app_top_bar.dart';
 
 class QuizLandingScreen extends StatefulWidget {
   const QuizLandingScreen({super.key});
@@ -20,92 +20,107 @@ class _QuizLandingScreenState extends State<QuizLandingScreen> {
     
 
     @override
-    Widget build (BuildContext context){
-        return Scaffold(
-            backgroundColor:QuizzColors.bg,
-            body:SafeArea(
-                child:SingleChildScrollView(
-                child:Padding(
-                    padding :const EdgeInsets.all(20),
-                    child:Column(
-                        crossAxisAlignment:CrossAxisAlignment.start,
-                        children:[
-                            Text('LEARN BY DOING',
-                            style: TextStyle(
-                                color:QuizzColors.teal,
-                                fontSize:11,
-                                fontWeight: FontWeight.w800,
-                            ),),
-                            SizedBox(height:6),
-                            Text('Train your emergency instincts',
-                            style: TextStyle(
-                                color:QuizzColors.navy,
-                                fontSize:26,
-                            ),
-                            ),
-                            SizedBox(height: 6),
-                            Text('Short quizzes, clear explanations, and progress you can see.',
-                            style: TextStyle(
-                                color:Colors.grey.shade600,
-                                fontSize:13,
-                            ),
-                            ),
-                            SizedBox(height:18),
-                            const _ProgressCard(percent: 0.68),
-                            SizedBox(height: 18),
-                            _Difficulty(
-                                selected:selectedDifficulty,
-                                onChanged: (value){
-                                    setState((){selectedDifficulty=value;});
-                                    
-                                },
-                            ),
-                            SizedBox(height: 16),
-                            AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 350),
-                                layoutBuilder: (current, previous) => Stack(
-                                alignment: Alignment.topCenter,
-                                children: [...previous, if (current != null) current],
-                                ),
-                                                               
-                                switchInCurve: Curves.easeOutCubic,
-                                switchOutCurve: Curves.easeInCubic,
-                                transitionBuilder: (child, animation) {
-                                return FadeTransition(opacity: animation, child: child);
-                                },
-                            child: GridView.builder(
-                                key: ValueKey(selectedDifficulty),
-                                physics : const NeverScrollableScrollPhysics(),
-                                gridDelegate:/*how the cells are arranged*/  
-                                const SliverGridDelegateWithFixedCrossAxisCount(
-                                      //fixed number of equally sized tiles along the cross axis
-                                    crossAxisCount: 2,     //2columns
-                                    mainAxisSpacing: 12,   
-                                    crossAxisSpacing: 12, 
-                                    mainAxisExtent: 140,   //fixed h of each
-                                    ), 
-                                shrinkWrap: true, //grid it as tall as its content only:)only what it needs
-                                itemCount:categories.length,
-                                itemBuilder:(context, i )=>_CategoryCard(
-                                    category:categories[i],
-                                    onTap:(){
-                                        Navigator.of(context).push(MaterialPageRoute(
-                                            builder: (_)=>QuizFlowScreen(
-                                                category: categories[i].title,
-                                                level: selectedDifficulty,
-                                                number:numbertoShow,
-                                            ),
-                                        ),);
-                                    },
-                                ),
-                            ),),
+Widget build(BuildContext context) {
+  return SafeArea(
+    child: Scaffold(
+      backgroundColor: QuizzColors.bg,
 
-                        ],
-                    ),
+      appBar: const PreferredSize(
+        preferredSize: Size.fromHeight(64),
+        child: AppTopBar(title: 'Knowledge Quizez'),
+      ),
+
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'LEARN BY DOING',
+                style: TextStyle(
+                  color: QuizzColors.teal,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
                 ),
-            ),),
-        );
-    }
+              ),
+              SizedBox(height: 6),
+              Text(
+                'Train your emergency instincts',
+                style: TextStyle(
+                  color: QuizzColors.navy,
+                  fontSize: 26,
+                ),
+              ),
+              SizedBox(height: 6),
+              Text(
+                'Short quizzes, clear explanations, and progress you can see.',
+                style: TextStyle(
+                  color: Colors.grey.shade600,
+                  fontSize: 13,
+                ),
+              ),
+              SizedBox(height: 18),
+              const _ProgressCard(percent: 0.68),
+              SizedBox(height: 18),
+              _Difficulty(
+                selected: selectedDifficulty,
+                onChanged: (value) {
+                  setState(() {
+                    selectedDifficulty = value;
+                  });
+                },
+              ),
+              SizedBox(height: 16),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 350),
+                layoutBuilder: (current, previous) => Stack(
+                  alignment: Alignment.topCenter,
+                  children: [...previous, if (current != null) current],
+                ),
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeInCubic,
+                transitionBuilder: (child, animation) {
+                  return FadeTransition(
+                    opacity: animation,
+                    child: child,
+                  );
+                },
+                child: GridView.builder(
+                  key: ValueKey(selectedDifficulty),
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate:
+                      const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    mainAxisExtent: 140,
+                  ),
+                  shrinkWrap: true,
+                  itemCount: categories.length,
+                  itemBuilder: (context, i) => _CategoryCard(
+                    category: categories[i],
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => QuizFlowScreen(
+                            category: categories[i].title,
+                            level: selectedDifficulty,
+                            number: numbertoShow,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
     
 }
 

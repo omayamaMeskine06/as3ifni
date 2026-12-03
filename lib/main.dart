@@ -1,3 +1,4 @@
+import 'package:as3ifni/screens/quizzes/quiz_landing_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -15,7 +16,7 @@ import 'core/theme/theme_controller.dart';
 import 'screens/settings/widgets/offline_content_screen.dart';
 import 'screens/settings/widgets/privacy_permissions_screen.dart';
 import 'screens/settings/widgets/about_screen.dart';
-
+import 'screens/quizzes/quiz_landing_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -67,6 +68,7 @@ class MyApp extends StatelessWidget {
                 '/privacy-permissions': (context) =>
                     const PrivacyPermissionsScreen(),
                 '/about': (context) => const AboutScreen(),
+                '/quiz':(context)=> const QuizLandingScreen(),
               },
             );
           },

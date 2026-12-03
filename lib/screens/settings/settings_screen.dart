@@ -88,7 +88,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         bottom: false,
         child: Column(
           children: [
-            const AppTopBar(title: 'Settings'),
+            const AppTopBar(title: 'Settings', showBackButton: false),
 
             Expanded(
               child: SingleChildScrollView(

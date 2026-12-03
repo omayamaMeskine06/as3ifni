@@ -8,11 +8,13 @@ class AppTopBar extends StatelessWidget {
     required this.title,
     this.onBack,
     this.onMenu,
+    this.showBackButton = true,
   });
 
   final String title;
   final VoidCallback? onBack;
   final VoidCallback? onMenu;
+  final bool showBackButton;
 
   @override
   Widget build(BuildContext context) {
@@ -20,40 +22,41 @@ class AppTopBar extends StatelessWidget {
       height: 64,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18),
-        child:
-Row(
-  children: [
-    _TopBarButton(
-      icon: Icons.arrow_back,
-      onTap: onBack ?? () => Navigator.maybePop(context),
-    ),
+        child: Row(
+          children: [
+            if (showBackButton)
+              _TopBarButton(
+                icon: Icons.arrow_back,
+                onTap: onBack ?? () => Navigator.maybePop(context),
+              )
+            else
+              const SizedBox(width: 42),
 
-    const Spacer(),
+            const Spacer(),
 
-    SizedBox(
-      width: 190,
-      child: Text(
-        title,
-        maxLines: 1,
-        overflow: TextOverflow.visible,
-        textAlign: TextAlign.center,
-        style: GoogleFonts.plusJakartaSans(
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
-          color: const Color(0xFF1B1F3B),
+            SizedBox(
+              width: 190,
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.visible,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: const Color(0xFF1B1F3B),
+                ),
+              ),
+            ),
+
+            const Spacer(),
+
+            _TopBarButton(
+              icon: Icons.menu,
+              onTap: onMenu,
+            ),
+          ],
         ),
-      ),
-    ),
-
-    const Spacer(),
-
-    _TopBarButton(
-      icon: Icons.menu,
-      onTap: onMenu,
-    ),
-  ],
-)
-
       ),
     );
   }

@@ -8,7 +8,10 @@ import 'package:as3ifni/screens/sos/sos_screen.dart';
  import 'package:as3ifni/widgets/bottom_navigation.dart';
  import 'dart:async';
 import 'widgets/news_section.dart';
-
+import 'package:as3ifni/screens/quizzes/quiz_landing_screen.dart';
+import 'package:as3ifni/screens/quizzes/quiz_question_screen.dart';
+import 'package:as3ifni/data/quiz_data.dart';
+import 'package:as3ifni/screens/quizzes/quiz_flow_screen.dart';
 
 
 

@@ -45,7 +45,7 @@ class FeatureGrid extends StatelessWidget {
           backgroundColor: const Color(0xFFFFF6E8),
           iconColor: const Color(0xFFE5A33D),
           onTap: () {
-            // Navigator.pushNamed(context, '/quizzes');
+            Navigator.pushNamed(context, '/quiz');
           },
         ),
 
