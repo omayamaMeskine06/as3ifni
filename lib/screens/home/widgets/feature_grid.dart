@@ -33,8 +33,8 @@ class FeatureGrid extends StatelessWidget {
           backgroundColor: const Color(0xFFFFF0F0),
           iconColor: const Color(0xFFE66B78),
           onTap: () {
-            // Navigator.pushNamed(context, '/first-aid');
-          },
+  Navigator.pushNamed(context, '/first-aid');
+},
         ),
 
         // Quizzes - Connect after merging with teammate

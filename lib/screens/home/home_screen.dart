@@ -64,8 +64,10 @@ class _HomeScreenState extends State<HomeScreen>{
                 break;
 
               case 1:
-                // First Aid — connect when its screen is ready.
-                break;
+               case 1:
+  Navigator.pushReplacementNamed(context, '/first-aid');
+  break;
+                
 
               case 2:
               Navigator.pushReplacementNamed(context, '/news');

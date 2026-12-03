@@ -17,12 +17,14 @@ import 'screens/settings/widgets/offline_content_screen.dart';
 import 'screens/settings/widgets/privacy_permissions_screen.dart';
 import 'screens/settings/widgets/about_screen.dart';
 import 'screens/quizzes/quiz_landing_screen.dart';
+import 'screens/first_aid/first_aid_screen.dart';
+import 'models/first_aid_guide.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await ThemeController.loadTheme();
   await LocaleController.loadLocale();
-
+  await GuideAssets.ready;
   runApp(const MyApp());
 }
 
@@ -69,6 +71,7 @@ class MyApp extends StatelessWidget {
                     const PrivacyPermissionsScreen(),
                 '/about': (context) => const AboutScreen(),
                 '/quiz':(context)=> const QuizLandingScreen(),
+                '/first-aid': (context) => const FirstAidScreen(),
               },
             );
           },
