@@ -16,7 +16,7 @@ import 'core/theme/theme_controller.dart';
 import 'screens/settings/widgets/offline_content_screen.dart';
 import 'screens/settings/widgets/privacy_permissions_screen.dart';
 import 'screens/settings/widgets/about_screen.dart';
-import 'screens/quizzes/quiz_landing_screen.dart';
+
 import 'screens/first_aid/first_aid_screen.dart';
 import 'models/first_aid_guide.dart';
 Future<void> main() async {

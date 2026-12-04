@@ -42,7 +42,7 @@ dependencies:
   provider: ^6.1.5+1
   shared_preferences: ^2.5.6
   audioplayers: ^6.8.1
-  intl: ^0.20.3
+  intl: any
   flutter_localizations:
     sdk: flutter
   google_fonts: 8.2.1
@@ -76,6 +76,7 @@ flutter:
     - assets/images/guide_storyset_132_images_newVersion/guide_storyset/plaie/ 
     - assets/images/guide_storyset_132_images_newVersion/guide_storyset/brulure/ 
     - assets/images/guide_storyset_132_images_newVersion/guide_storyset/pls/
+    - assets/images/guide_storyset_132_images_newVersion/guide_storyset/lva/
 
       
     - assets/icons/
