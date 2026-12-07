@@ -221,7 +221,7 @@ class   _Options extends StatelessWidget{
     final bool isSelected;
     final OptionResult result;
     final VoidCallback? onTap;
-    const _Options({super.key,
+    const _Options({
     required this.letter,
     required this.content,
     required this.isSelected,

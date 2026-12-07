@@ -36,7 +36,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final backgroundColor = Theme.of(context).scaffoldBackgroundColor;
-    final cardColor = Theme.of(context).cardColor;
+    
     final textColor = Theme.of(context).colorScheme.onSurface;
     final mutedColor = isDark
         ? AppTheme.darkMutedText

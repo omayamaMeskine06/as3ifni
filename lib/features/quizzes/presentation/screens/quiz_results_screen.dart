@@ -41,7 +41,7 @@ class QuizResultsScreen extends StatelessWidget {
                 width: 75,
                 height: 75,
                 decoration: BoxDecoration(
-                  color: QuizzColors.teal.withOpacity(0.15),
+                  color: QuizzColors.teal.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
@@ -186,7 +186,7 @@ class QuizResultsScreen extends StatelessWidget {
                   style: OutlinedButton.styleFrom(
                     foregroundColor: QuizzColors.navy,
                     side: BorderSide(
-                      color: QuizzColors.navy.withOpacity(0.15),
+                      color: QuizzColors.navy.withValues(alpha: 0.15),
                     ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),

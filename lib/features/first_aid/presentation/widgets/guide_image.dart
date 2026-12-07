@@ -29,7 +29,7 @@ class GuideImage extends StatelessWidget {
         return Image.asset(
           path,
           fit: BoxFit.contain,
-          errorBuilder: (_, __, ___) => fallback,
+          errorBuilder: (_, _, _) => fallback,
         );
       },
     );

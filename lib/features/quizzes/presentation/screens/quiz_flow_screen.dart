@@ -37,9 +37,9 @@ class _QuizFlowScreenState extends State<QuizFlowScreen>{
     }
     void _onNext(bool isCorrect){
         setState((){
-         if(isCorrect)_score++;
-         if(_index == _picked.length - 1)_finished=true;
-         else _index++;
+         if(isCorrect){_score++;}
+         if(_index == _picked.length - 1){_finished=true;}
+         else {_index++;}
         });
     }
     @override 

@@ -79,7 +79,7 @@ flutter:
     - assets/images/guide_storyset_132_images_newVersion/guide_storyset/plaie/
     - assets/images/guide_storyset_132_images_newVersion/guide_storyset/brulure/
     - assets/images/guide_storyset_132_images_newVersion/guide_storyset/pls/
-    - assets/images/guide_storyset_132_images_newVersion/guide_storyset/lva/
+
     - assets/images/guide_storyset_132_images_newVersion/guide_storyset/co/
 flutter_launcher_icons:
   android: true

@@ -76,7 +76,7 @@ Widget build(BuildContext context) {
                 duration: const Duration(milliseconds: 350),
                 layoutBuilder: (current, previous) => Stack(
                   alignment: Alignment.topCenter,
-                  children: [...previous, if (current != null) current],
+                  children: [...previous, ? current],
                 ),
                 switchInCurve: Curves.easeOutCubic,
                 switchOutCurve: Curves.easeInCubic,
@@ -128,7 +128,7 @@ Widget build(BuildContext context) {
 
 class _ProgressCard extends StatelessWidget{
     final double percent;
-    const _ProgressCard({super.key,required this.percent});
+const _ProgressCard({required this.percent});
     @override
     Widget build(BuildContext context){
         final next = nextLevelName(percent);
@@ -237,7 +237,7 @@ class _Difficulty extends StatelessWidget {
                                         borderRadius:BorderRadius.circular(11),
                                     ),
                                     child:Text(
-                                        '$level',
+                                        level,
                                     style: TextStyle(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w800,  
