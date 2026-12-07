@@ -17,7 +17,7 @@ class OfflineContentScreen extends StatelessWidget {
   static const Color _border = Color(0xFFEEF0F6);
 
   // Purely visual fill of the storage bar (matches the design).
-  // TODO: Replace with the real used-storage fraction when available.
+  
   static const double _storageFraction = 0.17;
 
   @override
@@ -336,12 +336,11 @@ class OfflineContentScreen extends StatelessWidget {
 
           const SizedBox(width: 8),
 
-          // TODO: Connect deletion to the First Aid guide storage
-          // when the First Aid implementation is merged.
+         
+
           InkWell(
             onTap: () {
-              // TODO: Delete the locally stored guide.
-            },
+             },
             borderRadius: BorderRadius.circular(8),
             child: Container(
               width: 24,

@@ -19,9 +19,12 @@ import 'features/settings/presentation/screens/about_screen.dart';
 
 import 'features/first_aid/presentation/screens/first_aid_screen.dart';
 import 'features/first_aid/data/models/first_aid_guide.dart';
+import 'core/database/db_helper.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  await DBHelper.getDatabase();
   await ThemeController.loadTheme();
   await LocaleController.loadLocale();
   await GuideAssets.ready;

@@ -21,8 +21,8 @@ class PrivacyPermissionsScreen extends StatelessWidget {
       ),
     );
 
-    // TODO: Open Android device/app permissions settings.
-    // This will be implemented when native permission handling is added.
+
+    
   }
 
   @override
