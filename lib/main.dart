@@ -9,10 +9,11 @@ import 'features/settings/presentation/screens/settings_screen.dart';
 import 'features/news/presentation/screens/news_screen.dart';
 import 'features/settings/presentation/screens/language_screen.dart';
 
-import 'features/settings/logic/locale_controller.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'features/settings/logic/theme_cubit.dart';
+import 'features/settings/logic/locale_cubit.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'core/theme/app_theme.dart';
-import 'features/settings/logic/theme_controller.dart';
 import 'features/settings/presentation/screens/offline_content_screen.dart';
 import 'features/settings/presentation/screens/privacy_permissions_screen.dart';
 import 'features/settings/presentation/screens/about_screen.dart';
@@ -25,10 +26,19 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await DBHelper.getDatabase();
-  await ThemeController.loadTheme();
-  await LocaleController.loadLocale();
+ final themeCubit = await ThemeCubit.create();
+ final localeCubit = await LocaleCubit.create();
   await GuideAssets.ready;
-  runApp(const MyApp());
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => themeCubit),
+        BlocProvider(create: (_) => localeCubit),
+      ],
+      child: const MyApp(),
+    )
+  );
+
 }
 
 class MyApp extends StatelessWidget {
@@ -36,12 +46,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<ThemeMode>(
-      valueListenable: ThemeController.themeMode,
-      builder: (context, currentTheme, child) {
-        return ValueListenableBuilder<Locale>(
-          valueListenable: LocaleController.locale,
-          builder: (context, currentLocale, child) {
+    return BlocBuilder<ThemeCubit, ThemeMode>(
+      builder: (context, currentTheme) {
+      return BlocBuilder<LocaleCubit, Locale>(
+        builder: (context, currentLocale) {
             return MaterialApp(
               title: 'As3ifni',
               debugShowCheckedModeBanner: false,

@@ -1,21 +1,21 @@
 
 import 'package:flutter/material.dart';
-import 'package:as3ifni/features/settings/logic/theme_controller.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:as3ifni/features/settings/logic/theme_cubit.dart';
 
 class SettingsAppearanceSwitch extends StatelessWidget {
   const SettingsAppearanceSwitch({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<ThemeMode>(
-      valueListenable: ThemeController.themeMode,
-      builder: (context, themeMode, child) {
-        final isDark = themeMode == ThemeMode.dark;
+   return BlocBuilder<ThemeCubit, ThemeMode>(
+  builder: (context, themeMode) {
+    final isDark = themeMode == ThemeMode.dark;
 
-        return GestureDetector(
-          onTap: () {
-            ThemeController.toggleTheme(!isDark);
-          },
+    return GestureDetector(
+      onTap: () {
+        context.read<ThemeCubit>().setDark(!isDark);
+      },
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             width: 34,

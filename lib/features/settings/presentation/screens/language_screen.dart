@@ -2,7 +2,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
-import 'package:as3ifni/features/settings/logic/locale_controller.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:as3ifni/features/settings/logic/locale_cubit.dart';
 import 'package:as3ifni/core/theme/app_theme.dart';
 import 'package:as3ifni/core/widgets/app_top_bar.dart';
 
@@ -19,11 +20,11 @@ class _LanguageScreenState extends State<LanguageScreen> {
   @override
   void initState() {
     super.initState();
-    _selectedLanguage = LocaleController.locale.value.languageCode;
+    _selectedLanguage = context.read<LocaleCubit>().state.languageCode;
   }
 
   Future<void> _applyLanguage() async {
-    await LocaleController.setLocale(Locale(_selectedLanguage));
+    await context.read<LocaleCubit>().setLocale(Locale(_selectedLanguage));
 
     if (!mounted) return;
 
