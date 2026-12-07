@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:as3ifni/data/mastery_levels.dart';
-import 'package:as3ifni/screens/quizzes/quiz_results_screen.dart';
+import 'package:as3ifni/features/quizzes/data/mastery_levels.dart';
+import 'package:as3ifni/features/quizzes/presentation/screens/quiz_results_screen.dart';
 
 void main() {
   test('levelName gives the right level', () {

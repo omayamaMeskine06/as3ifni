@@ -1,27 +1,30 @@
-import 'package:as3ifni/screens/quizzes/quiz_landing_screen.dart';
+import 'package:as3ifni/features/quizzes/presentation/screens/quiz_landing_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-import 'screens/home/home_screen.dart';
-import 'screens/emergency/emergency_num_screen.dart';
-import 'screens/contacts/contacts_screen.dart';
-import 'screens/settings/settings_screen.dart';
-import 'screens/news/news_screen.dart';
-import 'screens/settings/widgets/language_screen.dart';
+import 'features/home/presentation/screens/home_screen.dart';
+import 'features/emergency/presentation/screens/emergency_num_screen.dart';
+import 'features/contacts/presentation/screens/contacts_screen.dart';
+import 'features/settings/presentation/screens/settings_screen.dart';
+import 'features/news/presentation/screens/news_screen.dart';
+import 'features/settings/presentation/screens/language_screen.dart';
 
-import 'core/localization/locale_controller.dart';
-import 'core/localization/generated/app_localizations.dart';
+import 'features/settings/logic/locale_controller.dart';
+import 'l10n/generated/app_localizations.dart';
 import 'core/theme/app_theme.dart';
-import 'core/theme/theme_controller.dart';
-import 'screens/settings/widgets/offline_content_screen.dart';
-import 'screens/settings/widgets/privacy_permissions_screen.dart';
-import 'screens/settings/widgets/about_screen.dart';
+import 'features/settings/logic/theme_controller.dart';
+import 'features/settings/presentation/screens/offline_content_screen.dart';
+import 'features/settings/presentation/screens/privacy_permissions_screen.dart';
+import 'features/settings/presentation/screens/about_screen.dart';
 
-import 'screens/first_aid/first_aid_screen.dart';
-import 'models/first_aid_guide.dart';
+import 'features/first_aid/presentation/screens/first_aid_screen.dart';
+import 'features/first_aid/data/models/first_aid_guide.dart';
+import 'core/database/db_helper.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  await DBHelper.getDatabase();
   await ThemeController.loadTheme();
   await LocaleController.loadLocale();
   await GuideAssets.ready;
