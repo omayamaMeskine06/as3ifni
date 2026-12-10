@@ -106,7 +106,7 @@ Widget build(BuildContext context) {
                     crossAxisCount: 2,
                     mainAxisSpacing: 12,
                     crossAxisSpacing: 12,
-                    mainAxisExtent: 140,
+                    mainAxisExtent: 147,
                   ),
                   shrinkWrap: true,
                   itemCount: categories.length,
@@ -315,7 +315,7 @@ class _CategoryCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                 Icon(category.icon ,color:QuizzColors.navy ,size:22),
-                const Spacer(),
+                const SizedBox(height: 10),
                  Text(
                     _localizedCategory(l10n),
                     style: const TextStyle(
@@ -324,12 +324,12 @@ class _CategoryCard extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 5),
                 Text(
                     l10n.quiz_questionsCount(5),
                     style: TextStyle(color: Colors.grey.shade600, fontSize: 10),
                 ),
-                const SizedBox(height: 8),
+                const Spacer(),
                 Row(
                     children: [
                     Text(
