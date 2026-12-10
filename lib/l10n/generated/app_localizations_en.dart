@@ -1004,8 +1004,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sos_locationServiceDisabled =>
-      'Please turn on your phone\'s Location to retrieve your current location.';
+  String get sos_locationServiceDisabled => 'Location services are turned off';
 
   @override
   String get sos_locationPermissionDenied => 'Location permission denied';
@@ -1025,4 +1024,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sos_retryLocation => 'Retry';
+
+  @override
+  String get privacy_permissionsLater =>
+      'Device permissions integration will be available later.';
+
+  @override
+  String get siren_activation => 'Unable to play the siren sound.';
+
+  @override
+  String get emergency_status => 'Emergency Status';
+
+  @override
+  String get sos_smsInitialStatus => 'Tap to prepare emergency SMS';
+
+  @override
+  String get sos_contactsLoading => 'Loading contacts...';
+
+  @override
+  String sos_contactsReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contacts ready',
+      one: '1 contact ready',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sos_waitContacts => 'Please wait while contacts are loading.';
+
+  @override
+  String get sos_noTrustedContacts =>
+      'No trusted contacts saved. Add contacts first.';
+
+  @override
+  String get sos_noValidNumbers => 'No valid phone numbers found.';
+
+  @override
+  String get sos_emergencySmsMessage =>
+      'EMERGENCY! I need help. Please contact me as soon as possible.';
+
+  @override
+  String get sos_locationUnavailable => 'My current location is unavailable.';
+
+  @override
+  String get sos_smsPreparing => 'Preparing SMS...';
+
+  @override
+  String get sos_smsOpened => 'SMS composer opened - review and send';
+
+  @override
+  String get sos_smsOpenFailed => 'Could not open the messaging app.';
+
+  @override
+  String get sos_smsError => 'Something went wrong while preparing the SMS.';
+
+  @override
+  String get sos_sendEmergencySms => 'Send emergency SMS';
+
+  @override
+  String get sos_reviewBeforeSending =>
+      'You will review the message before sending';
+
+  @override
+  String get settings_contactsLoading => 'Loading contacts...';
+
+  @override
+  String get settings_contactsLoadFailed => 'Could not load contacts';
 }

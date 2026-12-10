@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:audioplayers/audioplayers.dart';
 
+import 'package:as3ifni/l10n/generated/app_localizations.dart';
 import 'package:as3ifni/core/widgets/app_top_bar.dart';
 
 import '../widgets/siren_hero.dart';
@@ -25,6 +26,8 @@ class _SirenScreenState extends State<SirenScreen> {
   double _volume = 1.0;
 
   Future<void> _startSiren() async {
+    final l10n = AppLocalizations.of(context)!;
+
     try {
       await _audioPlayer.setReleaseMode(ReleaseMode.loop);
       await _audioPlayer.setVolume(_volume);
@@ -42,8 +45,8 @@ class _SirenScreenState extends State<SirenScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Unable to play the siren sound.'),
+        SnackBar(
+          content: Text(l10n.siren_activation),
         ),
       );
     }
@@ -83,14 +86,17 @@ class _SirenScreenState extends State<SirenScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF6F7FB),
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Emergency Siren',
+            AppTopBar(
+              title: l10n.home_siren,
             ),
+
             const SizedBox(height: 30),
 
             const SirenHero(),
@@ -105,8 +111,8 @@ class _SirenScreenState extends State<SirenScreen> {
 
             Text(
               _isActive
-                  ? 'Help others find you'
-                  : 'Attract attention nearby',
+                  ? l10n.siren_helpFindYou
+                  : l10n.siren_attractAttention,
               textAlign: TextAlign.center,
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 22,
@@ -121,8 +127,8 @@ class _SirenScreenState extends State<SirenScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
                 _isActive
-                    ? 'A loud repeating alert is playing. Keep the device uncovered.'
-                    : 'The siren is independent from SOS and does not send a message.',
+                    ? l10n.siren_activeDescription
+                    : l10n.siren_inactiveDescription,
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

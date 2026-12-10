@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-// import 'package:as3ifni/core/localization/generated/app_localizations.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key});
   @override

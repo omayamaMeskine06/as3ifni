@@ -1,38 +1,38 @@
 import 'package:flutter/material.dart';
-import 'package:as3ifni/core/widgets/app_top_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
+import 'package:as3ifni/core/theme/app_theme.dart';
+import 'package:as3ifni/core/widgets/app_top_bar.dart';
+import 'package:as3ifni/l10n/generated/app_localizations.dart';
 
 class PrivacyPermissionsScreen extends StatelessWidget {
   const PrivacyPermissionsScreen({super.key});
 
+  // Brand colours: the same in light and dark mode.
   static const Color _eyebrowColor = Color(0xFF1A9A8F);
   static const Color _buttonColor = Color(0xFFEF3340);
-  static const Color _textColor = Color(0xFF1B1F3B);
-  static const Color _secondaryTextColor = Color(0xFF8C90A6);
-  static const Color _backgroundColor = Color(0xFFF6F7FB);
 
   void _showPermissionMessage(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Device permissions integration will be available later.',
-        ),
+      SnackBar(
+        content: Text(AppLocalizations.of(context)!.privacy_permissionsLater),
         behavior: SnackBarBehavior.floating,
       ),
     );
-
-
-    
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    // Arabic letters must stay connected, so no letter spacing in Arabic.
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+
     return SafeArea(
       child: Scaffold(
-        backgroundColor: _backgroundColor,
-        appBar: const PreferredSize(
-          preferredSize: Size.fromHeight(64),
-          child: AppTopBar(title: 'Privacy & Permissions'),
+        backgroundColor: context.bg,
+        appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(64),
+          child: AppTopBar(title: l10n.settings_privacyPermissions),
         ),
         body: SafeArea(
           top: false,
@@ -42,59 +42,55 @@ class PrivacyPermissionsScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'CLEAR, RESPECTFUL CONTROLS',
+                  l10n.privacy_eyebrow,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 8,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
+                    letterSpacing: isArabic ? 0 : 1.2,
                     color: _eyebrowColor,
                   ),
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Your privacy matters',
+                  l10n.privacy_title,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 22,
                     fontWeight: FontWeight.w500,
-                    color: _textColor,
+                    color: context.text,
                   ),
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'You stay in control of saved contacts, location and permissions.',
+                  l10n.privacy_description,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 11,
                     fontWeight: FontWeight.w400,
-                    color: _secondaryTextColor,
+                    color: context.muted,
                   ),
                 ),
                 const SizedBox(height: 18),
-                const _PrivacyInfoCard(
+                _PrivacyInfoCard(
                   icon: Icons.people_outline_rounded,
-                  title: 'Trusted contacts',
-                  description:
-                      'Names and phone numbers remain stored locally on your device.',
+                  title: l10n.privacy_trustedContacts,
+                  description: l10n.privacy_trustedContactsDescription,
                 ),
                 const SizedBox(height: 10),
-                const _PrivacyInfoCard(
+                _PrivacyInfoCard(
                   icon: Icons.location_on_outlined,
-                  title: 'Location access',
-                  description:
-                      'Location is requested during SOS so it can be included when available.',
+                  title: l10n.privacy_location,
+                  description: l10n.privacy_locationDescription,
                 ),
                 const SizedBox(height: 10),
-                const _PrivacyInfoCard(
+                _PrivacyInfoCard(
                   icon: Icons.smartphone_rounded,
-                  title: 'Emergency messages',
-                  description:
-                      'Direct SMS depends on Android permissions. iOS may open the system composer.',
+                  title: l10n.privacy_emergencyMessages,
+                  description: l10n.privacy_emergencyMessagesDescription,
                 ),
                 const SizedBox(height: 10),
-                const _PrivacyInfoCard(
+                _PrivacyInfoCard(
                   icon: Icons.shield_outlined,
-                  title: 'Data sharing',
-                  description:
-                      'Only the information shown in the emergency message is shared with selected contacts.',
+                  title: l10n.privacy_dataSharing,
+                  description: l10n.privacy_dataSharingDescription,
                 ),
                 const SizedBox(height: 10),
                 SizedBox(
@@ -112,7 +108,7 @@ class PrivacyPermissionsScreen extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      'Open device permissions',
+                      l10n.privacy_openPermissions,
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 9.5,
                         fontWeight: FontWeight.w700,
@@ -141,19 +137,20 @@ class _PrivacyInfoCard extends StatelessWidget {
   });
 
   static const Color _iconColor = Color(0xFF1A9A8F);
-  static const Color _tileColor = Color(0xFFE3F4F1);
-  static const Color _textColor = Color(0xFF1B1F3B);
-  static const Color _secondaryTextColor = Color(0xFF8C90A6);
 
   @override
   Widget build(BuildContext context) {
+    // Light tinted square behind the icon: darker in dark mode.
+    final tileColor =
+        context.isDark ? AppTheme.darkBorder : const Color(0xFFE3F4F1);
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFEEF0F6), width: 1),
+        border: Border.all(color: context.border, width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -169,7 +166,7 @@ class _PrivacyInfoCard extends StatelessWidget {
             width: 34,
             height: 34,
             decoration: BoxDecoration(
-              color: _tileColor,
+              color: tileColor,
               borderRadius: BorderRadius.circular(11),
             ),
             child: Icon(icon, color: _iconColor, size: 17),
@@ -184,7 +181,7 @@ class _PrivacyInfoCard extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 10.5,
                     fontWeight: FontWeight.w600,
-                    color: _textColor,
+                    color: context.text,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -194,7 +191,7 @@ class _PrivacyInfoCard extends StatelessWidget {
                     fontSize: 7.5,
                     height: 1.5,
                     fontWeight: FontWeight.w400,
-                    color: _secondaryTextColor,
+                    color: context.muted,
                   ),
                 ),
               ],

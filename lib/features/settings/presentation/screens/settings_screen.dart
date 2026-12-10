@@ -1,5 +1,7 @@
+
 import 'package:flutter/material.dart';
 
+import 'package:as3ifni/l10n/generated/app_localizations.dart';
 import 'package:as3ifni/core/widgets/app_top_bar.dart';
 import 'package:as3ifni/core/widgets/bottom_navigation.dart';
 import 'package:as3ifni/features/contacts/data/contacts_service.dart';
@@ -55,20 +57,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
-  String get _trustedContactsSubtitle {
+  String _getTrustedContactsSubtitle(AppLocalizations l10n) {
     if (_isLoadingContacts) {
-      return 'Loading contacts...';
+      return l10n.settings_contactsLoading;
     }
 
     if (_contactsLoadFailed) {
-      return 'Could not load contacts';
+      return l10n.settings_contactsLoadFailed;
     }
 
-    if (_trustedContactsCount == 1) {
-      return '1 contact saved';
-    }
-
-    return '$_trustedContactsCount contacts saved';
+    return l10n.settings_savedContacts(_trustedContactsCount);
   }
 
   Future<void> _openTrustedContacts() async {
@@ -76,11 +74,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     if (!mounted) return;
 
+    setState(() {
+      _isLoadingContacts = true;
+    });
+
     await _loadTrustedContactsCount();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
 
@@ -88,7 +92,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
         bottom: false,
         child: Column(
           children: [
-            const AppTopBar(title: 'Settings', showBackButton: false),
+            AppTopBar(
+              title: l10n.nav_settings,
+              showBackButton: false,
+            ),
 
             Expanded(
               child: SingleChildScrollView(
@@ -101,20 +108,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(height: 26),
 
                     SettingsSection(
-                      title: 'PREFERENCES',
+                      title: l10n.settings_preferences,
                       rows: [
                         SettingsRow(
                           icon: Icons.translate,
-                          title: 'Language',
-                          subtitle: 'English',
+                          title: l10n.settings_language,
+                          subtitle: l10n.language_english,
                           onTap: () {
                             Navigator.pushNamed(context, '/language');
                           },
                         ),
                         SettingsRow(
                           icon: Icons.wb_sunny_outlined,
-                          title: 'Appearance',
-                          subtitle: 'Light mode',
+                          title: l10n.settings_appearance,
+                          subtitle: l10n.settings_lightMode,
                           trailing: const SettingsAppearanceSwitch(),
                         ),
                       ],
@@ -123,20 +130,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(height: 22),
 
                     SettingsSection(
-                      title: 'EMERGENCY & OFFLINE',
+                      title: l10n.settings_emergencyOffline,
                       rows: [
                         SettingsRow(
                           icon: Icons.people_outline,
-                          title: 'Trusted contacts',
-                          subtitle: _trustedContactsSubtitle,
+                          title: l10n.privacy_trustedContacts,
+                          subtitle: _getTrustedContactsSubtitle(l10n),
                           onTap: _openTrustedContacts,
                         ),
                         SettingsRow(
                           icon: Icons.download_outlined,
-                          title: 'Offline content',
-                          subtitle: '15 guides downloaded',
+                          title: l10n.offline_title,
+                          subtitle: l10n.settings_downloadedGuides(15),
                           onTap: () {
-                            Navigator.pushNamed(context, '/offline-content');
+                            Navigator.pushNamed(
+                              context,
+                              '/offline-content',
+                            );
                           },
                         ),
                       ],
@@ -145,12 +155,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(height: 22),
 
                     SettingsSection(
-                      title: 'INFORMATION',
+                      title: l10n.settings_information,
                       rows: [
                         SettingsRow(
                           icon: Icons.shield_outlined,
-                          title: 'Privacy & permissions',
-                          subtitle: 'Your data and controls',
+                          title: l10n.settings_privacyPermissions,
+                          subtitle: l10n.settings_privacyDescription,
                           onTap: () {
                             Navigator.pushNamed(
                               context,
@@ -160,11 +170,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                         SettingsRow(
                           icon: Icons.info_outline,
-                          title: 'About As3ifni',
-                          subtitle: 'Mission, version and credits',
+                          title: l10n.settings_about,
+                          subtitle: l10n.settings_aboutDescription,
                           onTap: () {
-  Navigator.pushNamed(context, '/about');
-},
+                            Navigator.pushNamed(context, '/about');
+                          },
                         ),
                       ],
                     ),
@@ -190,6 +200,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
             case 1:
               Navigator.pushReplacementNamed(context, '/first-aid');
+              break;
 
             case 2:
               Navigator.pushReplacementNamed(context, '/news');

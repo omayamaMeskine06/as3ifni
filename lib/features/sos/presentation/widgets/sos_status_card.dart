@@ -1,5 +1,7 @@
 
 import 'package:flutter/material.dart';
+
+import 'package:as3ifni/l10n/generated/app_localizations.dart';
 import 'package:as3ifni/features/sos/presentation/widgets/sos_status_row.dart';
 
 class SosStatusCard extends StatelessWidget {
@@ -26,6 +28,8 @@ class SosStatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(12),
@@ -89,9 +93,9 @@ class SosStatusCard extends StatelessWidget {
                             crossAxisAlignment:
                                 CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                'Send emergency SMS',
-                                style: TextStyle(
+                              Text(
+                                l10n.sos_sendEmergencySms,
+                                style: const TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: navy,
@@ -128,17 +132,17 @@ class SosStatusCard extends StatelessWidget {
 
                     const SizedBox(height: 10),
 
-                    const Row(
+                    Row(
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.info_outline,
                           size: 12,
                           color: Color(0xFFC83245),
                         ),
-                        SizedBox(width: 5),
+                        const SizedBox(width: 5),
                         Text(
-                          'You will review the message before sending',
-                          style: TextStyle(
+                          l10n.sos_reviewBeforeSending,
+                          style: const TextStyle(
                             fontSize: 8,
                             color: Color(0xFFC83245),
                           ),
@@ -158,7 +162,7 @@ class SosStatusCard extends StatelessWidget {
             icon: Icons.location_on_outlined,
             iconColor: teal,
             iconBackground: const Color(0xFFE3F4F1),
-            title: 'Current location',
+            title: l10n.sos_currentLocation,
             subtitle: locationSubtitle,
           ),
 
@@ -200,7 +204,7 @@ class SosStatusCard extends StatelessWidget {
             icon: Icons.people_outline,
             iconColor: teal,
             iconBackground: const Color(0xFFE3F4F1),
-            title: 'Trusted contacts',
+            title: l10n.sos_trustedContacts,
             subtitle: contactsSubtitle,
           ),
         ],

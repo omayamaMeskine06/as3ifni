@@ -1001,8 +1001,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get sos_locationServiceDisabled =>
-      'يرجى تشغيل خدمة الموقع في هاتفك لتحديد موقعك الحالي.';
+  String get sos_locationServiceDisabled => 'خدمات الموقع معطلة';
 
   @override
   String get sos_locationPermissionDenied => 'تم رفض إذن الموقع';
@@ -1022,4 +1021,75 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sos_retryLocation => 'إعادة المحاولة';
+
+  @override
+  String get privacy_permissionsLater => 'سيتوفر الربط بأذونات الجهاز لاحقاً.';
+
+  @override
+  String get siren_activation => 'تعذّر تشغيل صوت صفارة الإنذار.';
+
+  @override
+  String get emergency_status => 'حالة الطوارئ';
+
+  @override
+  String get sos_smsInitialStatus => 'اضغط لتحضير رسالة الطوارئ';
+
+  @override
+  String get sos_contactsLoading => 'جارٍ تحميل جهات الاتصال...';
+
+  @override
+  String sos_contactsReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count جهة اتصال جاهزة',
+      many: '$count جهة اتصال جاهزة',
+      few: '$count جهات اتصال جاهزة',
+      two: 'جهتا اتصال جاهزتان',
+      one: 'جهة اتصال واحدة جاهزة',
+      zero: 'لا توجد جهات اتصال جاهزة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sos_waitContacts => 'يرجى الانتظار حتى يتم تحميل جهات الاتصال.';
+
+  @override
+  String get sos_noTrustedContacts =>
+      'لا توجد جهات اتصال موثوقة محفوظة. أضف جهات اتصال أولاً.';
+
+  @override
+  String get sos_noValidNumbers => 'لم يتم العثور على أرقام هاتف صالحة.';
+
+  @override
+  String get sos_emergencySmsMessage =>
+      'حالة طوارئ! أحتاج إلى المساعدة. يرجى التواصل معي في أقرب وقت ممكن.';
+
+  @override
+  String get sos_locationUnavailable => 'موقعي الحالي غير متاح.';
+
+  @override
+  String get sos_smsPreparing => 'جارٍ تحضير الرسالة...';
+
+  @override
+  String get sos_smsOpened => 'تم فتح تطبيق الرسائل - راجع الرسالة وأرسلها';
+
+  @override
+  String get sos_smsOpenFailed => 'تعذّر فتح تطبيق الرسائل.';
+
+  @override
+  String get sos_smsError => 'حدث خطأ أثناء تحضير رسالة الطوارئ.';
+
+  @override
+  String get sos_sendEmergencySms => 'إرسال رسالة طوارئ نصية';
+
+  @override
+  String get sos_reviewBeforeSending => 'ستتمكن من مراجعة الرسالة قبل إرسالها';
+
+  @override
+  String get settings_contactsLoading => 'جارٍ تحميل جهات الاتصال...';
+
+  @override
+  String get settings_contactsLoadFailed => 'تعذّر تحميل جهات الاتصال';
 }

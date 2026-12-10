@@ -1,11 +1,16 @@
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
+import 'package:as3ifni/l10n/generated/app_localizations.dart';
 
 class SettingsFooter extends StatelessWidget {
   const SettingsFooter({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Center(
       child: Column(
         children: [
@@ -23,19 +28,19 @@ class SettingsFooter extends StatelessWidget {
             style: GoogleFonts.plusJakartaSans(
               fontSize: 9,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF1B1F3B),
+              color: context.text,
             ),
           ),
 
           const SizedBox(height: 4),
 
           Text(
-            'Version 1.0.0 · Built for safer communities',
+            l10n.settings_version,
             textAlign: TextAlign.center,
             style: GoogleFonts.plusJakartaSans(
               fontSize: 6.5,
               fontWeight: FontWeight.w400,
-              color: const Color(0xFF8C90A6),
+              color: context.muted,
             ),
           ),
         ],

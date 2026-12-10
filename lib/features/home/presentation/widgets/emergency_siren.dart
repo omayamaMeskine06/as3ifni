@@ -1,4 +1,4 @@
-
+import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:as3ifni/features/siren/presentation/screens/siren_screen.dart';
 class EmergencySiren extends StatelessWidget {

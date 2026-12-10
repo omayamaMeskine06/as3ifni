@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-
+import 'package:as3ifni/core/theme/app_palette.dart';
 class SosHero extends StatelessWidget {
   const SosHero({super.key});
 

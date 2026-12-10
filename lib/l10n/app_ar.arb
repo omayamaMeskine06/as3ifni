@@ -315,8 +315,33 @@
 "sos_locationPermissionDenied": "تم رفض إذن الموقع",
 "sos_locationPermissionDeniedForever": "إذن الموقع محظور من الإعدادات",
 "sos_locationFailed": "تعذر تحديد الموقع",
-"sos_locationServiceDisabled": "يرجى تشغيل خدمة الموقع في هاتفك لتحديد موقعك الحالي.",
 "sos_openLocationSettings": "فتح إعدادات الموقع",
 "sos_openAppSettings": "فتح إعدادات التطبيق",
-"sos_retryLocation": "إعادة المحاولة"
+"sos_retryLocation": "إعادة المحاولة",
+"privacy_permissionsLater": "سيتوفر الربط بأذونات الجهاز لاحقاً.",
+ "siren_activation": "تعذّر تشغيل صوت صفارة الإنذار.",
+  "emergency_status": "حالة الطوارئ",
+  "sos_smsInitialStatus": "اضغط لتحضير رسالة الطوارئ",
+  "sos_contactsLoading": "جارٍ تحميل جهات الاتصال...",
+  "sos_contactsReady": "{count, plural, =0{لا توجد جهات اتصال جاهزة} =1{جهة اتصال واحدة جاهزة} =2{جهتا اتصال جاهزتان} few{{count} جهات اتصال جاهزة} many{{count} جهة اتصال جاهزة} other{{count} جهة اتصال جاهزة}}",
+  "@sos_contactsReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sos_waitContacts": "يرجى الانتظار حتى يتم تحميل جهات الاتصال.",
+  "sos_noTrustedContacts": "لا توجد جهات اتصال موثوقة محفوظة. أضف جهات اتصال أولاً.",
+  "sos_noValidNumbers": "لم يتم العثور على أرقام هاتف صالحة.",
+  "sos_emergencySmsMessage": "حالة طوارئ! أحتاج إلى المساعدة. يرجى التواصل معي في أقرب وقت ممكن.",
+  "sos_locationUnavailable": "موقعي الحالي غير متاح.",
+  "sos_smsPreparing": "جارٍ تحضير الرسالة...",
+  "sos_smsOpened": "تم فتح تطبيق الرسائل - راجع الرسالة وأرسلها",
+  "sos_smsOpenFailed": "تعذّر فتح تطبيق الرسائل.",
+  "sos_smsError": "حدث خطأ أثناء تحضير رسالة الطوارئ.",
+"sos_sendEmergencySms": "إرسال رسالة طوارئ نصية",
+"sos_reviewBeforeSending": "ستتمكن من مراجعة الرسالة قبل إرسالها",
+"settings_contactsLoading": "جارٍ تحميل جهات الاتصال...",
+"settings_contactsLoadFailed": "تعذّر تحميل جهات الاتصال"
 }

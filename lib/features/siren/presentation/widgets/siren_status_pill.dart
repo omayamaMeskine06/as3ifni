@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
+import 'package:as3ifni/l10n/generated/app_localizations.dart';
 
 class SirenStatusPill extends StatelessWidget {
   final bool isActive;
@@ -12,9 +14,11 @@ class SirenStatusPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     final color = isActive
         ? const Color(0xFFE5384B)
-        : const Color(0xFF8C90A6);
+        : context.muted;
 
     return Container(
       height: 20,
@@ -22,7 +26,7 @@ class SirenStatusPill extends StatelessWidget {
       decoration: BoxDecoration(
         color: isActive
             ? const Color(0xFFFDE3E6)
-            : const Color(0xFFECEEF4),
+            : context.border,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
@@ -38,14 +42,12 @@ class SirenStatusPill extends StatelessWidget {
           ),
           const SizedBox(width: 5),
           Text(
-            isActive ? 'SIREN ACTIVE' : 'READY',
+            isActive ? l10n.siren_active : l10n.siren_ready,
             style: GoogleFonts.plusJakartaSans(
               fontSize: 7.5,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.8,
-              color: isActive
-                  ? const Color(0xFFE5384B)
-                  : const Color(0xFF1B1F3B),
+              color: color,
             ),
           ),
         ],

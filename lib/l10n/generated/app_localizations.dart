@@ -1925,7 +1925,7 @@ abstract class AppLocalizations {
   /// No description provided for @sos_locationServiceDisabled.
   ///
   /// In en, this message translates to:
-  /// **'Please turn on your phone\'s Location to retrieve your current location.'**
+  /// **'Location services are turned off'**
   String get sos_locationServiceDisabled;
 
   /// No description provided for @sos_locationPermissionDenied.
@@ -1963,6 +1963,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get sos_retryLocation;
+
+  /// No description provided for @privacy_permissionsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Device permissions integration will be available later.'**
+  String get privacy_permissionsLater;
+
+  /// No description provided for @siren_activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to play the siren sound.'**
+  String get siren_activation;
+
+  /// No description provided for @emergency_status.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Status'**
+  String get emergency_status;
+
+  /// No description provided for @sos_smsInitialStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to prepare emergency SMS'**
+  String get sos_smsInitialStatus;
+
+  /// No description provided for @sos_contactsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading contacts...'**
+  String get sos_contactsLoading;
+
+  /// No description provided for @sos_contactsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 contact ready} other{{count} contacts ready}}'**
+  String sos_contactsReady(int count);
+
+  /// No description provided for @sos_waitContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait while contacts are loading.'**
+  String get sos_waitContacts;
+
+  /// No description provided for @sos_noTrustedContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'No trusted contacts saved. Add contacts first.'**
+  String get sos_noTrustedContacts;
+
+  /// No description provided for @sos_noValidNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'No valid phone numbers found.'**
+  String get sos_noValidNumbers;
+
+  /// No description provided for @sos_emergencySmsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'EMERGENCY! I need help. Please contact me as soon as possible.'**
+  String get sos_emergencySmsMessage;
+
+  /// No description provided for @sos_locationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'My current location is unavailable.'**
+  String get sos_locationUnavailable;
+
+  /// No description provided for @sos_smsPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing SMS...'**
+  String get sos_smsPreparing;
+
+  /// No description provided for @sos_smsOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS composer opened - review and send'**
+  String get sos_smsOpened;
+
+  /// No description provided for @sos_smsOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the messaging app.'**
+  String get sos_smsOpenFailed;
+
+  /// No description provided for @sos_smsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while preparing the SMS.'**
+  String get sos_smsError;
+
+  /// No description provided for @sos_sendEmergencySms.
+  ///
+  /// In en, this message translates to:
+  /// **'Send emergency SMS'**
+  String get sos_sendEmergencySms;
+
+  /// No description provided for @sos_reviewBeforeSending.
+  ///
+  /// In en, this message translates to:
+  /// **'You will review the message before sending'**
+  String get sos_reviewBeforeSending;
+
+  /// No description provided for @settings_contactsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading contacts...'**
+  String get settings_contactsLoading;
+
+  /// No description provided for @settings_contactsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load contacts'**
+  String get settings_contactsLoadFailed;
 }
 
 class _AppLocalizationsDelegate

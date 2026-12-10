@@ -8,7 +8,7 @@ import 'package:as3ifni/features/sos/presentation/screens/sos_screen.dart';
  import 'package:as3ifni/core/widgets/bottom_navigation.dart';
  import 'dart:async';
 import '../../../news/presentation/widgets/news_section.dart';
-
+import 'package:as3ifni/core/theme/app_palette.dart';
 
 
 class HomeScreen extends StatefulWidget{

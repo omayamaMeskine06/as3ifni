@@ -1,4 +1,4 @@
-
+import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:as3ifni/l10n/generated/app_localizations.dart';

@@ -37,7 +37,7 @@ class _SOSScreenState extends State<SOSScreen>
   bool _isLoadingContacts = true;
 
   bool _isOpeningSms = false;
-  String _smsStatus = 'Tap to prepare emergency SMS';
+  String? _smsStatus;
 
   @override
   void initState() {
@@ -183,33 +183,34 @@ class _SOSScreenState extends State<SOSScreen>
     }
   }
 
-  String _getContactsStatus() {
+  String _getContactsStatus(AppLocalizations l10n) {
     if (_isLoadingContacts) {
-      return 'Loading contacts...';
+      return l10n.sos_contactsLoading;
     }
 
     if (_contacts.isEmpty) {
-      return 'No contacts saved';
+      return l10n.sos_noneConfigured;
     }
 
-    return '${_contacts.length} contact${_contacts.length == 1 ? '' : 's'} ready';
+    return l10n.sos_contactsReady(_contacts.length);
   }
 
-  Future<void> _prepareEmergencySms() async {
+  Future<void> _prepareEmergencySms(AppLocalizations l10n) async {
     if (_isOpeningSms) return;
 
     if (_isLoadingContacts) {
-      _showMessage('Please wait while contacts are loading.');
+      _showMessage(l10n.sos_waitContacts);
       return;
     }
 
     if (_contacts.isEmpty) {
-      _showMessage('No trusted contacts saved. Add contacts first.');
+      _showMessage(l10n.sos_noTrustedContacts);
       return;
     }
 
     setState(() {
       _isOpeningSms = true;
+      _smsStatus = null;
     });
 
     try {
@@ -219,7 +220,7 @@ class _SOSScreenState extends State<SOSScreen>
           .toList();
 
       if (recipients.isEmpty) {
-        _showMessage('No valid phone numbers found.');
+        _showMessage(l10n.sos_noValidNumbers);
         return;
       }
 
@@ -228,16 +229,20 @@ class _SOSScreenState extends State<SOSScreen>
           : null;
 
       final message = StringBuffer(
-        'EMERGENCY! I need help. Please contact me as soon as possible.',
+        l10n.sos_emergencySmsMessage,
       );
 
       if (position != null) {
         final mapsLink =
             'https://www.google.com/maps/search/?api=1&query=${position.latitude},${position.longitude}';
 
-        message.write('\n\nMy current location:\n$mapsLink');
+        message.write(
+          '\n\n${l10n.sos_currentLocation}\n$mapsLink',
+        );
       } else {
-        message.write('\n\nMy current location is unavailable.');
+        message.write(
+          '\n\n${l10n.sos_locationUnavailable}',
+        );
       }
 
       final smsUri = Uri(
@@ -255,14 +260,14 @@ class _SOSScreenState extends State<SOSScreen>
 
       if (opened) {
         setState(() {
-          _smsStatus = 'SMS composer opened - review and send';
+          _smsStatus = l10n.sos_smsOpened;
         });
       } else {
-        _showMessage('Could not open the messaging app.');
+        _showMessage(l10n.sos_smsOpenFailed);
       }
     } catch (_) {
       if (mounted) {
-        _showMessage('Something went wrong while preparing the SMS.');
+        _showMessage(l10n.sos_smsError);
       }
     } finally {
       if (mounted) {
@@ -288,8 +293,8 @@ class _SOSScreenState extends State<SOSScreen>
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Emergency Status',
+            AppTopBar(
+              title: l10n.emergency_status,
             ),
 
             const Divider(
@@ -314,11 +319,11 @@ class _SOSScreenState extends State<SOSScreen>
                       locationActionLabel:
                           _getLocationActionLabel(l10n),
                       onLocationAction: _handleLocationAction,
-                      contactsSubtitle: _getContactsStatus(),
+                      contactsSubtitle: _getContactsStatus(l10n),
                       smsSubtitle: _isOpeningSms
-                          ? 'Preparing SMS...'
-                          : _smsStatus,
-                      onSmsTap: _prepareEmergencySms,
+                          ? l10n.sos_smsPreparing
+                          : _smsStatus ?? l10n.sos_smsInitialStatus,
+                      onSmsTap: () => _prepareEmergencySms(l10n),
                     ),
 
                     const SizedBox(height: 24),

@@ -1,6 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
 
 class AppTopBar extends StatelessWidget {
   const AppTopBar({
@@ -44,7 +44,7 @@ class AppTopBar extends StatelessWidget {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFF1B1F3B),
+                  color: context.text,
                 ),
               ),
             ),
@@ -74,7 +74,7 @@ class _TopBarButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: context.card,
       elevation: 2,
       shadowColor: const Color(0xFF1B1F3B).withValues(alpha: 0.08),
       borderRadius: BorderRadius.circular(14),
@@ -87,7 +87,8 @@ class _TopBarButton extends StatelessWidget {
           child: Icon(
             icon,
             size: 20,
-            color: const Color(0xFF1B1F3B),
+            color: context.text,
+           
           ),
         ),
       ),
