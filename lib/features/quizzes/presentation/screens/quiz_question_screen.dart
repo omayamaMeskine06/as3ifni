@@ -1,42 +1,26 @@
 import 'package:flutter/material.dart';
-import '../../data/models/quiz_question.dart';
 import '../widgets/quiz_colors.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:as3ifni/features/quizzes/logic/quiz_cubit.dart';
+import 'package:as3ifni/features/quizzes/data/models/quiz_question.dart';
 
-
-class QuizQuestionScreen extends StatefulWidget{
-    final QuizQuestion question;
-    final int number;
-    final int total;
-    final void Function(bool isCorrect) onNext;
+class QuizQuestionScreen extends StatelessWidget{
+  
     final VoidCallback? onClose;
 
     
-    const QuizQuestionScreen({super.key,
-    required this.question,
-    required this.number,
-    required this.total,
-    required this.onNext,
-    this.onClose,
-  });
-  @override
-  State<QuizQuestionScreen> createState()=>_QuizQuestionScreenState();
-  
-  }
-  class _QuizQuestionScreenState extends State<QuizQuestionScreen>{
-    int? selectIndex;
-    bool submitted = false;
-    OptionResult _resultFor(int i) {
-        if (!submitted) return OptionResult.none;
-        if (i == widget.question.correctIndex) return OptionResult.correct;
-        if (i == selectIndex) return OptionResult.wrong;
-        return OptionResult.none;
-    }
+    const QuizQuestionScreen({super.key,this.onClose });
    
     @override
     Widget build(BuildContext context) {
-        final question = widget.question;
-        final number = widget.number;
-        final  total = widget.total;
+        final cubit = context.read<QuizCubit>();
+        final state =context.watch<QuizCubit>().state;
+        final question = state.current;
+        final number = state.index+1;
+        final total = state.questions.length;
+        final submitted=state.submitted;
+        final selectIndex=state.selected;
+
         return Scaffold(
         backgroundColor: QuizzColors.bg,
         body: SafeArea(
@@ -51,9 +35,9 @@ class QuizQuestionScreen extends StatefulWidget{
                             
                             Row(
                                 children: [
-                                    if (widget.onClose != null)
+                                    if (onClose != null)
                                     GestureDetector(
-                                        onTap: widget.onClose,
+                                        onTap: onClose,
                                         child: const Padding(
                                         padding: EdgeInsets.only(right: 8),
                                         child: Icon(Icons.close, size: 20, color: QuizzColors.navy),
@@ -142,11 +126,15 @@ class QuizQuestionScreen extends StatefulWidget{
                                 child:_Options(letter:'ABCD'[i],
                                 content:question.options[i],
                                 isSelected: selectIndex==i,
-                                result: _resultFor(i),
-                                onTap:submitted?null
-                                :(){setState((){selectIndex=i;});},),
+                                // How this tile should look: normal, green ✓ (correct), or coral ✗ (wrong).
+                                // _resultFor decides it from the question, the tile number, the user's pick, and whether Submit was pressed.
+                                result: _resultFor(question,i,selectIndex,submitted),
+                                // After Submit the tile is locked (null = tap does nothing).
+                                // Before Submit, tapping tells the Cubit "the user picked tile i", and the screen redraws.
+                                onTap:submitted?null:()=>cubit.select(i),
+                                //it was :(){setState((){selectIndex=i;});},),
 
-                            ),
+                            ),),
                             if (submitted)
                                 Container(
                                     width: double.infinity,
@@ -179,11 +167,9 @@ class QuizQuestionScreen extends StatefulWidget{
                                         ? null
                                         : () {
                                             if (!submitted) {
-                                            setState(() {
-                                                submitted = true;
-                                            });
+                                            cubit.submit();
                                             } else {
-                                            widget.onNext(selectIndex == question.correctIndex);
+                                            cubit.next();
                                             }
                                         },
                                     style: ElevatedButton.styleFrom(
@@ -214,6 +200,17 @@ class QuizQuestionScreen extends StatefulWidget{
         );
     }
 }
+ OptionResult _resultFor(
+    QuizQuestion question,
+    int i,
+    int? selectIndex,
+    bool submitted,
+    ) {
+        if (!submitted) return OptionResult.none;
+        if (i == question.correctIndex) return OptionResult.correct;
+        if (i == selectIndex) return OptionResult.wrong;
+        return OptionResult.none;
+    }
 enum OptionResult { none, correct, wrong }
 class   _Options extends StatelessWidget{
     final String letter;
