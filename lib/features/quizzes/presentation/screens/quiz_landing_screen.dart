@@ -5,6 +5,8 @@ import '../../data/models/quiz_category.dart';
 import '../../data/mastery_levels.dart';
 import 'quiz_flow_screen.dart';
 import '../../../../core/widgets/app_top_bar.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:as3ifni/features/quizzes/logic/quiz_home_cubit.dart';
 
 class QuizLandingScreen extends StatefulWidget {
   const QuizLandingScreen({super.key});
@@ -17,7 +19,13 @@ class QuizLandingScreen extends StatefulWidget {
 class _QuizLandingScreenState extends State<QuizLandingScreen> {
     String selectedDifficulty='Beginner';
     int numbertoShow=5;
-    
+    final QuizHomeCubit _home = QuizHomeCubit();
+
+  @override
+  void dispose() {
+    _home.close();
+    super.dispose();
+  }
 
     @override
 Widget build(BuildContext context) {
@@ -61,7 +69,10 @@ Widget build(BuildContext context) {
                 ),
               ),
               SizedBox(height: 18),
-              const _ProgressCard(percent: 0.68),
+              BlocBuilder<QuizHomeCubit,double>(
+                bloc:_home,
+                builder:(context,percent)=> _ProgressCard(percent:percent),
+              ),
               SizedBox(height: 18),
               _Difficulty(
                 selected: selectedDifficulty,
@@ -109,7 +120,8 @@ Widget build(BuildContext context) {
                             number: numbertoShow,
                           ),
                         ),
-                      );
+                      ).then((_)=> _home.load()); //runs when the quiz screen closes
+                      //after returning from a quiz, reload the mastery value
                     },
                   ),
                 ),
