@@ -318,5 +318,46 @@
 "sos_locationServiceDisabled": "Please turn on your phone's Location to retrieve your current location.",
 "sos_openLocationSettings": "Open Location Settings",
 "sos_openAppSettings": "Open App Settings",
-"sos_retryLocation": "Retry"
+"sos_retryLocation": "Retry",
+"quiz_topLevelReached": "You reached the top level!",
+"quiz_keepGoing": "Keep going to reach {next}!",
+"@quiz_keepGoing": {
+  "placeholders": {
+    "next": {
+      "type": "String"
+    }
+  }
+},
+"quiz_leaveTitle": "Leave quiz?",
+"quiz_leaveDescription": "Your progress in this quiz will be lost.",
+"quiz_keepGoingButton": "Keep going",
+"quiz_leaveButton": "Leave",
+"quiz_noQuestions": "No questions for this quiz yet. Coming soon!",
+"quiz_correctFeedback": "Wohooo, Correct! Well done.",
+"quiz_incorrectFeedback": "Not quite!your answer is WRONG :/ The correct answer is: {answer}",
+"@quiz_incorrectFeedback": {
+  "placeholders": {
+    "answer": {
+      "type": "String"
+    }
+  }
+},
+"quiz_nextQuestion": "Next question ->",
+"quiz_greatJob": "Great job!",
+"quiz_goodEffort": "Good effort!",
+"quiz_keepLearning": "Keep learning, you'll get there!",
+"quiz_resultsTitle": "Quiz Completed!",
+"quiz_resultsDescription": "You did your best. Here is your result!",
+"quiz_correctLabel": "CORRECT",
+"quiz_scoreLabel": "{score}% score",
+"@quiz_scoreLabel": {
+  "placeholders": {
+    "score": {
+      "type": "int"
+    }
+  }
+},
+"quiz_backToQuizzes": "Back to quizzes",
+"quiz_disclaimer": "This quiz is for learning and does not replace professional first-aid training or emergency services."
+
 }

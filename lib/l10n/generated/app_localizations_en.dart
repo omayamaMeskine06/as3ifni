@@ -1025,4 +1025,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sos_retryLocation => 'Retry';
+
+  @override
+  String get quiz_topLevelReached => 'You reached the top level!';
+
+  @override
+  String quiz_keepGoing(String next) {
+    return 'Keep going to reach $next!';
+  }
+
+  @override
+  String get quiz_leaveTitle => 'Leave quiz?';
+
+  @override
+  String get quiz_leaveDescription =>
+      'Your progress in this quiz will be lost.';
+
+  @override
+  String get quiz_keepGoingButton => 'Keep going';
+
+  @override
+  String get quiz_leaveButton => 'Leave';
+
+  @override
+  String get quiz_noQuestions => 'No questions for this quiz yet. Coming soon!';
+
+  @override
+  String get quiz_correctFeedback => 'Wohooo, Correct! Well done.';
+
+  @override
+  String quiz_incorrectFeedback(String answer) {
+    return 'Not quite!your answer is WRONG :/ The correct answer is: $answer';
+  }
+
+  @override
+  String get quiz_nextQuestion => 'Next question ->';
+
+  @override
+  String get quiz_greatJob => 'Great job!';
+
+  @override
+  String get quiz_goodEffort => 'Good effort!';
+
+  @override
+  String get quiz_keepLearning => 'Keep learning, you\'ll get there!';
+
+  @override
+  String get quiz_resultsTitle => 'Quiz Completed!';
+
+  @override
+  String get quiz_resultsDescription =>
+      'You did your best. Here is your result!';
+
+  @override
+  String get quiz_correctLabel => 'CORRECT';
+
+  @override
+  String quiz_scoreLabel(int score) {
+    return '$score% score';
+  }
+
+  @override
+  String get quiz_backToQuizzes => 'Back to quizzes';
+
+  @override
+  String get quiz_disclaimer =>
+      'This quiz is for learning and does not replace professional first-aid training or emergency services.';
 }
