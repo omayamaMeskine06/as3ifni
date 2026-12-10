@@ -5,6 +5,7 @@ import 'package:as3ifni/features/quizzes/logic/quiz_state.dart';
 import '../widgets/quiz_colors.dart';
 import 'quiz_question_screen.dart';
 import 'quiz_results_screen.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
 class QuizFlowScreen extends StatelessWidget{
         final String category;
@@ -18,6 +19,7 @@ class QuizFlowScreen extends StatelessWidget{
 
         @override
         Widget build(BuildContext context) {
+          
           return BlocProvider(
             create: (_)=>  QuizCubit(category: category, level: level, count: number),
             child: const _QuizFlowView(),
@@ -29,19 +31,20 @@ class _QuizFlowView extends StatelessWidget{
 
   
     Future<void> _confirmExit(BuildContext context) async {
+      final l10n = AppLocalizations.of(context)!;
         final leave = await showDialog<bool>(
             context: context,
             builder: (ctx) => AlertDialog(
-            title: const Text('Leave quiz?'),
-            content: const Text('Your progress in this quiz will be lost.'),
+            title: Text(l10n.quiz_leaveTitle),
+            content: Text(l10n.quiz_leaveDescription),
             actions: [
                 TextButton(
                 onPressed: () => Navigator.of(ctx).pop(false),
-                child: const Text('Keep going'),
+                child: Text(l10n.quiz_keepGoingButton),
                 ),
                 TextButton(
                 onPressed: () => Navigator.of(ctx).pop(true),
-                child: const Text('Leave'),
+                child: Text(l10n.quiz_leaveButton),
                 ),
             ],
             ),
@@ -53,16 +56,17 @@ class _QuizFlowView extends StatelessWidget{
 
     @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<QuizCubit,QuizState>(
       builder: (context,state){
         final bool inQuiz = state.questions.isNotEmpty && !state.finished;
         final Widget body;
         if (state.questions.isEmpty) {
-          body= const Scaffold(
+          body= Scaffold(
             backgroundColor: QuizzColors.bg,
             body: Center(
               child: Text(
-                'No questions for this quiz yet,coming soon :).',
+                l10n.quiz_noQuestions,
                 style: TextStyle(color: QuizzColors.navy, fontSize: 16),
               ),
             ),
