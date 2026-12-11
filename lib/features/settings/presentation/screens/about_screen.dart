@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+
 import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:as3ifni/core/theme/app_theme.dart';
 import 'package:as3ifni/core/widgets/app_top_bar.dart';
@@ -14,7 +16,6 @@ class AboutScreen extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         backgroundColor: context.bg,
-        // Keep the PreferredSize wrapper. AppTopBar stays unchanged.
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(64),
           child: AppTopBar(title: l10n.settings_about),
@@ -48,7 +49,10 @@ class AboutScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildNameAndVersion(BuildContext context, AppLocalizations l10n) {
+  Widget _buildNameAndVersion(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) {
     return Column(
       children: [
         Text(
@@ -74,7 +78,10 @@ class AboutScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDescription(BuildContext context, AppLocalizations l10n) {
+  Widget _buildDescription(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Text(
@@ -90,8 +97,10 @@ class AboutScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildMissionCard(BuildContext context, AppLocalizations l10n) {
-    // Tinted card: its colours change in dark mode.
+  Widget _buildMissionCard(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) {
     final cardColor =
         context.isDark ? AppTheme.darkSurface : const Color(0xFFE3F4F1);
     final textColor =
@@ -117,7 +126,10 @@ class AboutScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildAcknowledgments(BuildContext context, AppLocalizations l10n) {
+  Widget _buildAcknowledgments(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) {
     return Column(
       children: [
         Text(

@@ -1,5 +1,6 @@
 import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:flutter/material.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
 
 class FeatureCard extends StatelessWidget {
   final Color backgroundColor;
@@ -21,6 +22,8 @@ class FeatureCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Material(
       color: Colors.transparent,
       borderRadius: BorderRadius.circular(22),
@@ -40,7 +43,9 @@ class FeatureCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(9),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.7),
+                  color: isDark
+                      ? context.card.withValues(alpha: 0.85)
+                      : Colors.white.withValues(alpha: 0.7),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Icon(
@@ -55,10 +60,10 @@ class FeatureCard extends StatelessWidget {
               // Title
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF263247),
+                  color: context.text,
                 ),
               ),
 
@@ -72,16 +77,16 @@ class FeatureCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         subtitle,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 10,
-                          color: Color(0xFF788397),
+                          color: context.muted,
                         ),
                       ),
                     ),
-                    const Icon(
+                    Icon(
                       Icons.chevron_right,
                       size: 21,
-                      color: Color(0xFF526176),
+                      color: context.muted,
                     ),
                   ],
                 ),

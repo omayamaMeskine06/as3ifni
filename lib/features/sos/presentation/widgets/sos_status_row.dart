@@ -1,7 +1,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import 'package:as3ifni/core/theme/app_palette.dart';
+
 class SosStatusRow extends StatelessWidget {
   const SosStatusRow({
     super.key,
@@ -19,9 +21,6 @@ class SosStatusRow extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback? onTap;
-
-  static const Color navy = Color(0xFF1B1F3B);
-  static const Color gray = Color(0xFF8C90A6);
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +59,7 @@ class SosStatusRow extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 10.5,
                         fontWeight: FontWeight.w700,
-                        color: navy,
+                        color: context.text,
                         height: 1.2,
                       ),
                     ),
@@ -72,7 +71,7 @@ class SosStatusRow extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 7.5,
                         fontWeight: FontWeight.w400,
-                        color: gray,
+                        color: context.muted,
                         height: 1.2,
                       ),
                     ),

@@ -5,6 +5,7 @@ import 'package:audioplayers/audioplayers.dart';
 
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
 import 'package:as3ifni/core/widgets/app_top_bar.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
 
 import '../widgets/siren_hero.dart';
 import '../widgets/siren_status_pill.dart';
@@ -89,7 +90,7 @@ class _SirenScreenState extends State<SirenScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F7FB),
+      backgroundColor: context.bg,
       body: SafeArea(
         child: Column(
           children: [
@@ -117,7 +118,7 @@ class _SirenScreenState extends State<SirenScreen> {
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 22,
                 fontWeight: FontWeight.w500,
-                color: const Color(0xFF1B1F3B),
+                color: context.text,
               ),
             ),
 
@@ -135,7 +136,7 @@ class _SirenScreenState extends State<SirenScreen> {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 9.5,
                   fontWeight: FontWeight.w400,
-                  color: const Color(0xFF8C90A6),
+                  color: context.muted,
                 ),
               ),
             ),

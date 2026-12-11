@@ -1,6 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:as3ifni/l10n/generated/app_localizations.dart';
 
 class AddContactButton extends StatelessWidget {
   const AddContactButton({
@@ -12,6 +12,8 @@ class AddContactButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return SizedBox(
       width: double.infinity,
       height: 40,
@@ -19,7 +21,7 @@ class AddContactButton extends StatelessWidget {
         onPressed: onPressed,
         icon: const Icon(Icons.add, size: 17),
         label: Text(
-          'Add trusted contact',
+          l10n.contacts_add_trusted,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 10,
             fontWeight: FontWeight.w700,

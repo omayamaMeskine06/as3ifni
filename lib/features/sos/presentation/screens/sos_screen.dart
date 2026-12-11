@@ -4,6 +4,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:as3ifni/core/widgets/app_top_bar.dart';
 import 'package:as3ifni/features/emergency/presentation/widgets/emergency_numbers_section.dart';
 
@@ -24,8 +25,6 @@ class SOSScreen extends StatefulWidget {
 
 class _SOSScreenState extends State<SOSScreen>
     with WidgetsBindingObserver {
-  static const Color background = Color(0xFFF6F7FB);
-
   final LocationService _locationService = LocationService();
   final ContactsService _contactsService = ContactsService();
 
@@ -289,7 +288,7 @@ class _SOSScreenState extends State<SOSScreen>
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: context.bg,
       body: SafeArea(
         child: Column(
           children: [
@@ -297,10 +296,10 @@ class _SOSScreenState extends State<SOSScreen>
               title: l10n.emergency_status,
             ),
 
-            const Divider(
+            Divider(
               height: 1,
               thickness: 1,
-              color: Color(0xFFE9EAF2),
+              color: context.border,
             ),
 
             Expanded(

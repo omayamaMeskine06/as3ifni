@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
 import 'package:as3ifni/features/sos/presentation/widgets/sos_status_row.dart';
 
@@ -24,25 +25,22 @@ class SosStatusCard extends StatelessWidget {
 
   static const Color red = Color(0xFFE5384B);
   static const Color teal = Color(0xFF1A9A8F);
-  static const Color navy = Color(0xFF1B1F3B);
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.card,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: const Color(0xFFEEF0F6),
-          width: 1,
-        ),
+        border: Border.all(color: context.border, width: 1),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF1B1F3B).withValues(alpha: 0.05),
+            color: context.text.withValues(alpha: 0.05),
             blurRadius: 16,
             offset: const Offset(0, 3),
           ),
@@ -50,7 +48,6 @@ class SosStatusCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          // Emergency SMS action
           Material(
             color: Colors.transparent,
             child: InkWell(
@@ -60,10 +57,14 @@ class SosStatusCard extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF0F2),
+                  color: isDark
+                      ? red.withValues(alpha: 0.10)
+                      : const Color(0xFFFFF0F2),
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: const Color(0xFFF9D4DA),
+                    color: isDark
+                        ? red.withValues(alpha: 0.30)
+                        : const Color(0xFFF9D4DA),
                     width: 1,
                   ),
                 ),
@@ -85,34 +86,30 @@ class SosStatusCard extends StatelessWidget {
                             size: 22,
                           ),
                         ),
-
                         const SizedBox(width: 12),
-
                         Expanded(
                           child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 l10n.sos_sendEmergencySms,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
-                                  color: navy,
+                                  color: context.text,
                                 ),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 smsSubtitle,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 9,
-                                  color: Color(0xFF8C90A6),
+                                  color: context.muted,
                                 ),
                               ),
                             ],
                           ),
                         ),
-
                         Container(
                           width: 32,
                           height: 32,
@@ -129,9 +126,7 @@ class SosStatusCard extends StatelessWidget {
                         ),
                       ],
                     ),
-
                     const SizedBox(height: 10),
-
                     Row(
                       children: [
                         const Icon(
@@ -157,17 +152,17 @@ class SosStatusCard extends StatelessWidget {
 
           const _StatusDivider(),
 
-          // Current location
           SosStatusRow(
             icon: Icons.location_on_outlined,
             iconColor: teal,
-            iconBackground: const Color(0xFFE3F4F1),
+            iconBackground: isDark
+                ? teal.withValues(alpha: 0.16)
+                : const Color(0xFFE3F4F1),
             title: l10n.sos_currentLocation,
             subtitle: locationSubtitle,
           ),
 
-          if (locationActionLabel != null &&
-              onLocationAction != null)
+          if (locationActionLabel != null && onLocationAction != null)
             Padding(
               padding: const EdgeInsets.only(
                 left: 40,
@@ -179,14 +174,15 @@ class SosStatusCard extends StatelessWidget {
                 child: TextButton(
                   onPressed: onLocationAction,
                   style: TextButton.styleFrom(
-                    foregroundColor: teal,
+                    foregroundColor: isDark
+                        ? const Color(0xFF55CFC2)
+                        : teal,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 10,
                       vertical: 5,
                     ),
                     minimumSize: Size.zero,
-                    tapTargetSize:
-                        MaterialTapTargetSize.shrinkWrap,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     textStyle: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -199,11 +195,12 @@ class SosStatusCard extends StatelessWidget {
 
           const _StatusDivider(),
 
-          // Trusted contacts
           SosStatusRow(
             icon: Icons.people_outline,
             iconColor: teal,
-            iconBackground: const Color(0xFFE3F4F1),
+            iconBackground: isDark
+                ? teal.withValues(alpha: 0.16)
+                : const Color(0xFFE3F4F1),
             title: l10n.sos_trustedContacts,
             subtitle: contactsSubtitle,
           ),
@@ -218,12 +215,12 @@ class _StatusDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.only(left: 40),
+    return Padding(
+      padding: const EdgeInsets.only(left: 40),
       child: Divider(
         height: 1,
         thickness: 1,
-        color: Color(0xFFECEEF4),
+        color: context.border,
       ),
     );
   }

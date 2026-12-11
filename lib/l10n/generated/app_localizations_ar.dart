@@ -783,10 +783,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعمل الصافرة بشكل مستقل عن الاستغاثة ولا ترسل أي رسالة.';
 
   @override
-  String get siren_stop => 'إيقاف الصافرة';
+  String get siren_stop => 'إيقاف صفارة الإنذار';
 
   @override
-  String get siren_start => 'تشغيل الصافرة';
+  String get siren_start => 'تشغيل صفارة الإنذار';
 
   @override
   String get siren_protectHearing => 'احمِ سمعك';
@@ -1092,4 +1092,129 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settings_contactsLoadFailed => 'تعذّر تحميل جهات الاتصال';
+
+  @override
+  String get sos_tapOnceMore => 'اضغط مرة أخرى';
+
+  @override
+  String get sos_doubleTapToActivate => 'اضغط مرتين للتفعيل';
+
+  @override
+  String get siren_card_title => 'صافرة الطوارئ';
+
+  @override
+  String get siren_card_subtitle => 'لفت انتباه الأشخاص القريبين';
+
+  @override
+  String get sos_hero_status => 'وضع الطوارئ نشط';
+
+  @override
+  String get sos_hero_title => 'وضع الطوارئ نشط';
+
+  @override
+  String get sos_hero_description => 'المساعدة في حالات الطوارئ متاحة أدناه.';
+
+  @override
+  String get sos_help_eyebrow => 'هل تحتاج إلى مساعدة فورية؟';
+
+  @override
+  String get sos_call_emergency_services => 'اتصل بخدمات الطوارئ';
+
+  @override
+  String get sos_offline => 'دون اتصال';
+
+  @override
+  String get siren_warning_title => 'احمِ سمعك';
+
+  @override
+  String get siren_warning_description =>
+      'أبعد الجهاز عن أذنيك أثناء تشغيل صفارة الإنذار.';
+
+  @override
+  String get contacts_load_failed => 'تعذر تحميل جهات الاتصال.';
+
+  @override
+  String get contacts_duplicate_phone => 'رقم الهاتف هذا محفوظ بالفعل.';
+
+  @override
+  String get contacts_remove_title => 'إزالة جهة الاتصال؟';
+
+  @override
+  String contacts_remove_message(String name) {
+    return 'هل أنت متأكد أنك تريد إزالة $name من جهات الاتصال الموثوقة؟';
+  }
+
+  @override
+  String get contacts_remove_confirm => 'إزالة جهة الاتصال';
+
+  @override
+  String get contacts_cancel => 'إلغاء';
+
+  @override
+  String get contacts_remove_failed => 'تعذر إزالة جهة الاتصال.';
+
+  @override
+  String get contacts_removed_successfully => 'تمت إزالة جهة الاتصال بنجاح.';
+
+  @override
+  String get contacts_save_failed => 'تعذر حفظ جهات الاتصال.';
+
+  @override
+  String get contacts_empty => 'لم تتم إضافة أي جهات اتصال بعد.';
+
+  @override
+  String get contacts_add_trusted => 'إضافة جهة اتصال موثوقة';
+
+  @override
+  String get contacts_edit_title => 'تعديل جهة الاتصال';
+
+  @override
+  String get contacts_add_title => 'إضافة جهة اتصال موثوقة';
+
+  @override
+  String get contacts_update_description => 'حدّث معلومات جهة الاتصال';
+
+  @override
+  String get contacts_add_description =>
+      'أضف شخصًا تثق به إلى قائمة جهات الاتصال للطوارئ';
+
+  @override
+  String get contacts_full_name => 'الاسم الكامل';
+
+  @override
+  String get contacts_enter_full_name => 'أدخل الاسم الكامل';
+
+  @override
+  String get contacts_name_required => 'يرجى إدخال الاسم';
+
+  @override
+  String get contacts_phone_number => 'رقم الهاتف';
+
+  @override
+  String get contacts_enter_phone => 'أدخل رقمًا مكوّنًا من 9 أرقام';
+
+  @override
+  String get contacts_phone_required => 'يرجى إدخال رقم الهاتف';
+
+  @override
+  String get contacts_phone_invalid => 'أدخل 9 أرقام تبدأ بـ 5 أو 6 أو 7';
+
+  @override
+  String get contacts_save_changes => 'حفظ التغييرات';
+
+  @override
+  String get contacts_save_contact => 'حفظ جهة الاتصال';
+
+  @override
+  String get contacts_stored_device => 'مخزّنة على هذا الجهاز';
+
+  @override
+  String get contacts_trusted_circle => 'دائرتك الموثوقة';
+
+  @override
+  String get contacts_sos_description =>
+      'يتلقى هؤلاء الأشخاص رسالة الاستغاثة وموقعك عند توفره.';
+
+  @override
+  String get contacts_private_storage => 'خاصة ومحفوظة محليًا';
 }
