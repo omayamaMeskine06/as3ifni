@@ -168,7 +168,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get firstAid_eyebrow => 'تصرّف بثقة';
 
   @override
-  String get firstAid_title => 'الإسعافات الأولية، بوضوح.';
+  String get firstAid_title => 'الإسعافات الأولية';
 
   @override
   String get firstAid_description => 'خطوات مرئية تساعدك في اللحظات المهمة.';
@@ -1021,6 +1021,83 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sos_retryLocation => 'إعادة المحاولة';
+
+  @override
+  String get firstAid_heroTag => 'تصرّف بثقة';
+
+  @override
+  String get firstAid_heroTitle => 'الإسعافات الأولية، بوضوح.';
+
+  @override
+  String get firstAid_heroSubtitle => 'خطوات مصوّرة للّحظات المهمّة.';
+
+  @override
+  String get firstAid_searchHint => 'ابحث عن دليل أو عَرَض';
+
+  @override
+  String get firstAid_chipAll => 'الكل';
+
+  @override
+  String get firstAid_chipUrgent => 'عاجل';
+
+  @override
+  String get firstAid_chipInjury => 'إصابة';
+
+  @override
+  String get firstAid_chipBasics => 'أساسيات';
+
+  @override
+  String get firstAid_noGuide => 'لم يتم العثور على دليل';
+
+  @override
+  String get firstAid_offline => 'بدون إنترنت';
+
+  @override
+  String firstAid_guideTitle(String name) {
+    return 'دليل $name';
+  }
+
+  @override
+  String firstAid_guideCompleted(String name) {
+    return 'اكتمل دليل $name';
+  }
+
+  @override
+  String get firstAid_highPriority => 'أولوية عالية';
+
+  @override
+  String get firstAid_callHelp => 'اتصل بالمساعدة';
+
+  @override
+  String firstAid_stepOf(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String get firstAid_doThisNow => 'افعل هذا الآن';
+
+  @override
+  String firstAid_important(String note) {
+    return 'مهم: $note';
+  }
+
+  @override
+  String firstAid_whatNotToDo(String text) {
+    return 'ما يجب تجنّبه: $text';
+  }
+
+  @override
+  String get firstAid_previous => 'السابق';
+
+  @override
+  String get firstAid_next => 'التالي';
+
+  @override
+  String get firstAid_finish => 'إنهاء الدليل';
+
+  @override
+  String get firstAid_disclaimer =>
+      'هذا الدليل يدعم الرعاية الطبية الاحترافية ولا يحلّ محلها.';
 
   @override
   String get privacy_permissionsLater => 'سيتوفر الربط بأذونات الجهاز لاحقاً.';

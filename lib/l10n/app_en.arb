@@ -52,7 +52,7 @@
   "home_educationalSample": "Educational sample",
   "home_sampleContentNotice": "Sample content is clearly labeled and is not a live emergency alert.",
   "firstAid_eyebrow": "ACT WITH CONFIDENCE",
-  "firstAid_title": "First aid, made clear.",
+  "firstAid_title": "First Aid",
   "firstAid_description": "Visual steps for the moments that matter.",
   "firstAid_exploreGuides": "Explore visual guides",
   "firstAid_searchPlaceholder": "Search a guide or symptom",
@@ -318,6 +318,66 @@
   "sos_openLocationSettings": "Open Location Settings",
   "sos_openAppSettings": "Open App Settings",
   "sos_retryLocation": "Retry",
+  "firstAid_heroTag": "ACT WITH CONFIDENCE",
+  "firstAid_heroTitle": "First aid, made clear.",
+  "firstAid_heroSubtitle": "Visual steps for the moments that matter.",
+  "firstAid_searchHint": "Search a guide or symptom",
+  "firstAid_chipAll": "All",
+  "firstAid_chipUrgent": "Urgent",
+  "firstAid_chipInjury": "Injury",
+  "firstAid_chipBasics": "Basics",
+  "firstAid_noGuide": "No guide found",
+  "firstAid_offline": "Offline",
+  "firstAid_guideTitle": "{name} guide",
+  "@firstAid_guideTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "firstAid_guideCompleted": "{name} guide completed",
+  "@firstAid_guideCompleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "firstAid_highPriority": "HIGH PRIORITY",
+  "firstAid_callHelp": "Call help",
+  "firstAid_stepOf": "Step {current} of {total}",
+  "@firstAid_stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "firstAid_doThisNow": "DO THIS NOW",
+  "firstAid_important": "Important: {note}",
+  "@firstAid_important": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "firstAid_whatNotToDo": "What not to do: {text}",
+  "@firstAid_whatNotToDo": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "firstAid_previous": "Previous",
+  "firstAid_next": "Next",
+  "firstAid_finish": "Finish guide",
+  "firstAid_disclaimer": "This guide supports, not replaces, professional emergency care.",
   "privacy_permissionsLater": "Device permissions integration will be available later.",
   "siren_activation": "Unable to play the siren sound.",
   "emergency_status": "Emergency Status",
@@ -380,11 +440,11 @@
   "contacts_add_description": "Add someone you trust to your emergency circle",
   "contacts_full_name": "Full name",
   "contacts_enter_full_name": "Enter full name",
-  "contacts_name_required": "Please enter a name",
+  "contacts_name_required": "Name is required",
   "contacts_phone_number": "Phone number",
   "contacts_enter_phone": "Enter 9-digit number",
   "contacts_phone_required": "Please enter a phone number",
-  "contacts_phone_invalid": "Enter 9 digits starting with 5, 6 or 7",
+  "contacts_phone_invalid": "Phone number is not valid",
   "contacts_save_changes": "Save changes",
   "contacts_save_contact": "Save contact",
   "contacts_stored_device": "STORED ON THIS DEVICE",
@@ -440,7 +500,5 @@
   "contacts_loadError": "Could not load your contacts.",
   "contacts_removeTitle": "Remove contact?",
   "contacts_removeAction": "Remove",
-    "contacts_saved_successfully": "Contact saved",
-  "contacts_name_required": "Name is required",
-  "contacts_phone_invalid": "Phone number is not valid"
+  "contacts_saved_successfully": "Contact saved"
 }
