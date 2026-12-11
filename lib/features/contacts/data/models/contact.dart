@@ -26,20 +26,4 @@ class Contact {
       phone: map['phone'] as String,
     );
   }
-
-  // Temporary: only contacts_service.dart still uses these two.
-  // They are deleted together with that file (step 8c).
-  Map<String, dynamic> toJson() {
-    return {
-      'name': name,
-      'phone': phone,
-    };
-  }
-
-  factory Contact.fromJson(Map<String, dynamic> json) {
-    return Contact(
-      name: json['name'] as String,
-      phone: json['phone'] as String,
-    );
-  }
 }

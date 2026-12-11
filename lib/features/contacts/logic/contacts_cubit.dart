@@ -26,7 +26,10 @@ class ContactsCubit extends Cubit<Map<String, dynamic>> {
   List<Contact> get contacts => List<Contact>.from(state['data'] as List);
 
   Future<void> load() async {
-    emit({'status': 'loading', 'data': <Contact>[], 'message': ''});
+    // Only show the spinner the first time, not on every reload.
+    if (state['status'] != 'done') {
+      emit({'status': 'loading', 'data': <Contact>[], 'message': ''});
+    }
     try {
       final rows = await _db.getRecords(orderBy: 'name COLLATE NOCASE ASC');
       final list = rows.map(Contact.fromMap).toList();
@@ -36,22 +39,28 @@ class ContactsCubit extends Cubit<Map<String, dynamic>> {
     }
   }
 
+  // Reloads and returns the list (used by SOS and Settings).
+  Future<List<Contact>> fetch() async {
+    await load();
+    return contacts;
+  }
+
   // One method for both cases: a contact with an id is an update.
   // The rules are checked here too, not only in the form.
   Future<ReturnResult> save(Contact contact, AppLocalizations l10n) async {
     final name = contact.name.trim();
     if (name.isEmpty) {
-      return ReturnResult(state: false, message: l10n.contacts_nameRequired);
+      return ReturnResult(state: false, message: l10n.contacts_name_required);
     }
     if (!_phonePattern.hasMatch(contact.phone)) {
-      return ReturnResult(state: false, message: l10n.contacts_phoneInvalid);
+      return ReturnResult(state: false, message: l10n.contacts_phone_invalid);
     }
 
     final duplicate = contacts.any(
       (c) => c.phone == contact.phone && c.id != contact.id,
     );
     if (duplicate) {
-      return ReturnResult(state: false, message: l10n.contacts_duplicate);
+      return ReturnResult(state: false, message: l10n.contacts_duplicate_phone);
     }
 
     try {
@@ -64,10 +73,12 @@ class ContactsCubit extends Cubit<Map<String, dynamic>> {
       await load();
       return ReturnResult(
         state: rows > 0,
-        message: rows > 0 ? l10n.contacts_saved : l10n.contacts_saveFailed,
+        message: rows > 0
+            ? l10n.contacts_saved_successfully
+            : l10n.contacts_save_failed,
       );
     } catch (_) {
-      return ReturnResult(state: false, message: l10n.contacts_saveFailed);
+      return ReturnResult(state: false, message: l10n.contacts_save_failed);
     }
   }
 
@@ -77,10 +88,12 @@ class ContactsCubit extends Cubit<Map<String, dynamic>> {
       await load();
       return ReturnResult(
         state: rows > 0,
-        message: rows > 0 ? l10n.contacts_removed : l10n.contacts_removeFailed,
+        message: rows > 0
+            ? l10n.contacts_removed_successfully
+            : l10n.contacts_remove_failed,
       );
     } catch (_) {
-      return ReturnResult(state: false, message: l10n.contacts_removeFailed);
+      return ReturnResult(state: false, message: l10n.contacts_remove_failed);
     }
   }
 }

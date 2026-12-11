@@ -1964,7 +1964,6 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get sos_retryLocation;
 
-
   /// No description provided for @privacy_permissionsLater.
   ///
   /// In en, this message translates to:
@@ -2256,7 +2255,7 @@ abstract class AppLocalizations {
   /// No description provided for @contacts_name_required.
   ///
   /// In en, this message translates to:
-  /// **'Please enter a name'**
+  /// **'Name is required'**
   String get contacts_name_required;
 
   /// No description provided for @contacts_phone_number.
@@ -2280,7 +2279,7 @@ abstract class AppLocalizations {
   /// No description provided for @contacts_phone_invalid.
   ///
   /// In en, this message translates to:
-  /// **'Enter 9 digits starting with 5, 6 or 7'**
+  /// **'Phone number is not valid'**
   String get contacts_phone_invalid;
 
   /// No description provided for @contacts_save_changes.
@@ -2364,13 +2363,13 @@ abstract class AppLocalizations {
   /// No description provided for @quiz_correctFeedback.
   ///
   /// In en, this message translates to:
-  /// **'Wohooo, Correct! Well done.'**
+  /// **'Wohooo, correct! Well done.'**
   String get quiz_correctFeedback;
 
   /// No description provided for @quiz_incorrectFeedback.
   ///
   /// In en, this message translates to:
-  /// **'Not quite!your answer is WRONG :/ The correct answer is: {answer}'**
+  /// **'Not quite! Your answer is incorrect. The correct answer is: {answer}'**
   String quiz_incorrectFeedback(String answer);
 
   /// No description provided for @quiz_nextQuestion.
@@ -2433,6 +2432,65 @@ abstract class AppLocalizations {
   /// **'This quiz is for learning and does not replace professional first-aid training or emergency services.'**
   String get quiz_disclaimer;
 
+  /// No description provided for @contacts_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact saved'**
+  String get contacts_saved;
+
+  /// No description provided for @contacts_nameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get contacts_nameRequired;
+
+  /// No description provided for @contacts_phoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number is not valid'**
+  String get contacts_phoneInvalid;
+
+  /// No description provided for @contacts_duplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone number is already saved'**
+  String get contacts_duplicate;
+
+  /// No description provided for @contacts_saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the contact. Please try again.'**
+  String get contacts_saveFailed;
+
+  /// No description provided for @contacts_removeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove the contact. Please try again.'**
+  String get contacts_removeFailed;
+
+  /// No description provided for @contacts_loadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your contacts.'**
+  String get contacts_loadError;
+
+  /// No description provided for @contacts_removeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove contact?'**
+  String get contacts_removeTitle;
+
+  /// No description provided for @contacts_removeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get contacts_removeAction;
+
+  /// No description provided for @contacts_saved_successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact saved'**
+  String get contacts_saved_successfully;
 }
 
 class _AppLocalizationsDelegate

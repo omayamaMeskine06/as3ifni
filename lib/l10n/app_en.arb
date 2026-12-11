@@ -437,5 +437,10 @@
   "contacts_duplicate": "This phone number is already saved",
   "contacts_saveFailed": "Could not save the contact. Please try again.",
   "contacts_removeFailed": "Could not remove the contact. Please try again.",
-  "contacts_loadError": "Could not load your contacts."
+  "contacts_loadError": "Could not load your contacts.",
+  "contacts_removeTitle": "Remove contact?",
+  "contacts_removeAction": "Remove",
+    "contacts_saved_successfully": "Contact saved",
+  "contacts_name_required": "Name is required",
+  "contacts_phone_invalid": "Phone number is not valid"
 }

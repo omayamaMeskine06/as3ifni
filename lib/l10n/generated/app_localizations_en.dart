@@ -1026,7 +1026,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sos_retryLocation => 'Retry';
 
   @override
-
   String get privacy_permissionsLater =>
       'Device permissions integration will be available later.';
 
@@ -1187,7 +1186,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contacts_enter_full_name => 'Enter full name';
 
   @override
-  String get contacts_name_required => 'Please enter a name';
+  String get contacts_name_required => 'Name is required';
 
   @override
   String get contacts_phone_number => 'Phone number';
@@ -1199,7 +1198,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contacts_phone_required => 'Please enter a phone number';
 
   @override
-  String get contacts_phone_invalid => 'Enter 9 digits starting with 5, 6 or 7';
+  String get contacts_phone_invalid => 'Phone number is not valid';
 
   @override
   String get contacts_save_changes => 'Save changes';
@@ -1220,6 +1219,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get contacts_private_storage => 'Private and locally stored';
 
+  @override
   String get quiz_topLevelReached => 'You reached the top level!';
 
   @override
@@ -1244,11 +1244,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quiz_noQuestions => 'No questions for this quiz yet. Coming soon!';
 
   @override
-  String get quiz_correctFeedback => 'Wohooo, Correct! Well done.';
+  String get quiz_correctFeedback => 'Wohooo, correct! Well done.';
 
   @override
   String quiz_incorrectFeedback(String answer) {
-    return 'Not quite!your answer is WRONG :/ The correct answer is: $answer';
+    return 'Not quite! Your answer is incorrect. The correct answer is: $answer';
   }
 
   @override
@@ -1285,4 +1285,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quiz_disclaimer =>
       'This quiz is for learning and does not replace professional first-aid training or emergency services.';
 
+  @override
+  String get contacts_saved => 'Contact saved';
+
+  @override
+  String get contacts_nameRequired => 'Name is required';
+
+  @override
+  String get contacts_phoneInvalid => 'Phone number is not valid';
+
+  @override
+  String get contacts_duplicate => 'This phone number is already saved';
+
+  @override
+  String get contacts_saveFailed =>
+      'Could not save the contact. Please try again.';
+
+  @override
+  String get contacts_removeFailed =>
+      'Could not remove the contact. Please try again.';
+
+  @override
+  String get contacts_loadError => 'Could not load your contacts.';
+
+  @override
+  String get contacts_removeTitle => 'Remove contact?';
+
+  @override
+  String get contacts_removeAction => 'Remove';
+
+  @override
+  String get contacts_saved_successfully => 'Contact saved';
 }

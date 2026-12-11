@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
 import 'package:as3ifni/core/widgets/app_top_bar.dart';
 import 'package:as3ifni/core/widgets/bottom_navigation.dart';
-import 'package:as3ifni/features/contacts/data/contacts_service.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:as3ifni/features/contacts/logic/contacts_cubit.dart';
 
 import '../widgets/settings_header.dart';
 import '../widgets/settings_section.dart';
@@ -20,7 +21,7 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  final ContactsService _contactsService = ContactsService();
+  
 
   int _trustedContactsCount = 0;
   bool _isLoadingContacts = true;
@@ -34,7 +35,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _loadTrustedContactsCount() async {
     try {
-      final contacts = await _contactsService.getContacts();
+            final contacts = await context.read<ContactsCubit>().fetch();
 
       if (!mounted) return;
 
