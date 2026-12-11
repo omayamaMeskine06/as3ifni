@@ -69,6 +69,7 @@ class MyApp extends StatelessWidget {
             return MaterialApp(
               title: 'As3ifni',
               debugShowCheckedModeBanner: false,
+              navigatorKey: FcmService.navigatorKey,
               scaffoldMessengerKey: FcmService.messengerKey,
               theme: AppTheme.lightTheme,
               darkTheme: AppTheme.darkTheme,
