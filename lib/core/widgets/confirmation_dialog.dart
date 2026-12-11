@@ -1,7 +1,9 @@
+
 import 'package:flutter/material.dart';
 
 import '../models/return_result.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import 'progress_button.dart';
 
 // One pop-up for every "are you sure?" in the app.
@@ -35,7 +37,10 @@ class MyConfirmationDialog extends StatelessWidget {
     final Color accentColor = isDanger ? redButtonColor : blueButtonColor;
 
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      backgroundColor: context.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
       elevation: 8,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -43,7 +48,10 @@ class MyConfirmationDialog extends StatelessWidget {
         children: [
           // Title bar, coloured by the kind of action being confirmed.
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 20,
+              vertical: 16,
+            ),
             decoration: BoxDecoration(
               color: accentColor,
               borderRadius: const BorderRadius.vertical(
@@ -53,7 +61,9 @@ class MyConfirmationDialog extends StatelessWidget {
             child: Row(
               children: [
                 Icon(
-                  isDanger ? Icons.warning_amber_rounded : Icons.help_outline,
+                  isDanger
+                      ? Icons.warning_amber_rounded
+                      : Icons.help_outline,
                   color: Colors.white,
                 ),
                 const SizedBox(width: 12),
@@ -73,50 +83,70 @@ class MyConfirmationDialog extends StatelessWidget {
 
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
-            child: Text(message, style: const TextStyle(fontSize: 15)),
+            child: Text(
+              message,
+              style: TextStyle(
+                fontSize: 15,
+                color: context.text,
+              ),
+            ),
           ),
 
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                TextButton(
-                  onPressed: () async {
-                    if (onClose != null) {
-                      await onClose!();
-                    }
-                    if (context.mounted && Navigator.of(context).canPop()) {
-                      Navigator.of(context).pop();
-                    }
-                  },
-                  style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 12,
+                Expanded(
+                  child: TextButton(
+                    onPressed: () async {
+                      if (onClose != null) {
+                        await onClose!();
+                      }
+
+                      if (context.mounted &&
+                          Navigator.of(context).canPop()) {
+                        Navigator.of(context).pop();
+                      }
+                    },
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 12,
+                      ),
+                      foregroundColor: context.text,
                     ),
-                  ),
-                  child: Text(
-                    cancelLabel,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
+                    child: Text(
+                      cancelLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
-                MyProgressButton(
-                  buttonType: isDanger ? 'danger' : 'action',
-                  label: confirmLabel,
-                  onPressed: () async {
-                    final result = await onConfirm();
-                    // Close the dialog first; the snackbar belongs to the
-                    // screen underneath, which outlives it.
-                    if (context.mounted && Navigator.of(context).canPop()) {
-                      Navigator.of(context).pop();
-                    }
-                    return result;
-                  },
+                const SizedBox(width: 8),
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: MyProgressButton(
+                      buttonType: isDanger ? 'danger' : 'action',
+                      label: confirmLabel,
+                      onPressed: () async {
+                        final result = await onConfirm();
+
+                        // Close the dialog first; the snackbar belongs to
+                        // the screen underneath, which outlives it.
+                        if (context.mounted &&
+                            Navigator.of(context).canPop()) {
+                          Navigator.of(context).pop();
+                        }
+
+                        return result;
+                      },
+                    ),
+                  ),
                 ),
               ],
             ),

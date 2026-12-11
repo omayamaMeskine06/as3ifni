@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
@@ -49,13 +50,22 @@ class MySnackBar extends SnackBar {
     if (messenger == null || message.isEmpty) {
       return;
     }
+
     if (clearFirst) {
       messenger.clearSnackBars();
     }
+
     messenger.showSnackBar(
       SnackBar(
         backgroundColor: background,
-        content: Text(message),
+        content: Text(
+          message,
+          style: TextStyle(
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.black
+                : Colors.white,
+          ),
+        ),
         duration: duration,
         behavior: SnackBarBehavior.floating,
       ),

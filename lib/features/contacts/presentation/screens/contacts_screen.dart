@@ -1,11 +1,15 @@
 
 import 'package:flutter/material.dart';
+
 import 'package:as3ifni/core/widgets/app_top_bar.dart';
+import 'package:as3ifni/core/widgets/confirmation_dialog.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
 
 import 'package:as3ifni/features/contacts/data/models/contact.dart';
 import 'package:as3ifni/features/contacts/data/contacts_service.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:as3ifni/core/models/return_result.dart';
+
 import '../widgets/contacts_header.dart';
 import '../widgets/contact_card.dart';
 import '../widgets/contact_form_dialog.dart';
@@ -31,6 +35,8 @@ class _ContactsScreenState extends State<ContactsScreen> {
   }
 
   Future<void> _loadContacts() async {
+    final l10n = AppLocalizations.of(context)!;
+
     try {
       final contacts = await _contactsService.getContacts();
 
@@ -41,7 +47,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
       });
     } catch (e) {
       if (mounted) {
-        _showMessage('Could not load contacts.');
+        _showMessage(l10n.contacts_load_failed);
       }
     } finally {
       if (mounted) {
@@ -53,6 +59,8 @@ class _ContactsScreenState extends State<ContactsScreen> {
   }
 
   Future<void> _addContact() async {
+    final l10n = AppLocalizations.of(context)!;
+
     final Contact? newContact = await showDialog<Contact>(
       context: context,
       builder: (context) => const ContactFormDialog(),
@@ -66,7 +74,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
     );
 
     if (duplicate) {
-      _showMessage('This phone number is already saved.');
+      _showMessage(l10n.contacts_duplicate_phone);
       return;
     }
 
@@ -74,6 +82,8 @@ class _ContactsScreenState extends State<ContactsScreen> {
   }
 
   Future<void> _editContact(int index) async {
+    final l10n = AppLocalizations.of(context)!;
+
     final Contact? editedContact = await showDialog<Contact>(
       context: context,
       builder: (context) => ContactFormDialog(
@@ -91,7 +101,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
     );
 
     if (duplicate) {
-      _showMessage('This phone number is already saved.');
+      _showMessage(l10n.contacts_duplicate_phone);
       return;
     }
 
@@ -101,140 +111,56 @@ class _ContactsScreenState extends State<ContactsScreen> {
     await _saveContacts(updatedContacts);
   }
 
+  Future<void> _deleteContact(int index) async {
+    final l10n = AppLocalizations.of(context)!;
+    final contact = _contacts[index];
 
-Future<void> _deleteContact(int index) async {
-  final contact = _contacts[index];
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return MyConfirmationDialog(
+          dialogType: 'delete',
+          title: l10n.contacts_remove_title,
+          message: l10n.contacts_remove_message(contact.name),
+          confirmLabel: l10n.contacts_remove_confirm,
+          cancelLabel: l10n.contacts_cancel,
+          onConfirm: () async {
+            final updatedContacts = [..._contacts];
+            updatedContacts.removeAt(index);
 
-  final confirmed = await showDialog<bool>(
-    context: context,
-    builder: (dialogContext) {
-      return Dialog(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 28),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(22, 24, 22, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Delete icon
-              Container(
-                width: 58,
-                height: 58,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFE9EB),
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: const Icon(
-                  Icons.delete_outline_rounded,
-                  size: 28,
-                  color: Color(0xFFEF3340),
-                ),
-              ),
+            try {
+              await _contactsService.saveContacts(updatedContacts);
 
-              const SizedBox(height: 17),
+              if (!mounted) {
+                return ReturnResult(
+                  state: false,
+                  message: l10n.contacts_remove_failed,
+                );
+              }
 
-              // Title
-              Text(
-                'Remove contact?',
-                textAlign: TextAlign.center,
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                  color: const Color(0xFF172B4D),
-                ),
-              ),
+              setState(() {
+                _contacts = updatedContacts;
+              });
 
-              const SizedBox(height: 8),
-
-              // Description
-              Text(
-                'Are you sure you want to remove ${contact.name} from your trusted contacts?',
-                textAlign: TextAlign.center,
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 11,
-                  height: 1.6,
-                  color: const Color(0xFF8490A3),
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              // Confirm delete
-              SizedBox(
-                width: double.infinity,
-                height: 44,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.pop(dialogContext, true);
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFEF3340),
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: Text(
-                    'Remove contact',
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 9),
-
-              // Cancel
-              SizedBox(
-                width: double.infinity,
-                height: 42,
-                child: TextButton(
-                  onPressed: () {
-                    Navigator.pop(dialogContext, false);
-                  },
-                  style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFF8490A3),
-                    backgroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      side: const BorderSide(
-                        color: Color(0xFFE8EAF0),
-                      ),
-                    ),
-                  ),
-                  child: Text(
-                    'Cancel',
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    },
-  );
-
-  if (confirmed != true || !mounted) return;
-
-  final updatedContacts = [..._contacts];
-  updatedContacts.removeAt(index);
-
-  await _saveContacts(updatedContacts);
-}
-
+              return ReturnResult(
+                state: true,
+                message: l10n.contacts_removed_successfully,
+              );
+            } catch (e) {
+              return ReturnResult(
+                state: false,
+                message: l10n.contacts_remove_failed,
+              );
+            }
+          },
+        );
+      },
+    );
+  }
 
   Future<void> _saveContacts(List<Contact> contacts) async {
+    final l10n = AppLocalizations.of(context)!;
+
     try {
       await _contactsService.saveContacts(contacts);
 
@@ -245,7 +171,7 @@ Future<void> _deleteContact(int index) async {
       });
     } catch (e) {
       if (mounted) {
-        _showMessage('Could not save contacts.');
+        _showMessage(l10n.contacts_save_failed);
       }
     }
   }
@@ -261,7 +187,7 @@ Future<void> _deleteContact(int index) async {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F7FB),
+      backgroundColor: context.bg,
       body: SafeArea(
         child: Column(
           children: [
@@ -269,10 +195,10 @@ Future<void> _deleteContact(int index) async {
               title: l10n.home_trustedContacts,
             ),
 
-            const Divider(
+            Divider(
               height: 1,
               thickness: 1,
-              color: Color(0xFFE9EAF2),
+              color: context.border,
             ),
 
             Expanded(
@@ -282,7 +208,10 @@ Future<void> _deleteContact(int index) async {
                     )
                   : ListView(
                       padding: const EdgeInsets.fromLTRB(
-                        16, 24, 16, 20,
+                        16,
+                        24,
+                        16,
+                        20,
                       ),
                       children: [
                         const TrustedContactsHeader(),
@@ -290,10 +219,17 @@ Future<void> _deleteContact(int index) async {
                         const SizedBox(height: 20),
 
                         if (_contacts.isEmpty)
-                          const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 30),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 30,
+                            ),
                             child: Center(
-                              child: Text('No contacts added yet.'),
+                              child: Text(
+                                l10n.contacts_empty,
+                                style: TextStyle(
+                                  color: context.muted,
+                                ),
+                              ),
                             ),
                           )
                         else

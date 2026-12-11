@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:as3ifni/features/contacts/data/models/contact.dart';
+import 'package:as3ifni/l10n/generated/app_localizations.dart';
 
 class ContactFormDialog extends StatefulWidget {
   final Contact? contact;
@@ -108,6 +109,7 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final isEditing = widget.contact != null;
 
     return Dialog(
@@ -144,7 +146,9 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
 
                 // Title
                 Text(
-                  isEditing ? 'Edit contact' : 'Add trusted contact',
+                  isEditing
+                      ? l10n.contacts_edit_title
+                      : l10n.contacts_add_title,
                   textAlign: TextAlign.center,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 17,
@@ -157,8 +161,8 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
 
                 Text(
                   isEditing
-                      ? 'Update your contact information'
-                      : 'Add someone you trust to your emergency circle',
+                      ? l10n.contacts_update_description
+                      : l10n.contacts_add_description,
                   textAlign: TextAlign.center,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 11,
@@ -169,7 +173,7 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
                 const SizedBox(height: 24),
 
                 // Name label
-                _fieldLabel('Full name'),
+                _fieldLabel(l10n.contacts_full_name),
                 const SizedBox(height: 7),
 
                 TextFormField(
@@ -180,11 +184,11 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
                     color: _navy,
                   ),
                   decoration: _fieldDecoration(
-                    hint: 'Enter full name',
+                    hint: l10n.contacts_enter_full_name,
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter a name';
+                      return l10n.contacts_name_required;
                     }
                     return null;
                   },
@@ -193,7 +197,7 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
                 const SizedBox(height: 17),
 
                 // Phone label
-                _fieldLabel('Phone number'),
+                _fieldLabel(l10n.contacts_phone_number),
                 const SizedBox(height: 7),
 
                 TextFormField(
@@ -209,7 +213,7 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
                     color: _navy,
                   ),
                   decoration: _fieldDecoration(
-                    hint: 'Enter 9-digit number',
+                    hint: l10n.contacts_enter_phone,
                     prefix: Padding(
                       padding: const EdgeInsets.only(right: 9),
                       child: Text(
@@ -224,11 +228,11 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
                   ).copyWith(counterText: ''),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter a phone number';
+                      return l10n.contacts_phone_required;
                     }
 
                     if (!RegExp(r'^[567][0-9]{8}$').hasMatch(value)) {
-                      return 'Enter 9 digits starting with 5, 6 or 7';
+                      return l10n.contacts_phone_invalid;
                     }
 
                     return null;
@@ -254,7 +258,9 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
                       ),
                     ),
                     child: Text(
-                      isEditing ? 'Save changes' : 'Save contact',
+                      isEditing
+                          ? l10n.contacts_save_changes
+                          : l10n.contacts_save_contact,
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -282,7 +288,7 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
                       ),
                     ),
                     child: Text(
-                      'Cancel',
+                      l10n.contacts_cancel,
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,

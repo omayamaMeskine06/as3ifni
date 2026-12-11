@@ -1,16 +1,18 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
+import 'package:as3ifni/l10n/generated/app_localizations.dart';
 
 class SosHero extends StatelessWidget {
   const SosHero({super.key});
 
-  static const Color navy = Color(0xFF1B1F3B);
-  static const Color gray = Color(0xFF8C90A6);
   static const Color red = Color(0xFFE5384B);
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Column(
       children: [
         const _StatusHeroCircle(),
@@ -18,7 +20,7 @@ class SosHero extends StatelessWidget {
         const SizedBox(height: 10),
 
         Text(
-          'EMERGENCY MODE ACTIVE',
+          l10n.sos_hero_status,
           textAlign: TextAlign.center,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 8,
@@ -31,26 +33,26 @@ class SosHero extends StatelessWidget {
         const SizedBox(height: 18),
 
         Text(
-          'Emergency mode active',
+          l10n.sos_hero_title,
           textAlign: TextAlign.center,
           maxLines: 1,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 22,
             fontWeight: FontWeight.w500,
-            color: navy,
+            color: context.text,
           ),
         ),
 
         const SizedBox(height: 8),
 
         Text(
-          'Emergency assistance is available below.',
+          l10n.sos_hero_description,
           textAlign: TextAlign.center,
           maxLines: 1,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 10,
             fontWeight: FontWeight.w400,
-            color: gray,
+            color: context.muted,
           ),
         ),
       ],

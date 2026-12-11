@@ -1,3 +1,4 @@
+
 {
   "@@locale": "en",
   "appName": "As3ifni",
@@ -303,61 +304,132 @@
   "sos_assistanceAvailable": "Emergency assistance is available below.",
   "sos_notLoadedYet": "Not loaded yet",
   "sos_locationRetrieving": "Retrieving location...",
-"sos_locationRetrieved": "Location retrieved (±{accuracy} m)",
-"@sos_locationRetrieved": {
-  "placeholders": {
-    "accuracy": {
-      "type": "String"
+  "sos_locationRetrieved": "Location retrieved (±{accuracy} m)",
+  "@sos_locationRetrieved": {
+    "placeholders": {
+      "accuracy": {
+        "type": "String"
+      }
     }
-  }
-},
-"sos_locationServiceDisabled": "Location services are turned off",
-"sos_locationPermissionDenied": "Location permission denied",
-"sos_locationPermissionDeniedForever": "Location permission blocked in settings",
-"sos_locationFailed": "Could not retrieve location",
-"sos_locationServiceDisabled": "Please turn on your phone's Location to retrieve your current location.",
-"sos_openLocationSettings": "Open Location Settings",
-"sos_openAppSettings": "Open App Settings",
-"sos_retryLocation": "Retry",
-"quiz_topLevelReached": "You reached the top level!",
-"quiz_keepGoing": "Keep going to reach {next}!",
-"@quiz_keepGoing": {
-  "placeholders": {
-    "next": {
-      "type": "String"
+  },
+  "sos_locationServiceDisabled": "Location services are turned off",
+  "sos_locationPermissionDenied": "Location permission denied",
+  "sos_locationPermissionDeniedForever": "Location permission blocked in settings",
+  "sos_locationFailed": "Could not retrieve location",
+  "sos_openLocationSettings": "Open Location Settings",
+  "sos_openAppSettings": "Open App Settings",
+  "sos_retryLocation": "Retry",
+  "privacy_permissionsLater": "Device permissions integration will be available later.",
+  "siren_activation": "Unable to play the siren sound.",
+  "emergency_status": "Emergency Status",
+  "sos_smsInitialStatus": "Tap to prepare emergency SMS",
+  "sos_contactsLoading": "Loading contacts...",
+  "sos_contactsReady": "{count, plural, =1{1 contact ready} other{{count} contacts ready}}",
+  "sos_waitContacts": "Please wait while contacts are loading.",
+  "sos_noTrustedContacts": "No trusted contacts saved. Add contacts first.",
+  "sos_noValidNumbers": "No valid phone numbers found.",
+  "sos_emergencySmsMessage": "EMERGENCY! I need help. Please contact me as soon as possible.",
+  "sos_locationUnavailable": "My current location is unavailable.",
+  "sos_smsPreparing": "Preparing SMS...",
+  "sos_smsOpened": "SMS composer opened - review and send",
+  "sos_smsOpenFailed": "Could not open the messaging app.",
+  "sos_smsError": "Something went wrong while preparing the SMS.",
+  "@sos_contactsReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
     }
-  }
-},
-"quiz_leaveTitle": "Leave quiz?",
-"quiz_leaveDescription": "Your progress in this quiz will be lost.",
-"quiz_keepGoingButton": "Keep going",
-"quiz_leaveButton": "Leave",
-"quiz_noQuestions": "No questions for this quiz yet. Coming soon!",
-"quiz_correctFeedback": "Wohooo, Correct! Well done.",
-"quiz_incorrectFeedback": "Not quite!your answer is WRONG :/ The correct answer is: {answer}",
-"@quiz_incorrectFeedback": {
-  "placeholders": {
-    "answer": {
-      "type": "String"
+  },
+  "sos_sendEmergencySms": "Send emergency SMS",
+  "sos_reviewBeforeSending": "You will review the message before sending",
+  "settings_contactsLoading": "Loading contacts...",
+  "settings_contactsLoadFailed": "Could not load contacts",
+  "sos_tapOnceMore": "TAP ONCE MORE",
+  "sos_doubleTapToActivate": "DOUBLE TAP TO ACTIVATE",
+  "siren_card_title": "Emergency siren",
+  "siren_card_subtitle": "Attract attention nearby",
+  "sos_hero_status": "EMERGENCY MODE ACTIVE",
+  "sos_hero_title": "Emergency mode active",
+  "sos_hero_description": "Emergency assistance is available below.",
+  "sos_help_eyebrow": "NEED IMMEDIATE HELP?",
+  "sos_call_emergency_services": "Call emergency services",
+  "sos_offline": "OFFLINE",
+  "siren_warning_title": "Protect your hearing",
+  "siren_warning_description": "Hold the device away from your ears when the siren is active.",
+  "contacts_load_failed": "Could not load contacts.",
+  "contacts_duplicate_phone": "This phone number is already saved.",
+  "contacts_remove_title": "Remove contact?",
+  "contacts_remove_message": "Are you sure you want to remove {name} from your trusted contacts?",
+  "contacts_remove_confirm": "Remove contact",
+  "contacts_cancel": "Cancel",
+  "contacts_remove_failed": "Could not remove contact.",
+  "contacts_removed_successfully": "Contact removed successfully.",
+  "contacts_save_failed": "Could not save contacts.",
+  "contacts_empty": "No contacts added yet.",
+  "@contacts_remove_message": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
     }
-  }
-},
-"quiz_nextQuestion": "Next question ->",
-"quiz_greatJob": "Great job!",
-"quiz_goodEffort": "Good effort!",
-"quiz_keepLearning": "Keep learning, you'll get there!",
-"quiz_resultsTitle": "Quiz Completed!",
-"quiz_resultsDescription": "You did your best. Here is your result!",
-"quiz_correctLabel": "CORRECT",
-"quiz_scoreLabel": "{score}% score",
-"@quiz_scoreLabel": {
-  "placeholders": {
-    "score": {
-      "type": "int"
+  },
+  "contacts_add_trusted": "Add trusted contact",
+  "contacts_edit_title": "Edit contact",
+  "contacts_add_title": "Add trusted contact",
+  "contacts_update_description": "Update your contact information",
+  "contacts_add_description": "Add someone you trust to your emergency circle",
+  "contacts_full_name": "Full name",
+  "contacts_enter_full_name": "Enter full name",
+  "contacts_name_required": "Please enter a name",
+  "contacts_phone_number": "Phone number",
+  "contacts_enter_phone": "Enter 9-digit number",
+  "contacts_phone_required": "Please enter a phone number",
+  "contacts_phone_invalid": "Enter 9 digits starting with 5, 6 or 7",
+  "contacts_save_changes": "Save changes",
+  "contacts_save_contact": "Save contact",
+  "contacts_stored_device": "STORED ON THIS DEVICE",
+  "contacts_trusted_circle": "Your trusted circle",
+  "contacts_sos_description": "These people receive your SOS message and available location.",
+  "contacts_private_storage": "Private and locally stored",
+  "quiz_topLevelReached": "You reached the top level!",
+  "quiz_keepGoing": "Keep going to reach {next}!",
+  "@quiz_keepGoing": {
+    "placeholders": {
+      "next": {
+        "type": "String"
+      }
     }
-  }
-},
-"quiz_backToQuizzes": "Back to quizzes",
-"quiz_disclaimer": "This quiz is for learning and does not replace professional first-aid training or emergency services."
-
+  },
+  "quiz_leaveTitle": "Leave quiz?",
+  "quiz_leaveDescription": "Your progress in this quiz will be lost.",
+  "quiz_keepGoingButton": "Keep going",
+  "quiz_leaveButton": "Leave",
+  "quiz_noQuestions": "No questions for this quiz yet. Coming soon!",
+  "quiz_correctFeedback": "Wohooo, correct! Well done.",
+  "quiz_incorrectFeedback": "Not quite! Your answer is incorrect. The correct answer is: {answer}",
+  "@quiz_incorrectFeedback": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "quiz_nextQuestion": "Next question ->",
+  "quiz_greatJob": "Great job!",
+  "quiz_goodEffort": "Good effort!",
+  "quiz_keepLearning": "Keep learning, you'll get there!",
+  "quiz_resultsTitle": "Quiz Completed!",
+  "quiz_resultsDescription": "You did your best. Here is your result!",
+  "quiz_correctLabel": "CORRECT",
+  "quiz_scoreLabel": "{score}% score",
+  "@quiz_scoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "quiz_backToQuizzes": "Back to quizzes",
+  "quiz_disclaimer": "This quiz is for learning and does not replace professional first-aid training or emergency services."
 }
