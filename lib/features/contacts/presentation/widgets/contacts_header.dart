@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:as3ifni/core/theme/app_palette.dart';
@@ -7,22 +6,24 @@ import 'package:as3ifni/l10n/generated/app_localizations.dart';
 class TrustedContactsHeader extends StatelessWidget {
   const TrustedContactsHeader({super.key});
 
+  // Brand teal: the same in light and dark mode.
   static const Color teal = Color(0xFF1A9A8F);
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context)!;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Small label: no letter spacing in Arabic (it breaks joined letters).
         Text(
           l10n.contacts_stored_device,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 8,
             fontWeight: FontWeight.w700,
-            letterSpacing: 1,
+            letterSpacing: isArabic ? 0 : 1,
             color: teal,
           ),
         ),
@@ -32,7 +33,7 @@ class TrustedContactsHeader extends StatelessWidget {
           style: GoogleFonts.plusJakartaSans(
             fontSize: 22,
             fontWeight: FontWeight.w500,
-            color: Colors.white,
+            color: context.text,
           ),
         ),
         const SizedBox(height: 4),
@@ -50,7 +51,7 @@ class TrustedContactsHeader extends StatelessWidget {
             vertical: 7,
           ),
           decoration: BoxDecoration(
-            color: isDark
+            color: context.isDark
                 ? const Color(0xFF193B38)
                 : const Color(0xFFE3F4F1),
             borderRadius: BorderRadius.circular(9),

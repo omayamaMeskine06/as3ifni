@@ -22,6 +22,7 @@ import 'features/first_aid/presentation/screens/first_aid_screen.dart';
 import 'features/first_aid/data/models/first_aid_guide.dart';
 import 'core/database/db_helper.dart';
 
+import 'features/contacts/logic/contacts_cubit.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -34,6 +35,7 @@ Future<void> main() async {
       providers: [
         BlocProvider(create: (_) => themeCubit),
         BlocProvider(create: (_) => localeCubit),
+        BlocProvider(create: (_) => ContactsCubit()),
       ],
       child: const MyApp(),
     )

@@ -11,9 +11,10 @@ import 'package:as3ifni/features/emergency/presentation/widgets/emergency_number
 import 'package:as3ifni/features/sos/presentation/widgets/sos_hero.dart';
 import 'package:as3ifni/features/sos/presentation/widgets/sos_status_card.dart';
 import 'package:as3ifni/features/sos/presentation/widgets/sos_emergency_helper_header.dart';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:as3ifni/features/contacts/logic/contacts_cubit.dart';
 import 'package:as3ifni/core/services/location_service.dart';
-import 'package:as3ifni/features/contacts/data/contacts_service.dart';
+
 import 'package:as3ifni/features/contacts/data/models/contact.dart';
 
 class SOSScreen extends StatefulWidget {
@@ -26,7 +27,7 @@ class SOSScreen extends StatefulWidget {
 class _SOSScreenState extends State<SOSScreen>
     with WidgetsBindingObserver {
   final LocationService _locationService = LocationService();
-  final ContactsService _contactsService = ContactsService();
+
 
   LocationResult? _locationResult;
   bool _isLoadingLocation = true;
@@ -63,7 +64,7 @@ class _SOSScreenState extends State<SOSScreen>
 
   Future<void> _loadContacts() async {
     try {
-      final contacts = await _contactsService.getContacts();
+      final contacts = await context.read<ContactsCubit>().fetch();
 
       if (!mounted) return;
 
