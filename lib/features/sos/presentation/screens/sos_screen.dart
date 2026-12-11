@@ -1,18 +1,21 @@
-
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:as3ifni/core/widgets/app_top_bar.dart';
 import 'package:as3ifni/features/emergency/presentation/widgets/emergency_numbers_section.dart';
 
 import 'package:as3ifni/features/sos/presentation/widgets/sos_hero.dart';
 import 'package:as3ifni/features/sos/presentation/widgets/sos_status_card.dart';
 import 'package:as3ifni/features/sos/presentation/widgets/sos_emergency_helper_header.dart';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:as3ifni/features/contacts/logic/contacts_cubit.dart';
 import 'package:as3ifni/core/services/location_service.dart';
-import 'package:as3ifni/features/contacts/data/contacts_service.dart';
+
+import '../../logic/sos_cubit.dart';
+
 import 'package:as3ifni/features/contacts/data/models/contact.dart';
 
 class SOSScreen extends StatefulWidget {
@@ -22,12 +25,8 @@ class SOSScreen extends StatefulWidget {
   State<SOSScreen> createState() => _SOSScreenState();
 }
 
-class _SOSScreenState extends State<SOSScreen>
-    with WidgetsBindingObserver {
-  static const Color background = Color(0xFFF6F7FB);
-
+class _SOSScreenState extends State<SOSScreen> with WidgetsBindingObserver {
   final LocationService _locationService = LocationService();
-  final ContactsService _contactsService = ContactsService();
 
   LocationResult? _locationResult;
   bool _isLoadingLocation = true;
@@ -36,9 +35,6 @@ class _SOSScreenState extends State<SOSScreen>
   List<Contact> _contacts = [];
   bool _isLoadingContacts = true;
 
-  bool _isOpeningSms = false;
-  String _smsStatus = 'Tap to prepare emergency SMS';
-
   @override
   void initState() {
     super.initState();
@@ -46,6 +42,7 @@ class _SOSScreenState extends State<SOSScreen>
     WidgetsBinding.instance.addObserver(this);
     _retrieveLocation();
     _loadContacts();
+    context.read<SosCubit>().reset();
   }
 
   @override
@@ -64,7 +61,7 @@ class _SOSScreenState extends State<SOSScreen>
 
   Future<void> _loadContacts() async {
     try {
-      final contacts = await _contactsService.getContacts();
+      final contacts = await context.read<ContactsCubit>().fetch();
 
       if (!mounted) return;
 
@@ -183,100 +180,43 @@ class _SOSScreenState extends State<SOSScreen>
     }
   }
 
-  String _getContactsStatus() {
+  String _getContactsStatus(AppLocalizations l10n) {
     if (_isLoadingContacts) {
-      return 'Loading contacts...';
+      return l10n.sos_contactsLoading;
     }
 
     if (_contacts.isEmpty) {
-      return 'No contacts saved';
+      return l10n.sos_noneConfigured;
     }
 
-    return '${_contacts.length} contact${_contacts.length == 1 ? '' : 's'} ready';
+    return l10n.sos_contactsReady(_contacts.length);
   }
 
-  Future<void> _prepareEmergencySms() async {
-    if (_isOpeningSms) return;
-
+  Future<void> _prepareEmergencySms(AppLocalizations l10n) async {
     if (_isLoadingContacts) {
-      _showMessage('Please wait while contacts are loading.');
+      _showMessage(l10n.sos_waitContacts);
       return;
     }
 
-    if (_contacts.isEmpty) {
-      _showMessage('No trusted contacts saved. Add contacts first.');
-      return;
-    }
+    final position = _locationResult?.status == LocationStatus.success
+        ? _locationResult!.position
+        : null;
 
-    setState(() {
-      _isOpeningSms = true;
-    });
+    final result = await context.read<SosCubit>().prepareEmergencySms(
+      contacts: _contacts,
+      position: position,
+      l10n: l10n,
+    );
 
-    try {
-      final recipients = _contacts
-          .map((contact) => contact.phone)
-          .where((phone) => phone.isNotEmpty)
-          .toList();
-
-      if (recipients.isEmpty) {
-        _showMessage('No valid phone numbers found.');
-        return;
-      }
-
-      final position = _locationResult?.status == LocationStatus.success
-          ? _locationResult!.position
-          : null;
-
-      final message = StringBuffer(
-        'EMERGENCY! I need help. Please contact me as soon as possible.',
-      );
-
-      if (position != null) {
-        final mapsLink =
-            'https://www.google.com/maps/search/?api=1&query=${position.latitude},${position.longitude}';
-
-        message.write('\n\nMy current location:\n$mapsLink');
-      } else {
-        message.write('\n\nMy current location is unavailable.');
-      }
-
-      final smsUri = Uri(
-        scheme: 'sms',
-        path: recipients.join(','),
-        query: 'body=${Uri.encodeComponent(message.toString())}',
-      );
-
-      final opened = await launchUrl(
-        smsUri,
-        mode: LaunchMode.externalApplication,
-      );
-
-      if (!mounted) return;
-
-      if (opened) {
-        setState(() {
-          _smsStatus = 'SMS composer opened - review and send';
-        });
-      } else {
-        _showMessage('Could not open the messaging app.');
-      }
-    } catch (_) {
-      if (mounted) {
-        _showMessage('Something went wrong while preparing the SMS.');
-      }
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isOpeningSms = false;
-        });
-      }
+    if (!mounted) return;
+    if (!result.state && result.message.isNotEmpty) {
+      _showMessage(result.message);
     }
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -284,19 +224,13 @@ class _SOSScreenState extends State<SOSScreen>
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: context.bg,
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Emergency Status',
-            ),
+            AppTopBar(title: l10n.emergency_status),
 
-            const Divider(
-              height: 1,
-              thickness: 1,
-              color: Color(0xFFE9EAF2),
-            ),
+            Divider(height: 1, thickness: 1, color: context.border),
 
             Expanded(
               child: SingleChildScrollView(
@@ -309,16 +243,23 @@ class _SOSScreenState extends State<SOSScreen>
 
                     const SizedBox(height: 22),
 
-                    SosStatusCard(
-                      locationSubtitle: _getLocationStatus(l10n),
-                      locationActionLabel:
-                          _getLocationActionLabel(l10n),
-                      onLocationAction: _handleLocationAction,
-                      contactsSubtitle: _getContactsStatus(),
-                      smsSubtitle: _isOpeningSms
-                          ? 'Preparing SMS...'
-                          : _smsStatus,
-                      onSmsTap: _prepareEmergencySms,
+                    BlocBuilder<SosCubit, Map<String, dynamic>>(
+                      builder: (context, sosState) {
+                        final status = sosState['status'] as String;
+
+                        return SosStatusCard(
+                          locationSubtitle: _getLocationStatus(l10n),
+                          locationActionLabel: _getLocationActionLabel(l10n),
+                          onLocationAction: _handleLocationAction,
+                          contactsSubtitle: _getContactsStatus(l10n),
+                          smsSubtitle: status == 'sending'
+                              ? l10n.sos_smsPreparing
+                              : status == 'sent'
+                              ? l10n.sos_smsOpened
+                              : l10n.sos_smsInitialStatus,
+                          onSmsTap: () => _prepareEmergencySms(l10n),
+                        );
+                      },
                     ),
 
                     const SizedBox(height: 24),

@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'package:as3ifni/l10n/generated/app_localizations.dart';
+
 class SirenActionButton extends StatelessWidget {
   final bool isActive;
   final VoidCallback onPressed;
@@ -14,9 +16,16 @@ class SirenActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     final buttonColor = isActive
-        ? const Color(0xFF1B2540)
+        ? (isDark ? Colors.white : const Color(0xFF1B2540))
         : const Color(0xFFE5384B);
+
+    final foregroundColor = isActive && isDark
+        ? const Color(0xFF1B2540)
+        : Colors.white;
 
     return SizedBox(
       width: double.infinity,
@@ -25,7 +34,7 @@ class SirenActionButton extends StatelessWidget {
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: buttonColor,
-          foregroundColor: Colors.white,
+          foregroundColor: foregroundColor,
           elevation: isActive ? 0 : 4,
           shadowColor: const Color(0x40E5384B),
           shape: RoundedRectangleBorder(
@@ -43,7 +52,7 @@ class SirenActionButton extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             Text(
-              isActive ? 'Stop siren' : 'Start siren',
+              isActive ? l10n.siren_stop : l10n.siren_start,
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 11,
                 fontWeight: FontWeight.w700,

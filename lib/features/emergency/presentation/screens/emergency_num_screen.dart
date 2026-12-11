@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
 
 import '../../../../core/widgets/app_top_bar.dart';
 import '../widgets/emergency_numbers_section.dart';
@@ -10,16 +11,15 @@ import '../widgets/emergency_numbers_section.dart';
 class EmergencyNumScreen extends StatelessWidget {
   const EmergencyNumScreen({super.key});
 
-  static const Color navy = Color(0xFF1B1F3B);
   static const Color teal = Color(0xFF1A9A8F);
-  static const Color gray = Color(0xFF8C90A6);
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F7FB),
+      backgroundColor: context.bg,
       body: SafeArea(
         child: Column(
           children: [
@@ -27,10 +27,10 @@ class EmergencyNumScreen extends StatelessWidget {
               title: l10n.home_emergencyNumbers,
             ),
 
-            const Divider(
+            Divider(
               height: 1,
               thickness: 1,
-              color: Color(0xFFE9EAF2),
+              color: context.border,
             ),
 
             Expanded(
@@ -45,7 +45,7 @@ class EmergencyNumScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildHeader(l10n),
+                      _buildHeader(l10n, context, isDark),
 
                       const SizedBox(height: 36),
 
@@ -53,7 +53,7 @@ class EmergencyNumScreen extends StatelessWidget {
 
                       const SizedBox(height: 14),
 
-                      _buildNotice(l10n),
+                      _buildNotice(l10n, context, isDark),
                     ],
                   ),
                 ),
@@ -65,7 +65,11 @@ class EmergencyNumScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(AppLocalizations l10n) {
+  Widget _buildHeader(
+    AppLocalizations l10n,
+    BuildContext context,
+    bool isDark,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -92,7 +96,7 @@ class EmergencyNumScreen extends StatelessWidget {
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 22,
                 fontWeight: FontWeight.w500,
-                color: navy,
+                color: context.text,
               ),
             ),
           ),
@@ -105,7 +109,7 @@ class EmergencyNumScreen extends StatelessWidget {
           style: GoogleFonts.plusJakartaSans(
             fontSize: 11,
             fontWeight: FontWeight.w400,
-            color: gray,
+            color: context.muted,
           ),
         ),
 
@@ -115,16 +119,20 @@ class EmergencyNumScreen extends StatelessWidget {
           height: 26,
           padding: const EdgeInsets.symmetric(horizontal: 10),
           decoration: BoxDecoration(
-            color: const Color(0xFFE3F4F1),
+            color: isDark
+                ? teal.withValues(alpha: 0.16)
+                : const Color(0xFFE3F4F1),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.wifi_off_rounded,
                 size: 16,
-                color: teal,
+                color: isDark
+                    ? const Color(0xFF55CFC2)
+                    : teal,
               ),
 
               const SizedBox(width: 8),
@@ -134,7 +142,9 @@ class EmergencyNumScreen extends StatelessWidget {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 9,
                   fontWeight: FontWeight.w600,
-                  color: teal,
+                  color: isDark
+                      ? const Color(0xFF55CFC2)
+                      : teal,
                 ),
               ),
             ],
@@ -144,12 +154,18 @@ class EmergencyNumScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildNotice(AppLocalizations l10n) {
+  Widget _buildNotice(
+    AppLocalizations l10n,
+    BuildContext context,
+    bool isDark,
+  ) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFF0F1F6),
+        color: isDark
+            ? context.card
+            : const Color(0xFFF0F1F6),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
@@ -172,7 +188,7 @@ class EmergencyNumScreen extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 9.5,
                     fontWeight: FontWeight.w700,
-                    color: navy,
+                    color: context.text,
                   ),
                 ),
 
@@ -183,7 +199,7 @@ class EmergencyNumScreen extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 7.5,
                     fontWeight: FontWeight.w400,
-                    color: gray,
+                    color: context.muted,
                   ),
                 ),
               ],

@@ -1,7 +1,8 @@
-
+import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
 
 class WelcomeSection extends StatelessWidget {
   const WelcomeSection({super.key});
@@ -47,7 +48,7 @@ class WelcomeSection extends StatelessWidget {
                 fontWeight: FontWeight.w500,
                 height: 1.02,
                 letterSpacing: isArabic ? 0 : -1.25,
-                color: const Color(0xFF17243A),
+                color: context.text,
               ),
             ),
           ),
@@ -62,7 +63,7 @@ class WelcomeSection extends StatelessWidget {
               fontSize: 12,
               fontWeight: FontWeight.w400,
               height: 1.55,
-              color: const Color(0xFF6D7788),
+              color: context.muted,
             ),
           ),
         ],

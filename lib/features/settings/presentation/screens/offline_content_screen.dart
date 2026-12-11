@@ -1,23 +1,18 @@
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:as3ifni/core/widgets/app_top_bar.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
 
 class OfflineContentScreen extends StatelessWidget {
   const OfflineContentScreen({super.key});
 
   static const Color _teal = Color(0xFF1A9A8F);
-  static const Color _navy = Color(0xFF1B1F3B);
-  static const Color _grey = Color(0xFF8C90A6);
-  static const Color _background = Color(0xFFF6F7FB);
   static const Color _storageCard = Color(0xFF1B2540);
-  static const Color _mintTile = Color(0xFFE3F4F1);
-  static const Color _actionTile = Color(0xFFEEF0F6);
-  static const Color _border = Color(0xFFEEF0F6);
 
   // Purely visual fill of the storage bar (matches the design).
-  
   static const double _storageFraction = 0.17;
 
   @override
@@ -104,7 +99,7 @@ class OfflineContentScreen extends StatelessWidget {
 
     return SafeArea(
       child: Scaffold(
-        backgroundColor: _background,
+        backgroundColor: context.bg,
         body: SafeArea(
           child: Column(
             children: [
@@ -133,7 +128,7 @@ class OfflineContentScreen extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
-                        color: _navy,
+                        color: context.text,
                       ),
                     ),
 
@@ -144,7 +139,7 @@ class OfflineContentScreen extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 11,
                         fontWeight: FontWeight.w400,
-                        color: _grey,
+                        color: context.muted,
                       ),
                     ),
 
@@ -152,6 +147,7 @@ class OfflineContentScreen extends StatelessWidget {
 
                     // Storage summary card
                     _buildStorageCard(
+                      context: context,
                       l10n: l10n,
                       guideCount: guides.length,
                     ),
@@ -168,7 +164,7 @@ class OfflineContentScreen extends StatelessWidget {
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
-                            color: _navy,
+                            color: context.text,
                           ),
                         ),
                         Text(
@@ -176,7 +172,7 @@ class OfflineContentScreen extends StatelessWidget {
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 7,
                             fontWeight: FontWeight.w500,
-                            color: _grey,
+                            color: context.muted,
                           ),
                         ),
                       ],
@@ -186,7 +182,7 @@ class OfflineContentScreen extends StatelessWidget {
 
                     // Guide cards (one card per guide)
                     for (final guide in guides) ...[
-                      _buildGuideCard(guide),
+                      _buildGuideCard(context, guide),
                       const SizedBox(height: 8),
                     ],
                   ],
@@ -200,6 +196,7 @@ class OfflineContentScreen extends StatelessWidget {
   }
 
   Widget _buildStorageCard({
+    required BuildContext context,
     required AppLocalizations l10n,
     required int guideCount,
   }) {
@@ -270,16 +267,18 @@ class OfflineContentScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildGuideCard(_GuideInfo guide) {
+  Widget _buildGuideCard(BuildContext context, _GuideInfo guide) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 11),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.card,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: _border),
+        border: Border.all(color: context.border),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
+            color: Colors.black.withValues(alpha: isDark ? 0.10 : 0.03),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -291,7 +290,9 @@ class OfflineContentScreen extends StatelessWidget {
             width: 28,
             height: 28,
             decoration: BoxDecoration(
-              color: _mintTile,
+              color: isDark
+                  ? const Color(0xFF193B38)
+                  : const Color(0xFFE3F4F1),
               borderRadius: BorderRadius.circular(9),
             ),
             child: Icon(
@@ -314,7 +315,7 @@ class OfflineContentScreen extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 8.5,
                     fontWeight: FontWeight.w700,
-                    color: _navy,
+                    color: context.text,
                   ),
                 ),
 
@@ -327,7 +328,7 @@ class OfflineContentScreen extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 6.5,
                     fontWeight: FontWeight.w400,
-                    color: _grey,
+                    color: context.muted,
                   ),
                 ),
               ],
@@ -336,22 +337,21 @@ class OfflineContentScreen extends StatelessWidget {
 
           const SizedBox(width: 8),
 
-         
-
           InkWell(
-            onTap: () {
-             },
+            onTap: () {},
             borderRadius: BorderRadius.circular(8),
             child: Container(
               width: 24,
               height: 24,
               decoration: BoxDecoration(
-                color: _actionTile,
+                color: isDark
+                    ? const Color(0xFF30394B)
+                    : const Color(0xFFEEF0F6),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.delete_outline,
-                color: _grey,
+                color: context.muted,
                 size: 14,
               ),
             ),

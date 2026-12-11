@@ -52,7 +52,7 @@
   "home_educationalSample": "مثال تعليمي",
   "home_sampleContentNotice": "هذا محتوى تجريبي موضّح بوضوح، وليس تنبيهاً حقيقياً للطوارئ.",
   "firstAid_eyebrow": "تصرّف بثقة",
-  "firstAid_title": "الإسعافات الأولية، بوضوح.",
+  "firstAid_title": "الإسعافات الأولية",
   "firstAid_description": "خطوات مرئية تساعدك في اللحظات المهمة.",
   "firstAid_exploreGuides": "استكشف الأدلة المصوّرة",
   "firstAid_searchPlaceholder": "ابحث عن دليل أو عَرَض",
@@ -240,8 +240,6 @@
   "siren_attractAttention": "لفت انتباه من حولك",
   "siren_activeDescription": "يصدر الجهاز تنبيهاً صوتياً متكرراً. احرص على عدم تغطيته.",
   "siren_inactiveDescription": "تعمل الصافرة بشكل مستقل عن الاستغاثة ولا ترسل أي رسالة.",
-  "siren_stop": "إيقاف الصافرة",
-  "siren_start": "تشغيل الصافرة",
   "siren_protectHearing": "احمِ سمعك",
   "siren_hearingWarning": "أبعد الجهاز عن أذنيك أثناء تشغيل الصافرة.",
   "settings_eyebrow": "تجربتك",
@@ -303,23 +301,21 @@
   "sos_notLoadedYet": "لم يتم تحميله بعد",
   "sos_assistanceAvailable": "المساعدة في حالات الطوارئ متاحة أدناه.",
   "sos_locationRetrieving": "جارٍ تحديد الموقع...",
-"sos_locationRetrieved": "تم تحديد الموقع (±{accuracy} م)",
-"@sos_locationRetrieved": {
-  "placeholders": {
-    "accuracy": {
-      "type": "String"
+  "sos_locationRetrieved": "تم تحديد الموقع (±{accuracy} م)",
+  "@sos_locationRetrieved": {
+    "placeholders": {
+      "accuracy": {
+        "type": "String"
+      }
     }
-  }
-},
-"sos_locationServiceDisabled": "خدمات الموقع معطلة",
-"sos_locationPermissionDenied": "تم رفض إذن الموقع",
-"sos_locationPermissionDeniedForever": "إذن الموقع محظور من الإعدادات",
-"sos_locationFailed": "تعذر تحديد الموقع",
-"sos_locationServiceDisabled": "يرجى تشغيل خدمة الموقع في هاتفك لتحديد موقعك الحالي.",
-"sos_openLocationSettings": "فتح إعدادات الموقع",
-"sos_openAppSettings": "فتح إعدادات التطبيق",
-"sos_retryLocation": "إعادة المحاولة",
-  "firstAid_title": "الإسعافات الأولية",
+  },
+  "sos_locationServiceDisabled": "خدمات الموقع معطلة",
+  "sos_locationPermissionDenied": "تم رفض إذن الموقع",
+  "sos_locationPermissionDeniedForever": "إذن الموقع محظور من الإعدادات",
+  "sos_locationFailed": "تعذر تحديد الموقع",
+  "sos_openLocationSettings": "فتح إعدادات الموقع",
+  "sos_openAppSettings": "فتح إعدادات التطبيق",
+  "sos_retryLocation": "إعادة المحاولة",
   "firstAid_heroTag": "تصرّف بثقة",
   "firstAid_heroTitle": "الإسعافات الأولية، بوضوح.",
   "firstAid_heroSubtitle": "خطوات مصوّرة للّحظات المهمّة.",
@@ -328,7 +324,6 @@
   "firstAid_chipUrgent": "عاجل",
   "firstAid_chipInjury": "إصابة",
   "firstAid_chipBasics": "أساسيات",
-  "firstAid_whatHappened": "ماذا حدث؟",
   "firstAid_noGuide": "لم يتم العثور على دليل",
   "firstAid_offline": "بدون إنترنت",
   "firstAid_guideTitle": "دليل {name}",
@@ -342,5 +337,130 @@
   "firstAid_previous": "السابق",
   "firstAid_next": "التالي",
   "firstAid_finish": "إنهاء الدليل",
-  "firstAid_disclaimer": "هذا الدليل يدعم الرعاية الطبية الاحترافية ولا يحلّ محلها."
+  "firstAid_disclaimer": "هذا الدليل يدعم الرعاية الطبية الاحترافية ولا يحلّ محلها.",
+  "privacy_permissionsLater": "سيتوفر الربط بأذونات الجهاز لاحقاً.",
+  "siren_activation": "تعذّر تشغيل صوت صفارة الإنذار.",
+  "emergency_status": "حالة الطوارئ",
+  "sos_smsInitialStatus": "اضغط لتحضير رسالة الطوارئ",
+  "sos_contactsLoading": "جارٍ تحميل جهات الاتصال...",
+  "sos_contactsReady": "{count, plural, =0{لا توجد جهات اتصال جاهزة} =1{جهة اتصال واحدة جاهزة} =2{جهتا اتصال جاهزتان} few{{count} جهات اتصال جاهزة} many{{count} جهة اتصال جاهزة} other{{count} جهة اتصال جاهزة}}",
+  "@sos_contactsReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sos_waitContacts": "يرجى الانتظار حتى يتم تحميل جهات الاتصال.",
+  "sos_noTrustedContacts": "لا توجد جهات اتصال موثوقة محفوظة. أضف جهات اتصال أولاً.",
+  "sos_noValidNumbers": "لم يتم العثور على أرقام هاتف صالحة.",
+  "sos_emergencySmsMessage": "حالة طوارئ! أحتاج إلى المساعدة. يرجى التواصل معي في أقرب وقت ممكن.",
+  "sos_locationUnavailable": "موقعي الحالي غير متاح.",
+  "sos_smsPreparing": "جارٍ تحضير الرسالة...",
+  "sos_smsOpened": "تم فتح تطبيق الرسائل - راجع الرسالة وأرسلها",
+  "sos_smsOpenFailed": "تعذّر فتح تطبيق الرسائل.",
+  "sos_smsError": "حدث خطأ أثناء تحضير رسالة الطوارئ.",
+  "sos_sendEmergencySms": "إرسال رسالة طوارئ نصية",
+  "sos_reviewBeforeSending": "ستتمكن من مراجعة الرسالة قبل إرسالها",
+  "settings_contactsLoading": "جارٍ تحميل جهات الاتصال...",
+  "settings_contactsLoadFailed": "تعذّر تحميل جهات الاتصال",
+  "sos_tapOnceMore": "اضغط مرة أخرى",
+  "sos_doubleTapToActivate": "اضغط مرتين للتفعيل",
+  "siren_card_title": "صافرة الطوارئ",
+  "siren_card_subtitle": "لفت انتباه الأشخاص القريبين",
+  "sos_hero_status": "وضع الطوارئ نشط",
+  "sos_hero_title": "وضع الطوارئ نشط",
+  "sos_hero_description": "المساعدة في حالات الطوارئ متاحة أدناه.",
+  "sos_help_eyebrow": "هل تحتاج إلى مساعدة فورية؟",
+  "sos_call_emergency_services": "اتصل بخدمات الطوارئ",
+  "sos_offline": "دون اتصال",
+  "siren_start": "تشغيل صفارة الإنذار",
+  "siren_stop": "إيقاف صفارة الإنذار",
+  "siren_warning_title": "احمِ سمعك",
+  "siren_warning_description": "أبعد الجهاز عن أذنيك أثناء تشغيل صفارة الإنذار.",
+  "contacts_load_failed": "تعذر تحميل جهات الاتصال.",
+  "contacts_duplicate_phone": "رقم الهاتف هذا محفوظ بالفعل.",
+  "contacts_remove_title": "إزالة جهة الاتصال؟",
+  "contacts_remove_message": "هل أنت متأكد أنك تريد إزالة {name} من جهات الاتصال الموثوقة؟",
+  "@contacts_remove_message": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts_remove_confirm": "إزالة جهة الاتصال",
+  "contacts_cancel": "إلغاء",
+  "contacts_remove_failed": "تعذر إزالة جهة الاتصال.",
+  "contacts_removed_successfully": "تمت إزالة جهة الاتصال بنجاح.",
+  "contacts_save_failed": "تعذر حفظ جهات الاتصال.",
+  "contacts_empty": "لم تتم إضافة أي جهات اتصال بعد.",
+  "quiz_topLevelReached": "لقد وصلت إلى أعلى مستوى!",
+  "quiz_keepGoing": "واصل التقدم للوصول إلى {next}!",
+  "@quiz_keepGoing": {
+    "placeholders": {
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "quiz_leaveTitle": "مغادرة الاختبار؟",
+  "quiz_leaveDescription": "سيتم فقدان تقدمك في هذا الاختبار.",
+  "quiz_keepGoingButton": "متابعة",
+  "quiz_leaveButton": "مغادرة",
+  "quiz_noQuestions": "لا توجد أسئلة لهذا الاختبار حاليًا. قريبًا!",
+  "quiz_correctFeedback": "إجابة صحيحة! أحسنت.",
+  "quiz_incorrectFeedback": "إجابة غير صحيحة. الإجابة الصحيحة هي: {answer}",
+  "@quiz_incorrectFeedback": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts_add_trusted": "إضافة جهة اتصال موثوقة",
+  "contacts_edit_title": "تعديل جهة الاتصال",
+  "contacts_add_title": "إضافة جهة اتصال موثوقة",
+  "contacts_update_description": "حدّث معلومات جهة الاتصال",
+  "contacts_add_description": "أضف شخصًا تثق به إلى قائمة جهات الاتصال للطوارئ",
+  "contacts_full_name": "الاسم الكامل",
+  "contacts_enter_full_name": "أدخل الاسم الكامل",
+  "contacts_name_required": "الاسم مطلوب",
+  "contacts_phone_number": "رقم الهاتف",
+  "contacts_enter_phone": "أدخل رقمًا مكوّنًا من 9 أرقام",
+  "contacts_phone_required": "يرجى إدخال رقم الهاتف",
+  "contacts_phone_invalid": "رقم الهاتف غير صالح",
+  "contacts_save_changes": "حفظ التغييرات",
+  "contacts_save_contact": "حفظ جهة الاتصال",
+  "contacts_stored_device": "مخزّنة على هذا الجهاز",
+  "contacts_trusted_circle": "دائرتك الموثوقة",
+  "contacts_sos_description": "يتلقى هؤلاء الأشخاص رسالة الاستغاثة وموقعك عند توفره.",
+  "contacts_private_storage": "خاصة ومحفوظة محليًا",
+  "quiz_nextQuestion": "<- السؤال التالي",
+  "quiz_greatJob": "عمل رائع!",
+  "quiz_goodEffort": "أحسنت المحاولة!",
+  "quiz_keepLearning": "واصل التعلم، ستصل إلى هدفك!",
+  "quiz_resultsTitle": "اكتمل الاختبار!",
+  "quiz_resultsDescription": "لقد بذلت قصارى جهدك. إليك نتيجتك!",
+  "quiz_correctLabel": "إجابات صحيحة",
+  "quiz_scoreLabel": "النتيجة {score}٪",
+  "@quiz_scoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "quiz_backToQuizzes": "العودة إلى الاختبارات",
+  "quiz_disclaimer": "هذا الاختبار للتعلم ولا يغني عن التدريب المهني على الإسعافات الأولية أو خدمات الطوارئ.",
+  "contacts_saved": "تم حفظ جهة الاتصال",
+  "contacts_nameRequired": "الاسم مطلوب",
+  "contacts_phoneInvalid": "رقم الهاتف غير صالح",
+  "contacts_duplicate": "رقم الهاتف هذا محفوظ مسبقاً",
+  "contacts_saveFailed": "تعذّر حفظ جهة الاتصال. حاول مرة أخرى.",
+  "contacts_removeFailed": "تعذّر حذف جهة الاتصال. حاول مرة أخرى.",
+  "contacts_loadError": "تعذّر تحميل جهات الاتصال.",
+  "contacts_removeTitle": "إزالة جهة الاتصال؟",
+  "contacts_removeAction": "إزالة",
+  "contacts_saved_successfully": "تم حفظ جهة الاتصال"
 }
