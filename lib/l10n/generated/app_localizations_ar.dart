@@ -94,7 +94,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get home_eyebrow => 'نحن هنا عندما تحتاج إلينا';
 
   @override
-  String get home_greeting => 'صباح الخير،\nلست وحدك.';
+  String get home_greeting => 'مرحبا،\nلست وحدك.';
 
   @override
   String get home_subtitle => 'مساعدة سريعة وإرشادات واضحة في اللحظات الحرجة.';

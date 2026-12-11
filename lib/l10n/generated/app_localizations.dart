@@ -269,7 +269,7 @@ abstract class AppLocalizations {
   /// No description provided for @home_greeting.
   ///
   /// In en, this message translates to:
-  /// **'Good morning,\nyou’re not alone.'**
+  /// **'Hello,\nyou’re not alone.'**
   String get home_greeting;
 
   /// No description provided for @home_subtitle.

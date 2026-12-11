@@ -94,7 +94,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get home_eyebrow => 'READY WHEN IT MATTERS';
 
   @override
-  String get home_greeting => 'Good morning,\nyou’re not alone.';
+  String get home_greeting => 'Hello,\nyou’re not alone.';
 
   @override
   String get home_subtitle =>
