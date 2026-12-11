@@ -24,6 +24,7 @@ import 'core/database/db_helper.dart';
 
 import 'features/contacts/logic/contacts_cubit.dart';
 import 'features/sos/logic/sos_cubit.dart';
+import 'features/settings/logic/settings_cubit.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -38,6 +39,7 @@ Future<void> main() async {
         BlocProvider(create: (_) => localeCubit),
         BlocProvider(create: (_) => ContactsCubit()),
         BlocProvider(create: (_) => SosCubit()),
+        BlocProvider(create: (_) => SettingsCubit()),
       ],
       child: const MyApp(),
     )
