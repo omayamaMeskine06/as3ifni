@@ -1,3 +1,4 @@
+import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,23 +32,24 @@ class _FirstAidView extends StatelessWidget {
 
     // label + the category it selects (null = All)
     final chips = <(String, GuideCategory?)>[
-      (t.firstAid_chipAll, null),
-      (t.firstAid_chipUrgent, GuideCategory.urgent),
-      (t.firstAid_chipInjury, GuideCategory.injury),
-      (t.firstAid_chipBasics, GuideCategory.basics),
+      (t.firstAid_filterAll, null),
+      (t.firstAid_filterUrgent, GuideCategory.urgent),
+      (t.firstAid_filterInjury, GuideCategory.injury),
+      (t.firstAid_filterBasics, GuideCategory.basics),
     ];
 
     return Scaffold(
-      backgroundColor: FirstAidColors.background,
+      backgroundColor: context.bg,
       body: SafeArea(
         child: Column(
           children: [
-            FirstAidTopBar(title: t.firstAid_title),
+            // Short page title (the big hero title is inside the card below)
+            FirstAidTopBar(title: t.nav_firstAid),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  // Hero card
+                  // Hero card: brand colors + white text, same in both modes
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
@@ -62,17 +64,17 @@ class _FirstAidView extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(t.firstAid_heroTag,
+                        Text(t.firstAid_eyebrow,
                             style: const TextStyle(
                                 color: Colors.white70, fontSize: 10)),
                         const SizedBox(height: 8),
-                        Text(t.firstAid_heroTitle,
+                        Text(t.firstAid_title,
                             style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 22,
                                 fontWeight: FontWeight.w600)),
                         const SizedBox(height: 4),
-                        Text(t.firstAid_heroSubtitle,
+                        Text(t.firstAid_description,
                             style: const TextStyle(
                                 color: Colors.white70, fontSize: 12)),
                       ],
@@ -83,14 +85,15 @@ class _FirstAidView extends StatelessWidget {
                   // Search bar: reports the text to the Cubit
                   TextField(
                     onChanged: cubit.search,
+                    style: TextStyle(fontSize: 14, color: context.text),
                     decoration: InputDecoration(
-                      hintText: t.firstAid_searchHint,
-                      hintStyle: const TextStyle(
-                          fontSize: 13, color: FirstAidColors.textGrey),
-                      prefixIcon: const Icon(Icons.search,
-                          size: 20, color: FirstAidColors.textGrey),
+                      hintText: t.firstAid_searchPlaceholder,
+                      hintStyle:
+                          TextStyle(fontSize: 13, color: context.muted),
+                      prefixIcon:
+                          Icon(Icons.search, size: 20, color: context.muted),
                       filled: true,
-                      fillColor: Colors.white,
+                      fillColor: context.card,
                       contentPadding:
                           const EdgeInsets.symmetric(vertical: 0),
                       border: OutlineInputBorder(
@@ -110,6 +113,7 @@ class _FirstAidView extends StatelessWidget {
                           // Category chips
                           Wrap(
                             spacing: 8,
+                            runSpacing: 8,
                             children: [
                               for (final (label, category) in chips)
                                 GestureDetector(
@@ -120,7 +124,7 @@ class _FirstAidView extends StatelessWidget {
                                     decoration: BoxDecoration(
                                       color: state.category == category
                                           ? FirstAidColors.teal
-                                          : Colors.white,
+                                          : context.card,
                                       borderRadius:
                                           BorderRadius.circular(20),
                                     ),
@@ -131,7 +135,7 @@ class _FirstAidView extends StatelessWidget {
                                         fontWeight: FontWeight.w600,
                                         color: state.category == category
                                             ? Colors.white
-                                            : FirstAidColors.textDark,
+                                            : context.text,
                                       ),
                                     ),
                                   ),
@@ -141,10 +145,10 @@ class _FirstAidView extends StatelessWidget {
                           const SizedBox(height: 20),
 
                           Text(t.firstAid_whatHappened,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.w600,
-                                  color: FirstAidColors.textDark)),
+                                  color: context.text)),
                           const SizedBox(height: 12),
 
                           if (state.guides.isEmpty)
@@ -152,9 +156,8 @@ class _FirstAidView extends StatelessWidget {
                               padding:
                                   const EdgeInsets.symmetric(vertical: 32),
                               child: Center(
-                                child: Text(t.firstAid_noGuide,
-                                    style: const TextStyle(
-                                        color: FirstAidColors.textGrey)),
+                                child: Text(t.firstAid_noGuideFound,
+                                    style: TextStyle(color: context.muted)),
                               ),
                             )
                           else

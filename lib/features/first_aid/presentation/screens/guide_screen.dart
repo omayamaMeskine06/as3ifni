@@ -1,3 +1,4 @@
+import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -54,9 +55,27 @@ class _GuideView extends StatelessWidget {
         final stepText = text.steps[index]; // translated words of this step
         final total = guide.steps.length;
         final isLast = index == total - 1;
+        final isDark = context.isDark;
+
+        // "Important" box: warm yellow in light mode, a soft amber tint with
+        // light amber text in dark mode (so the text stays readable).
+        final importantBg = isDark
+            ? const Color(0xFFFFB020).withValues(alpha: 0.16)
+            : const Color(0xFFFFF1DB);
+        final importantText =
+            isDark ? const Color(0xFFFFD58A) : const Color(0xFF8A5A00);
+
+        // "What not to do" box: red tint, a bit stronger and with a lighter
+        // red text in dark mode.
+        final warnBg =
+            FirstAidColors.red.withValues(alpha: isDark ? 0.18 : 0.08);
+        final warnText =
+            isDark ? const Color(0xFFFF8A8F) : FirstAidColors.red;
+
+        final image = GuideImage(guide: guide, step: step, iconSize: 72);
 
         return Scaffold(
-          backgroundColor: FirstAidColors.background,
+          backgroundColor: context.bg,
           body: SafeArea(
             child: Column(
               children: [
@@ -78,7 +97,7 @@ class _GuideView extends StatelessWidget {
                                     .withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(8),
                               ),
-                              child: Text(t.firstAid_highPriority,
+                              child: Text(t.guide_highPriority,
                                   style: const TextStyle(
                                       fontSize: 10,
                                       fontWeight: FontWeight.w700,
@@ -89,7 +108,7 @@ class _GuideView extends StatelessWidget {
                           ElevatedButton.icon(
                             onPressed: () {}, // url_launcher: next step
                             icon: const Icon(Icons.call, size: 16),
-                            label: Text(t.firstAid_callHelp),
+                            label: Text(t.guide_callHelp),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: FirstAidColors.red,
                               foregroundColor: Colors.white,
@@ -103,10 +122,9 @@ class _GuideView extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(t.firstAid_stepOf(index + 1, total),
-                              style: const TextStyle(
-                                  fontSize: 12,
-                                  color: FirstAidColors.textGrey)),
+                          Text(t.guide_stepProgress(index + 1, total),
+                              style: TextStyle(
+                                  fontSize: 12, color: context.muted)),
                           Text('${(((index + 1) / total) * 100).round()}%',
                               style: const TextStyle(
                                   fontSize: 12, color: FirstAidColors.teal)),
@@ -116,7 +134,9 @@ class _GuideView extends StatelessWidget {
                       LinearProgressIndicator(
                         value: (index + 1) / total,
                         color: FirstAidColors.teal,
-                        backgroundColor: Colors.white,
+                        // white track in light mode, visible track in dark
+                        backgroundColor:
+                            isDark ? context.border : context.card,
                         minHeight: 5,
                         borderRadius: BorderRadius.circular(4),
                       ),
@@ -127,12 +147,26 @@ class _GuideView extends StatelessWidget {
                         height: 240,
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: guide.color.withValues(alpha: 0.12),
+                          color: guide.color
+                              .withValues(alpha: isDark ? 0.22 : 0.12),
                           borderRadius: BorderRadius.circular(24),
                         ),
                         child: Center(
-                          child: GuideImage(
-                              guide: guide, step: step, iconSize: 72),
+                          // The PNGs have a white background. In dark mode we
+                          // give them a rounded white frame so they look
+                          // intentional instead of a hard white block.
+                          child: isDark
+                              ? ClipRRect(
+                                  borderRadius: BorderRadius.circular(18),
+                                  child: ColoredBox(
+                                    color: Colors.white,
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8),
+                                      child: image,
+                                    ),
+                                  ),
+                                )
+                              : image,
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -149,11 +183,17 @@ class _GuideView extends StatelessWidget {
                               height: 26,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
+                                // done = teal, current = strong text color
+                                // (dark navy / light grey), next = card color
                                 color: i < index
                                     ? FirstAidColors.teal
                                     : i == index
-                                        ? FirstAidColors.textDark
-                                        : Colors.white,
+                                        ? context.text
+                                        : context.card,
+                                // a thin border keeps the "next" dots visible
+                                border: i > index
+                                    ? Border.all(color: context.border)
+                                    : null,
                               ),
                               child: Center(
                                 child: i < index
@@ -162,9 +202,10 @@ class _GuideView extends StatelessWidget {
                                     : Text('${i + 1}',
                                         style: TextStyle(
                                             fontSize: 11,
+                                            // opposite of the current dot
                                             color: i == index
-                                                ? Colors.white
-                                                : FirstAidColors.textGrey)),
+                                                ? context.bg
+                                                : context.muted)),
                               ),
                             ),
                         ],
@@ -175,43 +216,51 @@ class _GuideView extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: context.card,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(t.firstAid_doThisNow,
+                            Text(t.guide_doThisNow,
                                 style: const TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w700,
                                     color: FirstAidColors.teal)),
                             const SizedBox(height: 6),
                             Text(stepText.title,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.w600,
-                                    color: FirstAidColors.textDark)),
+                                    color: context.text)),
                             const SizedBox(height: 6),
                             Text(stepText.instruction,
-                                style: const TextStyle(
-                                    fontSize: 13,
-                                    color: FirstAidColors.textGrey)),
+                                style: TextStyle(
+                                    fontSize: 13, color: context.muted)),
                             if (stepText.importantNote != null) ...[
                               const SizedBox(height: 12),
                               Container(
                                 width: double.infinity,
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFFFF1DB),
+                                  color: importantBg,
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: Text(
-                                    t.firstAid_important(
-                                        stepText.importantNote!),
-                                    style: const TextStyle(
-                                        fontSize: 12,
-                                        color: Color(0xFF8A5A00))),
+                                // label (bold) + the note of this step
+                                child: Text.rich(
+                                  TextSpan(
+                                    style: TextStyle(
+                                        fontSize: 12, color: importantText),
+                                    children: [
+                                      TextSpan(
+                                        text: '${t.guide_important}: ',
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.w700),
+                                      ),
+                                      TextSpan(text: stepText.importantNote!),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ],
                           ],
@@ -225,13 +274,23 @@ class _GuideView extends StatelessWidget {
                           width: double.infinity,
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: FirstAidColors.red.withValues(alpha: 0.08),
+                            color: warnBg,
                             borderRadius: BorderRadius.circular(14),
                           ),
-                          child: Text(
-                              t.firstAid_whatNotToDo(stepText.whatNotToDo!),
-                              style: const TextStyle(
-                                  fontSize: 12, color: FirstAidColors.red)),
+                          child: Text.rich(
+                            TextSpan(
+                              style:
+                                  TextStyle(fontSize: 12, color: warnText),
+                              children: [
+                                TextSpan(
+                                  text: '${t.guide_whatNotToDo}: ',
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.w700),
+                                ),
+                                TextSpan(text: stepText.whatNotToDo!),
+                              ],
+                            ),
+                          ),
                         ),
                       ],
                       const SizedBox(height: 16),
@@ -242,8 +301,13 @@ class _GuideView extends StatelessWidget {
                           Expanded(
                             child: OutlinedButton.icon(
                               onPressed: index == 0 ? null : cubit.previous,
+                              // arrow_back flips by itself in Arabic
                               icon: const Icon(Icons.arrow_back, size: 16),
-                              label: Text(t.firstAid_previous),
+                              label: Text(t.common_previous),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: context.text,
+                                side: BorderSide(color: context.border),
+                              ),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -255,8 +319,9 @@ class _GuideView extends StatelessWidget {
                               icon: Icon(
                                   isLast ? Icons.check : Icons.arrow_forward,
                                   size: 16),
-                              label: Text(
-                                  isLast ? t.firstAid_finish : t.firstAid_next),
+                              label: Text(isLast
+                                  ? t.common_finish
+                                  : t.common_next),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: FirstAidColors.red,
                                 foregroundColor: Colors.white,
@@ -268,10 +333,10 @@ class _GuideView extends StatelessWidget {
                       const SizedBox(height: 12),
                       Center(
                         child: Text(
-                          t.firstAid_disclaimer,
+                          t.guide_medicalDisclaimer,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
-                              fontSize: 10, color: FirstAidColors.textGrey),
+                          style:
+                              TextStyle(fontSize: 10, color: context.muted),
                         ),
                       ),
                     ],

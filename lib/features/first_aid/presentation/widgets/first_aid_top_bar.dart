@@ -1,8 +1,9 @@
+
+import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/widgets/app_top_bar.dart';
 
-/// The team's AppTopBar + a safe back button: if there is no page to go
-/// back to, it goes to Home instead of doing nothing.
+
 class FirstAidTopBar extends StatelessWidget {
   final String title;
   const FirstAidTopBar({super.key, required this.title});
@@ -23,7 +24,8 @@ class FirstAidTopBar extends StatelessWidget {
             }
           },
         ),
-        const Divider(height: 1, thickness: 1, color: Color(0xFFE9EAF2)),
+        // The divider follows the theme (light or dark).
+        Divider(height: 1, thickness: 1, color: context.border),
       ],
     );
   }
