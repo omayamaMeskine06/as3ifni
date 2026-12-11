@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../data/models/first_aid_guide.dart';
 import 'first_aid_colors.dart';
 import 'guide_image.dart';
@@ -6,8 +7,14 @@ import 'guide_image.dart';
 class TopicCard extends StatelessWidget {
   final FirstAidGuide guide;
   final VoidCallback onTap;
+  final bool completed; // true = show the Done tick
 
-  const TopicCard({super.key, required this.guide, required this.onTap});
+  const TopicCard({
+    super.key,
+    required this.guide,
+    required this.onTap,
+    this.completed = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,14 +29,22 @@ class TopicCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 34,
-                height: 34,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(guide.icon, size: 20, color: guide.color),
+              Row(
+                children: [
+                  Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(guide.icon, size: 20, color: guide.color),
+                  ),
+                  const Spacer(),
+                  if (completed)
+                    const Icon(Icons.check_circle,
+                        size: 22, color: greenButtonColor),
+                ],
               ),
               Expanded(
                 child: Padding(
