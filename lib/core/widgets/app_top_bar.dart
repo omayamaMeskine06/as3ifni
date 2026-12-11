@@ -33,7 +33,9 @@ class AppTopBar extends StatelessWidget {
               )
             else
               const SizedBox(width: 42),
+
             const Spacer(),
+
             SizedBox(
               width: 190,
               child: Text(
@@ -48,11 +50,11 @@ class AppTopBar extends StatelessWidget {
                 ),
               ),
             ),
+
             const Spacer(),
-            _TopBarButton(
-              icon: Icons.menu,
-              onTap: onMenu,
-            ),
+
+            // Preserve the original menu button space
+            const SizedBox(width: 42),
           ],
         ),
       ),
