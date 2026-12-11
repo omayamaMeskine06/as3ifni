@@ -24,7 +24,7 @@ class FirstAidTopBar extends StatelessWidget {
             }
           },
         ),
-        // The divider follows the theme (light or dark).
+        // The divider follows the theme (light or dark)
         Divider(height: 1, thickness: 1, color: context.border),
       ],
     );
