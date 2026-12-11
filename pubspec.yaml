@@ -87,7 +87,7 @@ flutter:
     - assets/images/guide_storyset_132_images_newVersion/guide_storyset/co/
 flutter_launcher_icons:
   android: true
-  ios: true
-  image_path: "assets/icons/as3ifni_logo_white_background.png"
+  ios: false
+  image_path: "assets/icons/app_icon.png"
   adaptive_icon_background: "#FFFFFF"
-  adaptive_icon_foreground: "assets/images/as3ifni_symbol_only.png"
+  adaptive_icon_foreground: "assets/icons/app_icon_foreground.png"
