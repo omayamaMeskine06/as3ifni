@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../data/models/first_aid_guide.dart';
 
-/// Shows a step's illustration, or the guide icon if there is none.
+/// Shows a step's illustration, or the guide icon if there is none
 class GuideImage extends StatelessWidget {
   final FirstAidGuide guide;
   final GuideStep? step;

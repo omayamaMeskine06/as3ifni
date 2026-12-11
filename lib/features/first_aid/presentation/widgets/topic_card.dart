@@ -1,12 +1,11 @@
+import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../data/first_aid_translations_ar.dart';
 import '../../data/models/first_aid_guide.dart';
 import 'first_aid_colors.dart';
 import 'guide_image.dart';
-import '../../data/first_aid_translations_ar.dart';
-
-
 
 class TopicCard extends StatelessWidget {
   final FirstAidGuide guide;
@@ -24,8 +23,24 @@ class TopicCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     final text = guide.textFor(Localizations.localeOf(context).languageCode);
+
+    // The tint of the guide color, mixed onto the page background.
+    // A bit stronger in dark mode so the card does not disappear.
+    final cardColor = Color.alphaBlend(
+      guide.color.withValues(alpha: context.isDark ? 0.22 : 0.12),
+      context.bg,
+    );
+
+    // The PNG pictures have a white background. In dark mode we give them
+    // a small rounded white frame so they look intentional, not like a hole.
+    final image = GuideImage(
+      guide: guide,
+      step: guide.coverStep,
+      iconSize: 48,
+    );
+
     return Material(
-      color: guide.color.withValues(alpha: 0.12),
+      color: cardColor,
       borderRadius: BorderRadius.circular(24),
       child: InkWell(
         borderRadius: BorderRadius.circular(24),
@@ -41,7 +56,7 @@ class TopicCard extends StatelessWidget {
                     width: 34,
                     height: 34,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: context.card,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Icon(guide.icon, size: 20, color: guide.color),
@@ -56,35 +71,42 @@ class TopicCard extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   child: Center(
-                    child: GuideImage(
-                      guide: guide,
-                      step: guide.coverStep,
-                      iconSize: 48,
-                    ),
+                    child: context.isDark
+                        ? ClipRRect(
+                            borderRadius: BorderRadius.circular(14),
+                            child: ColoredBox(
+                              color: Colors.white,
+                              child: Padding(
+                                padding: const EdgeInsets.all(4),
+                                child: image,
+                              ),
+                            ),
+                          )
+                        : image,
                   ),
                 ),
               ),
               Text(text.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: FirstAidColors.textDark)),
+                      color: context.text)),
               const SizedBox(height: 2),
               Text(text.description,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      fontSize: 11, color: FirstAidColors.textGrey)),
+                  style: TextStyle(fontSize: 11, color: context.muted)),
               const SizedBox(height: 6),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(t.firstAid_offline,
-                      style: TextStyle(
+                  Text(t.firstAid_offlineLabel,
+                      style: const TextStyle(
                           fontSize: 11, color: FirstAidColors.teal)),
-                  Icon(Icons.arrow_forward,
+                  // arrow_forward flips by itself in Arabic (right-to-left).
+                  const Icon(Icons.arrow_forward,
                       size: 16, color: FirstAidColors.teal),
                 ],
               ),
