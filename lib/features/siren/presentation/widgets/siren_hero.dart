@@ -1,11 +1,22 @@
 
 import 'package:flutter/material.dart';
 
+
 class SirenHero extends StatelessWidget {
   const SirenHero({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    final circleColor = isDark
+        ? const Color(0xFF65313B)
+        : const Color(0xFFF8D9DE);
+
+    final backgroundColor = isDark
+        ? const Color(0xFF492B34)
+        : const Color(0xFFFFE1E4);
+
     return SizedBox(
       width: 190,
       height: 190,
@@ -18,7 +29,7 @@ class SirenHero extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: const Color(0xFFF8D9DE),
+                color: circleColor,
                 width: 1,
               ),
             ),
@@ -29,7 +40,7 @@ class SirenHero extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: const Color(0xFFF8D9DE),
+                color: circleColor,
                 width: 1,
               ),
             ),
@@ -40,7 +51,7 @@ class SirenHero extends StatelessWidget {
               width: 104,
               height: 104,
               decoration: BoxDecoration(
-                color: const Color(0xFFFFE1E4),
+                color: backgroundColor,
                 borderRadius: BorderRadius.circular(32),
               ),
               child: const Center(

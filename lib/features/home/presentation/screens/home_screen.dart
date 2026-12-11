@@ -91,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen>{
       sosTimer?.cancel();
 
       // Start a new 2-second timer
-      sosTimer = Timer(const Duration(seconds: 3), () {
+      sosTimer = Timer(const Duration(seconds: 2), () {
         setState(() {
           hasFirstTap = false;
         });

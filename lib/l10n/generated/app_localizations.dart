@@ -1925,7 +1925,7 @@ abstract class AppLocalizations {
   /// No description provided for @sos_locationServiceDisabled.
   ///
   /// In en, this message translates to:
-  /// **'Please turn on your phone\'s Location to retrieve your current location.'**
+  /// **'Location services are turned off'**
   String get sos_locationServiceDisabled;
 
   /// No description provided for @sos_locationPermissionDenied.
@@ -1963,6 +1963,361 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get sos_retryLocation;
+
+
+  /// No description provided for @privacy_permissionsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Device permissions integration will be available later.'**
+  String get privacy_permissionsLater;
+
+  /// No description provided for @siren_activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to play the siren sound.'**
+  String get siren_activation;
+
+  /// No description provided for @emergency_status.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Status'**
+  String get emergency_status;
+
+  /// No description provided for @sos_smsInitialStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to prepare emergency SMS'**
+  String get sos_smsInitialStatus;
+
+  /// No description provided for @sos_contactsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading contacts...'**
+  String get sos_contactsLoading;
+
+  /// No description provided for @sos_contactsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 contact ready} other{{count} contacts ready}}'**
+  String sos_contactsReady(int count);
+
+  /// No description provided for @sos_waitContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait while contacts are loading.'**
+  String get sos_waitContacts;
+
+  /// No description provided for @sos_noTrustedContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'No trusted contacts saved. Add contacts first.'**
+  String get sos_noTrustedContacts;
+
+  /// No description provided for @sos_noValidNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'No valid phone numbers found.'**
+  String get sos_noValidNumbers;
+
+  /// No description provided for @sos_emergencySmsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'EMERGENCY! I need help. Please contact me as soon as possible.'**
+  String get sos_emergencySmsMessage;
+
+  /// No description provided for @sos_locationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'My current location is unavailable.'**
+  String get sos_locationUnavailable;
+
+  /// No description provided for @sos_smsPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing SMS...'**
+  String get sos_smsPreparing;
+
+  /// No description provided for @sos_smsOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS composer opened - review and send'**
+  String get sos_smsOpened;
+
+  /// No description provided for @sos_smsOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the messaging app.'**
+  String get sos_smsOpenFailed;
+
+  /// No description provided for @sos_smsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while preparing the SMS.'**
+  String get sos_smsError;
+
+  /// No description provided for @sos_sendEmergencySms.
+  ///
+  /// In en, this message translates to:
+  /// **'Send emergency SMS'**
+  String get sos_sendEmergencySms;
+
+  /// No description provided for @sos_reviewBeforeSending.
+  ///
+  /// In en, this message translates to:
+  /// **'You will review the message before sending'**
+  String get sos_reviewBeforeSending;
+
+  /// No description provided for @settings_contactsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading contacts...'**
+  String get settings_contactsLoading;
+
+  /// No description provided for @settings_contactsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load contacts'**
+  String get settings_contactsLoadFailed;
+
+  /// No description provided for @sos_tapOnceMore.
+  ///
+  /// In en, this message translates to:
+  /// **'TAP ONCE MORE'**
+  String get sos_tapOnceMore;
+
+  /// No description provided for @sos_doubleTapToActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'DOUBLE TAP TO ACTIVATE'**
+  String get sos_doubleTapToActivate;
+
+  /// No description provided for @siren_card_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency siren'**
+  String get siren_card_title;
+
+  /// No description provided for @siren_card_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attract attention nearby'**
+  String get siren_card_subtitle;
+
+  /// No description provided for @sos_hero_status.
+  ///
+  /// In en, this message translates to:
+  /// **'EMERGENCY MODE ACTIVE'**
+  String get sos_hero_status;
+
+  /// No description provided for @sos_hero_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency mode active'**
+  String get sos_hero_title;
+
+  /// No description provided for @sos_hero_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency assistance is available below.'**
+  String get sos_hero_description;
+
+  /// No description provided for @sos_help_eyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'NEED IMMEDIATE HELP?'**
+  String get sos_help_eyebrow;
+
+  /// No description provided for @sos_call_emergency_services.
+  ///
+  /// In en, this message translates to:
+  /// **'Call emergency services'**
+  String get sos_call_emergency_services;
+
+  /// No description provided for @sos_offline.
+  ///
+  /// In en, this message translates to:
+  /// **'OFFLINE'**
+  String get sos_offline;
+
+  /// No description provided for @siren_warning_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect your hearing'**
+  String get siren_warning_title;
+
+  /// No description provided for @siren_warning_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the device away from your ears when the siren is active.'**
+  String get siren_warning_description;
+
+  /// No description provided for @contacts_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load contacts.'**
+  String get contacts_load_failed;
+
+  /// No description provided for @contacts_duplicate_phone.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone number is already saved.'**
+  String get contacts_duplicate_phone;
+
+  /// No description provided for @contacts_remove_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove contact?'**
+  String get contacts_remove_title;
+
+  /// No description provided for @contacts_remove_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to remove {name} from your trusted contacts?'**
+  String contacts_remove_message(String name);
+
+  /// No description provided for @contacts_remove_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove contact'**
+  String get contacts_remove_confirm;
+
+  /// No description provided for @contacts_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get contacts_cancel;
+
+  /// No description provided for @contacts_remove_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove contact.'**
+  String get contacts_remove_failed;
+
+  /// No description provided for @contacts_removed_successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact removed successfully.'**
+  String get contacts_removed_successfully;
+
+  /// No description provided for @contacts_save_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save contacts.'**
+  String get contacts_save_failed;
+
+  /// No description provided for @contacts_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No contacts added yet.'**
+  String get contacts_empty;
+
+  /// No description provided for @contacts_add_trusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Add trusted contact'**
+  String get contacts_add_trusted;
+
+  /// No description provided for @contacts_edit_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit contact'**
+  String get contacts_edit_title;
+
+  /// No description provided for @contacts_add_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add trusted contact'**
+  String get contacts_add_title;
+
+  /// No description provided for @contacts_update_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your contact information'**
+  String get contacts_update_description;
+
+  /// No description provided for @contacts_add_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Add someone you trust to your emergency circle'**
+  String get contacts_add_description;
+
+  /// No description provided for @contacts_full_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get contacts_full_name;
+
+  /// No description provided for @contacts_enter_full_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter full name'**
+  String get contacts_enter_full_name;
+
+  /// No description provided for @contacts_name_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a name'**
+  String get contacts_name_required;
+
+  /// No description provided for @contacts_phone_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get contacts_phone_number;
+
+  /// No description provided for @contacts_enter_phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 9-digit number'**
+  String get contacts_enter_phone;
+
+  /// No description provided for @contacts_phone_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a phone number'**
+  String get contacts_phone_required;
+
+  /// No description provided for @contacts_phone_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 9 digits starting with 5, 6 or 7'**
+  String get contacts_phone_invalid;
+
+  /// No description provided for @contacts_save_changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get contacts_save_changes;
+
+  /// No description provided for @contacts_save_contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Save contact'**
+  String get contacts_save_contact;
+
+  /// No description provided for @contacts_stored_device.
+  ///
+  /// In en, this message translates to:
+  /// **'STORED ON THIS DEVICE'**
+  String get contacts_stored_device;
+
+  /// No description provided for @contacts_trusted_circle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trusted circle'**
+  String get contacts_trusted_circle;
+
+  /// No description provided for @contacts_sos_description.
+  ///
+  /// In en, this message translates to:
+  /// **'These people receive your SOS message and available location.'**
+  String get contacts_sos_description;
+
+  /// No description provided for @contacts_private_storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Private and locally stored'**
+  String get contacts_private_storage;
 
   /// No description provided for @quiz_topLevelReached.
   ///
@@ -2078,47 +2433,6 @@ abstract class AppLocalizations {
   /// **'This quiz is for learning and does not replace professional first-aid training or emergency services.'**
   String get quiz_disclaimer;
 
-  /// No description provided for @contacts_saved.
-  ///
-  /// In en, this message translates to:
-  /// **'Contact saved'**
-  String get contacts_saved;
-
-  /// No description provided for @contacts_nameRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Name is required'**
-  String get contacts_nameRequired;
-
-  /// No description provided for @contacts_phoneInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone number is not valid'**
-  String get contacts_phoneInvalid;
-
-  /// No description provided for @contacts_duplicate.
-  ///
-  /// In en, this message translates to:
-  /// **'This phone number is already saved'**
-  String get contacts_duplicate;
-
-  /// No description provided for @contacts_saveFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not save the contact. Please try again.'**
-  String get contacts_saveFailed;
-
-  /// No description provided for @contacts_removeFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not remove the contact. Please try again.'**
-  String get contacts_removeFailed;
-
-  /// No description provided for @contacts_loadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load your contacts.'**
-  String get contacts_loadError;
 }
 
 class _AppLocalizationsDelegate

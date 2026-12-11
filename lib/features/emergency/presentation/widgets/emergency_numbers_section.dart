@@ -4,15 +4,14 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
 
 class EmergencyNumbersSection extends StatelessWidget {
   const EmergencyNumbersSection({super.key});
 
-  static const Color navy = Color(0xFF1B1F3B);
-  static const Color gray = Color(0xFF8C90A6);
   static const Color red = Color(0xFFE5384B);
 
- static const List<_EmergencyService> _services = [
+  static const List<_EmergencyService> _services = [
     _EmergencyService(
       title: _policeTitle,
       description: _policeDescription,
@@ -126,8 +125,6 @@ class _ServiceCard extends StatelessWidget {
   final AppLocalizations l10n;
   final VoidCallback onCall;
 
-  static const Color navy = Color(0xFF1B1F3B);
-  static const Color gray = Color(0xFF8C90A6);
   static const Color red = Color(0xFFE5384B);
 
   @override
@@ -136,15 +133,15 @@ class _ServiceCard extends StatelessWidget {
       height: 92,
       padding: const EdgeInsets.symmetric(horizontal: 13),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.card,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: const Color(0xFFEEF0F6),
+          color: context.border,
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF1B1F3B).withValues(alpha: 0.04),
+            color: context.text.withValues(alpha: 0.04),
             blurRadius: 12,
             offset: const Offset(0, 3),
           ),
@@ -181,7 +178,7 @@ class _ServiceCard extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w700,
-                    color: navy,
+                    color: context.text,
                   ),
                 ),
 
@@ -194,7 +191,7 @@ class _ServiceCard extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 8.5,
                     fontWeight: FontWeight.w400,
-                    color: gray,
+                    color: context.muted,
                   ),
                 ),
 
@@ -206,7 +203,7 @@ class _ServiceCard extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
-                    color: navy,
+                    color: context.text,
                   ),
                 ),
               ],

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:as3ifni/features/quizzes/logic/quiz_cubit.dart';
 import 'package:as3ifni/features/quizzes/logic/quiz_state.dart';
-import '../widgets/quiz_colors.dart';
+
 import 'quiz_question_screen.dart';
 import 'quiz_results_screen.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -63,11 +63,11 @@ class _QuizFlowView extends StatelessWidget{
         final Widget body;
         if (state.questions.isEmpty) {
           body= Scaffold(
-            backgroundColor: QuizzColors.bg,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             body: Center(
               child: Text(
                 l10n.quiz_noQuestions,
-                style: TextStyle(color: QuizzColors.navy, fontSize: 16),
+                style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 16),
               ),
             ),
           );

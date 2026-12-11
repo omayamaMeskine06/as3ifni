@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:as3ifni/features/contacts/data/models/contact.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
 
 class ContactCard extends StatelessWidget {
   final Contact contact;
@@ -17,14 +18,16 @@ class ContactCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       height: 58,
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 7),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.card,
         borderRadius: BorderRadius.circular(17),
         border: Border.all(
-          color: const Color(0xFFE9EDF3),
+          color: context.border,
           width: 1,
         ),
       ),
@@ -35,7 +38,9 @@ class ContactCard extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: const Color(0xFFE4F4F2),
+              color: isDark
+                  ? const Color(0xFF193B38)
+                  : const Color(0xFFE4F4F2),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
@@ -60,7 +65,7 @@ class ContactCard extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF172B4D),
+                    color: context.text,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -69,7 +74,7 @@ class ContactCard extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 9,
                     fontWeight: FontWeight.w400,
-                    color: const Color(0xFF718096),
+                    color: context.muted,
                   ),
                 ),
               ],
@@ -81,7 +86,9 @@ class ContactCard extends StatelessWidget {
           // Edit button
           _ContactActionButton(
             icon: Icons.edit_outlined,
-            color: const Color(0xFF26364D),
+            color: isDark
+                ? const Color(0xFFD5DCE8)
+                : const Color(0xFF26364D),
             onPressed: onEdit,
           ),
 
@@ -112,11 +119,15 @@ class _ContactActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return SizedBox(
       width: 29,
       height: 29,
       child: Material(
-        color: const Color(0xFFF1F3F8),
+        color: isDark
+            ? const Color(0xFF30394B)
+            : const Color(0xFFF1F3F8),
         borderRadius: BorderRadius.circular(9),
         child: InkWell(
           onTap: onPressed,

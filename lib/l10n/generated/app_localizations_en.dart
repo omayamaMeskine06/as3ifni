@@ -1004,8 +1004,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sos_locationServiceDisabled =>
-      'Please turn on your phone\'s Location to retrieve your current location.';
+  String get sos_locationServiceDisabled => 'Location services are turned off';
 
   @override
   String get sos_locationPermissionDenied => 'Location permission denied';
@@ -1027,6 +1026,200 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sos_retryLocation => 'Retry';
 
   @override
+
+  String get privacy_permissionsLater =>
+      'Device permissions integration will be available later.';
+
+  @override
+  String get siren_activation => 'Unable to play the siren sound.';
+
+  @override
+  String get emergency_status => 'Emergency Status';
+
+  @override
+  String get sos_smsInitialStatus => 'Tap to prepare emergency SMS';
+
+  @override
+  String get sos_contactsLoading => 'Loading contacts...';
+
+  @override
+  String sos_contactsReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contacts ready',
+      one: '1 contact ready',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sos_waitContacts => 'Please wait while contacts are loading.';
+
+  @override
+  String get sos_noTrustedContacts =>
+      'No trusted contacts saved. Add contacts first.';
+
+  @override
+  String get sos_noValidNumbers => 'No valid phone numbers found.';
+
+  @override
+  String get sos_emergencySmsMessage =>
+      'EMERGENCY! I need help. Please contact me as soon as possible.';
+
+  @override
+  String get sos_locationUnavailable => 'My current location is unavailable.';
+
+  @override
+  String get sos_smsPreparing => 'Preparing SMS...';
+
+  @override
+  String get sos_smsOpened => 'SMS composer opened - review and send';
+
+  @override
+  String get sos_smsOpenFailed => 'Could not open the messaging app.';
+
+  @override
+  String get sos_smsError => 'Something went wrong while preparing the SMS.';
+
+  @override
+  String get sos_sendEmergencySms => 'Send emergency SMS';
+
+  @override
+  String get sos_reviewBeforeSending =>
+      'You will review the message before sending';
+
+  @override
+  String get settings_contactsLoading => 'Loading contacts...';
+
+  @override
+  String get settings_contactsLoadFailed => 'Could not load contacts';
+
+  @override
+  String get sos_tapOnceMore => 'TAP ONCE MORE';
+
+  @override
+  String get sos_doubleTapToActivate => 'DOUBLE TAP TO ACTIVATE';
+
+  @override
+  String get siren_card_title => 'Emergency siren';
+
+  @override
+  String get siren_card_subtitle => 'Attract attention nearby';
+
+  @override
+  String get sos_hero_status => 'EMERGENCY MODE ACTIVE';
+
+  @override
+  String get sos_hero_title => 'Emergency mode active';
+
+  @override
+  String get sos_hero_description => 'Emergency assistance is available below.';
+
+  @override
+  String get sos_help_eyebrow => 'NEED IMMEDIATE HELP?';
+
+  @override
+  String get sos_call_emergency_services => 'Call emergency services';
+
+  @override
+  String get sos_offline => 'OFFLINE';
+
+  @override
+  String get siren_warning_title => 'Protect your hearing';
+
+  @override
+  String get siren_warning_description =>
+      'Hold the device away from your ears when the siren is active.';
+
+  @override
+  String get contacts_load_failed => 'Could not load contacts.';
+
+  @override
+  String get contacts_duplicate_phone => 'This phone number is already saved.';
+
+  @override
+  String get contacts_remove_title => 'Remove contact?';
+
+  @override
+  String contacts_remove_message(String name) {
+    return 'Are you sure you want to remove $name from your trusted contacts?';
+  }
+
+  @override
+  String get contacts_remove_confirm => 'Remove contact';
+
+  @override
+  String get contacts_cancel => 'Cancel';
+
+  @override
+  String get contacts_remove_failed => 'Could not remove contact.';
+
+  @override
+  String get contacts_removed_successfully => 'Contact removed successfully.';
+
+  @override
+  String get contacts_save_failed => 'Could not save contacts.';
+
+  @override
+  String get contacts_empty => 'No contacts added yet.';
+
+  @override
+  String get contacts_add_trusted => 'Add trusted contact';
+
+  @override
+  String get contacts_edit_title => 'Edit contact';
+
+  @override
+  String get contacts_add_title => 'Add trusted contact';
+
+  @override
+  String get contacts_update_description => 'Update your contact information';
+
+  @override
+  String get contacts_add_description =>
+      'Add someone you trust to your emergency circle';
+
+  @override
+  String get contacts_full_name => 'Full name';
+
+  @override
+  String get contacts_enter_full_name => 'Enter full name';
+
+  @override
+  String get contacts_name_required => 'Please enter a name';
+
+  @override
+  String get contacts_phone_number => 'Phone number';
+
+  @override
+  String get contacts_enter_phone => 'Enter 9-digit number';
+
+  @override
+  String get contacts_phone_required => 'Please enter a phone number';
+
+  @override
+  String get contacts_phone_invalid => 'Enter 9 digits starting with 5, 6 or 7';
+
+  @override
+  String get contacts_save_changes => 'Save changes';
+
+  @override
+  String get contacts_save_contact => 'Save contact';
+
+  @override
+  String get contacts_stored_device => 'STORED ON THIS DEVICE';
+
+  @override
+  String get contacts_trusted_circle => 'Your trusted circle';
+
+  @override
+  String get contacts_sos_description =>
+      'These people receive your SOS message and available location.';
+
+  @override
+  String get contacts_private_storage => 'Private and locally stored';
+
   String get quiz_topLevelReached => 'You reached the top level!';
 
   @override
@@ -1092,26 +1285,4 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quiz_disclaimer =>
       'This quiz is for learning and does not replace professional first-aid training or emergency services.';
 
-  @override
-  String get contacts_saved => 'Contact saved';
-
-  @override
-  String get contacts_nameRequired => 'Name is required';
-
-  @override
-  String get contacts_phoneInvalid => 'Phone number is not valid';
-
-  @override
-  String get contacts_duplicate => 'This phone number is already saved';
-
-  @override
-  String get contacts_saveFailed =>
-      'Could not save the contact. Please try again.';
-
-  @override
-  String get contacts_removeFailed =>
-      'Could not remove the contact. Please try again.';
-
-  @override
-  String get contacts_loadError => 'Could not load your contacts.';
 }
