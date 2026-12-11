@@ -462,5 +462,7 @@
   "contacts_loadError": "Could not load your contacts.",
   "contacts_removeTitle": "Remove contact?",
   "contacts_removeAction": "Remove",
-  "contacts_saved_successfully": "Contact saved"
+  "contacts_saved_successfully": "Contact saved",
+    "privacy_locationAllowed": "Location access is allowed.",
+  "privacy_allowLocation": "Allow location"
 }

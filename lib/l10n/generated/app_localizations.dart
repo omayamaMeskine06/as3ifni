@@ -2539,6 +2539,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact saved'**
   String get contacts_saved_successfully;
+
+  /// No description provided for @privacy_locationAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Location access is allowed.'**
+  String get privacy_locationAllowed;
+
+  /// No description provided for @privacy_allowLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location'**
+  String get privacy_allowLocation;
 }
 
 class _AppLocalizationsDelegate

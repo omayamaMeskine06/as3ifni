@@ -1339,4 +1339,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get contacts_saved_successfully => 'تم حفظ جهة الاتصال';
+
+  @override
+  String get privacy_locationAllowed => 'الوصول إلى الموقع مسموح.';
+
+  @override
+  String get privacy_allowLocation => 'السماح بالوصول إلى الموقع';
 }

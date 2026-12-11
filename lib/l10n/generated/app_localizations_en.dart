@@ -1345,4 +1345,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contacts_saved_successfully => 'Contact saved';
+
+  @override
+  String get privacy_locationAllowed => 'Location access is allowed.';
+
+  @override
+  String get privacy_allowLocation => 'Allow location';
 }
