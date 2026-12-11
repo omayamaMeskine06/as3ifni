@@ -8,6 +8,9 @@ import '../../../../core/widgets/app_top_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:as3ifni/features/quizzes/logic/quiz_home_cubit.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import 'package:as3ifni/core/theme/app_theme.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
+import 'package:as3ifni/core/theme/feature_palette.dart';
 class QuizLandingScreen extends StatefulWidget {
   const QuizLandingScreen({super.key});
 
@@ -316,23 +319,41 @@ class _CategoryCard extends StatelessWidget {
   @override
     Widget build(BuildContext context) {
       final l10n = AppLocalizations.of(context)!;
+    final isDark = context.isDark;
+
+    final accent = switch (category.title) {
+      'General First Aid' || 'Fire Safety' =>
+        FeaturePalette.firstAidAccent,
+      'Emergency Situations' || 'Public Safety' =>
+        FeaturePalette.emergencyAccent,
+      'Burns & Injuries' => FeaturePalette.quizAccent,
+      'CPR & Choking' => FeaturePalette.contactsAccent,
+      _ => Theme.of(context).colorScheme.primary,
+    };
+
+    final background = isDark
+        ? Color.alphaBlend(
+            accent.withValues(alpha: 0.12),
+            context.card,
+          )
+        : category.color;
     return GestureDetector(
         onTap: onTap,
         child: Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-                color: category.color,
+                color: background,
                 borderRadius: BorderRadius.circular(20),
             ),
             child:Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                Icon(category.icon ,color:QuizzColors.navy ,size:22),
+                Icon(category.icon ,color:accent ,size:22),
                 const SizedBox(height: 10),
                  Text(
                     _localizedCategory(l10n),
                     style: TextStyle(
-                    color: QuizzColors.navy,
+                    color: context.text,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     ),
@@ -340,7 +361,7 @@ class _CategoryCard extends StatelessWidget {
                 const SizedBox(height: 5),
                 Text(
                     l10n.quiz_questionsCount(questionCount),
-                    style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontSize: 10),
+                    style: TextStyle(color:context.muted, fontSize: 10),
                 ),
                 const Spacer(),
                 Row(
@@ -348,13 +369,13 @@ class _CategoryCard extends StatelessWidget {
                     Text(
                         l10n.quiz_start,
                         style: TextStyle(
-                        color: QuizzColors.navy,
+                        color: accent,
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         ),
                     ),
                     SizedBox(width: 4),
-                    Icon(Icons.arrow_forward, size: 14, color: QuizzColors.navy),
+                    Icon(Icons.arrow_forward, size: 14, color: accent),
                     ],
               ),
 
