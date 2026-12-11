@@ -215,6 +215,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firstAid_tryShorterSearch => 'Try a shorter search term.';
 
   @override
+  String get firstAid_callSheetTitle => 'Who do you want to call?';
+
+  @override
+  String get firstAid_callEmergencyServices => 'Emergency services';
+
+  @override
+  String get firstAid_callNoContacts =>
+      'You haven\'t added any trusted contacts yet.';
+
+  @override
+  String get firstAid_callAddContacts => 'Add trusted contacts';
+
+  @override
+  String get firstAid_callLoadError => 'Could not load your contacts.';
+
+  @override
+  String get firstAid_callError => 'Could not open the phone dialer';
+
+  @override
   String get aid_bleeding => 'Bleeding';
 
   @override

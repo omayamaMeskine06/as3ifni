@@ -213,6 +213,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get firstAid_tryShorterSearch => 'جرّب عبارة بحث أقصر.';
 
   @override
+  String get firstAid_callSheetTitle => 'بمن تريد الاتصال؟';
+
+  @override
+  String get firstAid_callEmergencyServices => 'خدمات الطوارئ';
+
+  @override
+  String get firstAid_callNoContacts => 'لم تضف أي جهة اتصال موثوقة بعد.';
+
+  @override
+  String get firstAid_callAddContacts => 'أضف جهات اتصال موثوقة';
+
+  @override
+  String get firstAid_callLoadError => 'تعذّر تحميل جهات الاتصال.';
+
+  @override
+  String get firstAid_callError => 'تعذّر فتح تطبيق الاتصال';
+
+  @override
   String get aid_bleeding => 'النزيف';
 
   @override

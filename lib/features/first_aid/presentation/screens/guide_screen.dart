@@ -8,6 +8,7 @@ import '../../logic/guide_cubit.dart';
 import '../widgets/first_aid_colors.dart';
 import '../widgets/first_aid_top_bar.dart';
 import '../widgets/guide_image.dart';
+import '../widgets/call_help_sheet.dart';
 
 /// Creates the Cubit, listens for "finished", then shows the view.
 class GuideScreen extends StatelessWidget {
@@ -87,7 +88,7 @@ class _GuideView extends StatelessWidget {
                           else
                             const SizedBox(),
                           ElevatedButton.icon(
-                            onPressed: () {}, // url_launcher: next step
+                            onPressed: () => showCallHelpSheet(context),
                             icon: const Icon(Icons.call, size: 16),
                             label: Text(t.firstAid_callHelp),
                             style: ElevatedButton.styleFrom(
