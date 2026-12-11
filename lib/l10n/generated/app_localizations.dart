@@ -2077,6 +2077,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This quiz is for learning and does not replace professional first-aid training or emergency services.'**
   String get quiz_disclaimer;
+
+  /// No description provided for @contacts_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact saved'**
+  String get contacts_saved;
+
+  /// No description provided for @contacts_nameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get contacts_nameRequired;
+
+  /// No description provided for @contacts_phoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number is not valid'**
+  String get contacts_phoneInvalid;
+
+  /// No description provided for @contacts_duplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone number is already saved'**
+  String get contacts_duplicate;
+
+  /// No description provided for @contacts_saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the contact. Please try again.'**
+  String get contacts_saveFailed;
+
+  /// No description provided for @contacts_removeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove the contact. Please try again.'**
+  String get contacts_removeFailed;
+
+  /// No description provided for @contacts_loadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your contacts.'**
+  String get contacts_loadError;
 }
 
 class _AppLocalizationsDelegate

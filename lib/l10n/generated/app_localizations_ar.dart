@@ -1086,4 +1086,25 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get quiz_disclaimer =>
       'هذا الاختبار للتعلم ولا يغني عن التدريب المهني على الإسعافات الأولية أو خدمات الطوارئ.';
+
+  @override
+  String get contacts_saved => 'تم حفظ جهة الاتصال';
+
+  @override
+  String get contacts_nameRequired => 'الاسم مطلوب';
+
+  @override
+  String get contacts_phoneInvalid => 'رقم الهاتف غير صالح';
+
+  @override
+  String get contacts_duplicate => 'رقم الهاتف هذا محفوظ مسبقاً';
+
+  @override
+  String get contacts_saveFailed => 'تعذّر حفظ جهة الاتصال. حاول مرة أخرى.';
+
+  @override
+  String get contacts_removeFailed => 'تعذّر حذف جهة الاتصال. حاول مرة أخرى.';
+
+  @override
+  String get contacts_loadError => 'تعذّر تحميل جهات الاتصال.';
 }

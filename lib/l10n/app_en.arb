@@ -358,6 +358,13 @@
   }
 },
 "quiz_backToQuizzes": "Back to quizzes",
-"quiz_disclaimer": "This quiz is for learning and does not replace professional first-aid training or emergency services."
+"quiz_disclaimer": "This quiz is for learning and does not replace professional first-aid training or emergency services.",
+  "contacts_saved": "Contact saved",
+  "contacts_nameRequired": "Name is required",
+  "contacts_phoneInvalid": "Phone number is not valid",
+  "contacts_duplicate": "This phone number is already saved",
+  "contacts_saveFailed": "Could not save the contact. Please try again.",
+  "contacts_removeFailed": "Could not remove the contact. Please try again.",
+  "contacts_loadError": "Could not load your contacts."
 
 }

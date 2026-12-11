@@ -1091,4 +1091,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get quiz_disclaimer =>
       'This quiz is for learning and does not replace professional first-aid training or emergency services.';
+
+  @override
+  String get contacts_saved => 'Contact saved';
+
+  @override
+  String get contacts_nameRequired => 'Name is required';
+
+  @override
+  String get contacts_phoneInvalid => 'Phone number is not valid';
+
+  @override
+  String get contacts_duplicate => 'This phone number is already saved';
+
+  @override
+  String get contacts_saveFailed =>
+      'Could not save the contact. Please try again.';
+
+  @override
+  String get contacts_removeFailed =>
+      'Could not remove the contact. Please try again.';
+
+  @override
+  String get contacts_loadError => 'Could not load your contacts.';
 }
