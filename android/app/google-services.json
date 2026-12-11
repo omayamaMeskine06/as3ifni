@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "647657700664",
+    "project_id": "as3ifni-e10f3",
+    "storage_bucket": "as3ifni-e10f3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:647657700664:android:afd7b8fb0649db51b155cd",
+        "android_client_info": {
+          "package_name": "com.as3ifni.as3ifni"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA11t6jmzvDy4Zo0SD93LApQU3_9dxaJrE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
