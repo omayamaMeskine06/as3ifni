@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'package:as3ifni/core/theme/app_palette.dart';
+
 class SirenVolumeCard extends StatelessWidget {
   final double volume;
   final ValueChanged<double> onVolumeChanged;
@@ -18,14 +20,14 @@ class SirenVolumeCard extends StatelessWidget {
       height: 40,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFFEEF0F6),
+          color: context.border,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
+            color: context.text.withValues(alpha: 0.03),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -33,10 +35,10 @@ class SirenVolumeCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.volume_up_outlined,
             size: 18,
-            color: Color(0xFF1B1F3B),
+            color: context.text,
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -50,7 +52,7 @@ class SirenVolumeCard extends StatelessWidget {
                   overlayRadius: 10,
                 ),
                 activeTrackColor: const Color(0xFFE5384B),
-                inactiveTrackColor: const Color(0xFFE6E8F0),
+                inactiveTrackColor: context.border,
                 thumbColor: const Color(0xFFE5384B),
                 overlayColor: const Color(0x33E5384B),
               ),
@@ -68,7 +70,7 @@ class SirenVolumeCard extends StatelessWidget {
             style: GoogleFonts.plusJakartaSans(
               fontSize: 8,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF1B1F3B),
+              color: context.text,
             ),
           ),
         ],

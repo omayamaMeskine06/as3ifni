@@ -1,6 +1,8 @@
 
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:as3ifni/l10n/generated/app_localizations.dart';
 
 class SOSButton extends StatefulWidget {
   final bool hasFirstTap;
@@ -26,7 +28,6 @@ class _SOSButtonState extends State<SOSButton>
   void initState() {
     super.initState();
 
-    // Continuously rotate the dashed circle.
     _rotationController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 8),
@@ -49,6 +50,11 @@ class _SOSButtonState extends State<SOSButton>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final backgroundColor = Theme.of(context).scaffoldBackgroundColor;
+
     return SizedBox(
       height: 330,
       child: Center(
@@ -98,6 +104,37 @@ class _SOSButtonState extends State<SOSButton>
                   ],
                 ),
               ),
+
+              // Metallic outer ring — dark mode only
+              if (isDark)
+                Container(
+                  width: 208,
+                  height: 208,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color(0xFFB8B0B5),
+                        Color(0xFF77737D),
+                        Color(0xFFD0C4C8),
+                        Color(0xFF77737D),
+                      ],
+                      stops: [0.0, 0.35, 0.65, 1.0],
+                    ),
+                  ),
+                  child: Center(
+                    child: Container(
+                      width: 198,
+                      height: 198,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: backgroundColor,
+                      ),
+                    ),
+                  ),
+                ),
 
               // Rotating dashed circular outline
               AnimatedBuilder(
@@ -210,8 +247,9 @@ class _SOSButtonState extends State<SOSButton>
                               const SizedBox(height: 10),
                               Text(
                                 widget.hasFirstTap
-                                    ? 'TAP ONCE MORE'
-                                    : 'DOUBLE TAP TO ACTIVATE',
+                                    ? l10n.sos_tapOnceMore
+                                    : l10n.sos_doubleTapToActivate,
+                                textAlign: TextAlign.center,
                                 style: const TextStyle(
                                   fontSize: 8,
                                   fontWeight: FontWeight.w700,

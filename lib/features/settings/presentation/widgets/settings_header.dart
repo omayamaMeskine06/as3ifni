@@ -1,53 +1,46 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:as3ifni/core/theme/app_palette.dart';
+import 'package:as3ifni/core/theme/app_theme.dart';
+import 'package:as3ifni/l10n/generated/app_localizations.dart';
 
 class SettingsHeader extends StatelessWidget {
   const SettingsHeader({super.key});
 
-  static const Color _teal = Color(0xFF1A9A8F);
-
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    final navy = isDark
-        ? const Color(0xFFF3F4F6)
-        : const Color(0xFF1B1F3B);
-
-    final grey = isDark
-        ? const Color(0xFF9CA3AF)
-        : const Color(0xFF6B7089);
+    final l10n = AppLocalizations.of(context)!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'YOUR EXPERIENCE',
+          l10n.settings_eyebrow,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 8.5,
             fontWeight: FontWeight.w700,
             letterSpacing: 1.2,
-            color: _teal,
+            color: AppTheme.secondaryTeal,
           ),
         ),
         const SizedBox(height: 6),
         Text(
-          'Settings',
+          l10n.nav_settings,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 28,
             fontWeight: FontWeight.w500,
-            color: navy,
+            color: context.text,
           ),
         ),
         const SizedBox(height: 8),
         Text(
-          'Manage language, appearance, emergency data and offline access.',
+          l10n.settings_description,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 11.5,
             fontWeight: FontWeight.w400,
             height: 1.45,
-            color: grey,
+            color: context.muted,
           ),
         ),
       ],

@@ -1,5 +1,8 @@
 
 import 'package:flutter/material.dart';
+import 'package:as3ifni/l10n/generated/app_localizations.dart';
+
+import '../theme/app_palette.dart';
 
 class BottomNavBar extends StatelessWidget {
   final int currentIndex;
@@ -12,8 +15,6 @@ class BottomNavBar extends StatelessWidget {
   });
 
   static const Color _activeColor = Color(0xFFE53945);
-  static const Color _inactiveColor = Color(0xFF8A93A2);
-  static const Color _borderColor = Color(0xFFE8EBF1);
 
   static const List<IconData> _icons = [
     Icons.home_outlined,
@@ -22,21 +23,23 @@ class BottomNavBar extends StatelessWidget {
     Icons.settings_outlined,
   ];
 
-  static const List<String> _labels = [
-    'Home',
-    'First Aid',
-    'News',
-    'Settings',
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    final labels = [
+     l10n.nav_home,
+    l10n.nav_firstAid,
+    l10n.nav_news,
+    l10n.nav_settings,
+    ];
+
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: context.card,
         border: Border(
           top: BorderSide(
-            color: _borderColor,
+            color: context.border,
             width: 1,
           ),
         ),
@@ -60,7 +63,7 @@ class BottomNavBar extends StatelessWidget {
                     child: Container(
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? const Color(0xFFFFF5F6)
+                            ? _activeColor.withValues(alpha: 0.08)
                             : Colors.transparent,
                         borderRadius: BorderRadius.circular(14),
                       ),
@@ -72,17 +75,17 @@ class BottomNavBar extends StatelessWidget {
                             size: 21,
                             color: isSelected
                                 ? _activeColor
-                                : _inactiveColor,
+                                : context.muted,
                           ),
                           const SizedBox(height: 5),
                           Text(
-                            _labels[index],
+                            labels[index],
                             style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
                               color: isSelected
                                   ? _activeColor
-                                  : _inactiveColor,
+                                  : context.muted,
                             ),
                           ),
                         ],
