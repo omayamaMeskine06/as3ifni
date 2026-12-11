@@ -500,6 +500,42 @@ abstract class AppLocalizations {
   /// **'Try a shorter search term.'**
   String get firstAid_tryShorterSearch;
 
+  /// No description provided for @firstAid_callSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who do you want to call?'**
+  String get firstAid_callSheetTitle;
+
+  /// No description provided for @firstAid_callEmergencyServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency services'**
+  String get firstAid_callEmergencyServices;
+
+  /// No description provided for @firstAid_callNoContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t added any trusted contacts yet.'**
+  String get firstAid_callNoContacts;
+
+  /// No description provided for @firstAid_callAddContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Add trusted contacts'**
+  String get firstAid_callAddContacts;
+
+  /// No description provided for @firstAid_callLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your contacts.'**
+  String get firstAid_callLoadError;
+
+  /// No description provided for @firstAid_callError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the phone dialer'**
+  String get firstAid_callError;
+
   /// No description provided for @aid_bleeding.
   ///
   /// In en, this message translates to:
