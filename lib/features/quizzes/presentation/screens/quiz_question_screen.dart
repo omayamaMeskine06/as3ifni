@@ -15,6 +15,9 @@ class QuizQuestionScreen extends StatelessWidget{
    
     @override
     Widget build(BuildContext context) {
+        //get the current app theme
+        final theme = Theme.of(context);
+        final colors = theme.colorScheme;
         final cubit = context.read<QuizCubit>();
         final state =context.watch<QuizCubit>().state;
         final question = state.current;
@@ -25,7 +28,7 @@ class QuizQuestionScreen extends StatelessWidget{
         final l10n = AppLocalizations.of(context)!;
 
         return Scaffold(
-        backgroundColor: QuizzColors.bg,
+        backgroundColor: theme.scaffoldBackgroundColor,
         body: SafeArea(
             child: Padding(
             padding: const EdgeInsets.all(20),
@@ -41,14 +44,14 @@ class QuizQuestionScreen extends StatelessWidget{
                                     if (onClose != null)
                                     GestureDetector(
                                         onTap: onClose,
-                                        child: const Padding(
+                                        child: Padding(
                                         padding: EdgeInsets.only(right: 8),
-                                        child: Icon(Icons.close, size: 20, color: QuizzColors.navy),
+                                        child: Icon(Icons.close, size: 20,color: colors.onSurface),
                                         ),
                                     ),
                                     Text(
                                     l10n.quiz_questionCount(number, total),
-                                    style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                                    style: TextStyle(color: colors.onSurfaceVariant, fontSize: 12),
                                     ),
                                 ],
                                 ),
@@ -59,8 +62,8 @@ class QuizQuestionScreen extends StatelessWidget{
                                     'advanced' => l10n.quiz_advanced,
                                     _ => question.difficulty,
                                     },
-                            style: const TextStyle(
-                                color: QuizzColors.teal,
+                            style: TextStyle(
+                                color: colors.secondary,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
                             ),
@@ -73,8 +76,8 @@ class QuizQuestionScreen extends StatelessWidget{
                         child: LinearProgressIndicator(
                             value:number/total,
                             minHeight: 8,
-                            backgroundColor: QuizzColors.grayish,
-                            color: QuizzColors.teal,
+                            backgroundColor: colors.surfaceContainerHighest,
+                            color: colors.secondary,
                         ), 
                     ),
                     SizedBox(height: 20),
@@ -110,8 +113,8 @@ class QuizQuestionScreen extends StatelessWidget{
                         SizedBox(height: 6),
                         Text(
                             _categoryLabel(question.category, l10n).toUpperCase(),
-                            style: const TextStyle(
-                                color: QuizzColors.teal,
+                            style: TextStyle(
+                                color: colors.secondary,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w800,
                             ),
@@ -120,8 +123,8 @@ class QuizQuestionScreen extends StatelessWidget{
 
                         Text(
                             question.question,
-                            style: const TextStyle(
-                            color: QuizzColors.navy,
+                            style:  TextStyle(
+                            color: colors.onSurface,
                             fontSize: 20,
                             fontWeight: FontWeight.w600,
                             ),
@@ -253,6 +256,8 @@ class   _Options extends StatelessWidget{
     });
     @override
     Widget build(BuildContext context){
+        
+        final colors = Theme.of(context).colorScheme;
         const green = Color(0xFF2E9E6B);
 
         final Color accent = switch (result) {
@@ -266,7 +271,7 @@ class   _Options extends StatelessWidget{
         onTap:onTap,
         child: Container(
             decoration: BoxDecoration(         
-            color: Colors.white,
+            color: colors.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: accent, width: 2),        ),
             padding :EdgeInsets.all(10),
@@ -282,9 +287,9 @@ class   _Options extends StatelessWidget{
                         ),
                         child:switch (result) {
                         OptionResult.correct =>
-                        const Icon(Icons.check, color: Colors.white, size: 20),
+                           Icon(Icons.check, color: colors.surface, size: 20),
                         OptionResult.wrong =>
-                        const Icon(Icons.close, color: Colors.white, size: 20),
+                           Icon(Icons.close, color: colors.surface, size: 20),
                         OptionResult.none => Text(
                             letter,
                             style: TextStyle(
@@ -297,8 +302,8 @@ class   _Options extends StatelessWidget{
                     Expanded(
                         child:Text(
                             content,
-                            style:const TextStyle(
-                            color:QuizzColors.navy,
+                            style: TextStyle(
+                            color: colors.onSurface,
                             fontSize:13,
                             fontWeight:FontWeight.w500,),
                         ),

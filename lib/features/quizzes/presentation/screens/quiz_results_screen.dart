@@ -25,10 +25,12 @@ class QuizResultsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final ratio = total == 0 ? 0.0 : score / total;
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      backgroundColor: QuizzColors.bg,
+      backgroundColor: theme.scaffoldBackgroundColor,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -56,7 +58,7 @@ class QuizResultsScreen extends StatelessWidget {
                Text(
                 l10n.quiz_resultsTitle,
                 style: TextStyle(
-                  color: QuizzColors.navy,
+                  color: colors.onSurface,
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                 ),
@@ -68,7 +70,7 @@ class QuizResultsScreen extends StatelessWidget {
                 l10n.quiz_resultsDescription,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.grey.shade600,
+                  color: colors.onSurfaceVariant,
                   fontSize: 15,
                 ),
               ),
@@ -80,7 +82,7 @@ class QuizResultsScreen extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: colors.surface,
                   borderRadius: BorderRadius.circular(24),
                 ),
                 child: Column(
@@ -96,8 +98,8 @@ class QuizResultsScreen extends StatelessWidget {
                               value: ratio,
                               strokeWidth: 12,
                               strokeCap: StrokeCap.round,
-                              backgroundColor: QuizzColors.grayish,
-                              color: QuizzColors.teal,
+                              backgroundColor: colors.surfaceContainerHighest,
+                              color: colors.secondary,
                             ),
                           ),
                           Column(
@@ -105,8 +107,8 @@ class QuizResultsScreen extends StatelessWidget {
                             children: [
                               Text(
                                 '$score/$total',
-                                style: const TextStyle(
-                                  color: QuizzColors.navy,
+                                style:  TextStyle(
+                                  color:colors.onSurfaceVariant,
                                   fontSize: 32,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -114,7 +116,7 @@ class QuizResultsScreen extends StatelessWidget {
                               Text(
                                 l10n.quiz_correctLabel,
                                 style: TextStyle(
-                                  color: Colors.grey.shade500,
+                                  color: colors.onSurfaceVariant,
                                   fontSize: 12,
                                   letterSpacing: 1.5,
                                 ),
@@ -130,8 +132,8 @@ class QuizResultsScreen extends StatelessWidget {
                     Text(
                       _message(l10n, ratio),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: QuizzColors.navy,
+                      style:  TextStyle(
+                        color: colors.onSurfaceVariant,
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                       ),
@@ -142,7 +144,7 @@ class QuizResultsScreen extends StatelessWidget {
                     Text(
                       l10n.quiz_scoreLabel((ratio * 100).round()),
                       style: TextStyle(
-                        color: Colors.grey.shade600,
+                        color: colors.onSurfaceVariant,
                         fontSize: 15,
                       ),
                     ),
@@ -184,9 +186,9 @@ class QuizResultsScreen extends StatelessWidget {
                 child: OutlinedButton(
                   onPressed: onBack,
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: QuizzColors.navy,
+                    foregroundColor: colors.onSurface,
                     side: BorderSide(
-                      color: QuizzColors.navy.withValues(alpha: 0.15),
+                      color: colors.onSurface.withValues(alpha: 0.15),
                     ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -208,7 +210,7 @@ class QuizResultsScreen extends StatelessWidget {
                 l10n.quiz_disclaimer,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.grey.shade600,
+                  color: colors.onSurfaceVariant,
                   fontSize: 11,
                 ),
               ),
