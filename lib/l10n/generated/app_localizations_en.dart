@@ -169,7 +169,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firstAid_eyebrow => 'ACT WITH CONFIDENCE';
 
   @override
-  String get firstAid_title => 'First aid, made clear.';
+  String get firstAid_title => 'First Aid';
 
   @override
   String get firstAid_description =>
@@ -1025,4 +1025,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sos_retryLocation => 'Retry';
+
+  @override
+  String get firstAid_heroTag => 'ACT WITH CONFIDENCE';
+
+  @override
+  String get firstAid_heroTitle => 'First aid, made clear.';
+
+  @override
+  String get firstAid_heroSubtitle =>
+      'Visual steps for the moments that matter.';
+
+  @override
+  String get firstAid_searchHint => 'Search a guide or symptom';
+
+  @override
+  String get firstAid_chipAll => 'All';
+
+  @override
+  String get firstAid_chipUrgent => 'Urgent';
+
+  @override
+  String get firstAid_chipInjury => 'Injury';
+
+  @override
+  String get firstAid_chipBasics => 'Basics';
+
+  @override
+  String get firstAid_noGuide => 'No guide found';
+
+  @override
+  String get firstAid_offline => 'Offline';
+
+  @override
+  String firstAid_guideTitle(String name) {
+    return '$name guide';
+  }
+
+  @override
+  String firstAid_guideCompleted(String name) {
+    return '$name guide completed';
+  }
+
+  @override
+  String get firstAid_highPriority => 'HIGH PRIORITY';
+
+  @override
+  String get firstAid_callHelp => 'Call help';
+
+  @override
+  String firstAid_stepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get firstAid_doThisNow => 'DO THIS NOW';
+
+  @override
+  String firstAid_important(String note) {
+    return 'Important: $note';
+  }
+
+  @override
+  String firstAid_whatNotToDo(String text) {
+    return 'What not to do: $text';
+  }
+
+  @override
+  String get firstAid_previous => 'Previous';
+
+  @override
+  String get firstAid_next => 'Next';
+
+  @override
+  String get firstAid_finish => 'Finish guide';
+
+  @override
+  String get firstAid_disclaimer =>
+      'This guide supports, not replaces, professional emergency care.';
 }

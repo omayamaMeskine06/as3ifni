@@ -1,8 +1,12 @@
+import 'package:as3ifni/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/models/first_aid_guide.dart';
 import 'first_aid_colors.dart';
 import 'guide_image.dart';
+import '../../data/first_aid_translations_ar.dart';
+
+
 
 class TopicCard extends StatelessWidget {
   final FirstAidGuide guide;
@@ -18,6 +22,8 @@ class TopicCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+    final text = guide.textFor(Localizations.localeOf(context).languageCode);
     return Material(
       color: guide.color.withValues(alpha: 0.12),
       borderRadius: BorderRadius.circular(24),
@@ -58,7 +64,7 @@ class TopicCard extends StatelessWidget {
                   ),
                 ),
               ),
-              Text(guide.title,
+              Text(text.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -66,16 +72,16 @@ class TopicCard extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                       color: FirstAidColors.textDark)),
               const SizedBox(height: 2),
-              Text(guide.description,
+              Text(text.description,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                       fontSize: 11, color: FirstAidColors.textGrey)),
               const SizedBox(height: 6),
-              const Row(
+              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Offline',
+                  Text(t.firstAid_offline,
                       style: TextStyle(
                           fontSize: 11, color: FirstAidColors.teal)),
                   Icon(Icons.arrow_forward,

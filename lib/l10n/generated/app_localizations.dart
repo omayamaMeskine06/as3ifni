@@ -413,7 +413,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstAid_title.
   ///
   /// In en, this message translates to:
-  /// **'First aid, made clear.'**
+  /// **'First Aid'**
   String get firstAid_title;
 
   /// No description provided for @firstAid_description.
@@ -1963,6 +1963,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get sos_retryLocation;
+
+  /// No description provided for @firstAid_heroTag.
+  ///
+  /// In en, this message translates to:
+  /// **'ACT WITH CONFIDENCE'**
+  String get firstAid_heroTag;
+
+  /// No description provided for @firstAid_heroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First aid, made clear.'**
+  String get firstAid_heroTitle;
+
+  /// No description provided for @firstAid_heroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Visual steps for the moments that matter.'**
+  String get firstAid_heroSubtitle;
+
+  /// No description provided for @firstAid_searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a guide or symptom'**
+  String get firstAid_searchHint;
+
+  /// No description provided for @firstAid_chipAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get firstAid_chipAll;
+
+  /// No description provided for @firstAid_chipUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get firstAid_chipUrgent;
+
+  /// No description provided for @firstAid_chipInjury.
+  ///
+  /// In en, this message translates to:
+  /// **'Injury'**
+  String get firstAid_chipInjury;
+
+  /// No description provided for @firstAid_chipBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'Basics'**
+  String get firstAid_chipBasics;
+
+  /// No description provided for @firstAid_noGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'No guide found'**
+  String get firstAid_noGuide;
+
+  /// No description provided for @firstAid_offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get firstAid_offline;
+
+  /// No description provided for @firstAid_guideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} guide'**
+  String firstAid_guideTitle(String name);
+
+  /// No description provided for @firstAid_guideCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} guide completed'**
+  String firstAid_guideCompleted(String name);
+
+  /// No description provided for @firstAid_highPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'HIGH PRIORITY'**
+  String get firstAid_highPriority;
+
+  /// No description provided for @firstAid_callHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Call help'**
+  String get firstAid_callHelp;
+
+  /// No description provided for @firstAid_stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String firstAid_stepOf(int current, int total);
+
+  /// No description provided for @firstAid_doThisNow.
+  ///
+  /// In en, this message translates to:
+  /// **'DO THIS NOW'**
+  String get firstAid_doThisNow;
+
+  /// No description provided for @firstAid_important.
+  ///
+  /// In en, this message translates to:
+  /// **'Important: {note}'**
+  String firstAid_important(String note);
+
+  /// No description provided for @firstAid_whatNotToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'What not to do: {text}'**
+  String firstAid_whatNotToDo(String text);
+
+  /// No description provided for @firstAid_previous.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get firstAid_previous;
+
+  /// No description provided for @firstAid_next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get firstAid_next;
+
+  /// No description provided for @firstAid_finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish guide'**
+  String get firstAid_finish;
+
+  /// No description provided for @firstAid_disclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This guide supports, not replaces, professional emergency care.'**
+  String get firstAid_disclaimer;
 }
 
 class _AppLocalizationsDelegate

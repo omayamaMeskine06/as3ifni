@@ -2,6 +2,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../data/first_aid_data.dart';
 import '../data/first_aid_db.dart';
 import '../data/models/first_aid_guide.dart';
+import '../data/first_aid_translations_ar.dart';
+
+
 
 /// Everything the First Aid list screen needs to draw itself.
 class FirstAidState {
@@ -48,11 +51,13 @@ class FirstAidCubit extends Cubit<FirstAidState> {
   void selectCategory(GuideCategory? category) =>
       _apply(state.query, category);
 
-  bool _matchesSearch(FirstAidGuide g, String query) {
+   bool _matchesSearch(FirstAidGuide g, String query) {
     final q = query.trim().toLowerCase();
     if (q.isEmpty) return true;
+    final ar = guideTextsAr[g.id];
     return g.title.toLowerCase().contains(q) ||
-        g.description.toLowerCase().contains(q);
+        g.description.toLowerCase().contains(q) ||
+        (ar != null && (ar.title.contains(q) || ar.description.contains(q)));
   }
 
   bool _matchesCategory(FirstAidGuide g, GuideCategory? category) =>
