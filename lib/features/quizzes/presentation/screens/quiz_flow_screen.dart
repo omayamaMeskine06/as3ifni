@@ -6,6 +6,8 @@ import 'package:as3ifni/features/quizzes/logic/quiz_state.dart';
 import 'quiz_question_screen.dart';
 import 'quiz_results_screen.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import 'package:as3ifni/core/widgets/confirmation_dialog.dart';
+import 'package:as3ifni/core/models/return_result.dart';
 
 class QuizFlowScreen extends StatelessWidget{
         final String category;
@@ -32,24 +34,26 @@ class _QuizFlowView extends StatelessWidget{
   
     Future<void> _confirmExit(BuildContext context) async {
       final l10n = AppLocalizations.of(context)!;
-        final leave = await showDialog<bool>(
+      bool shouldLeave = false;
+         await showDialog(
             context: context,
-            builder: (ctx) => AlertDialog(
-            title: Text(l10n.quiz_leaveTitle),
-            content: Text(l10n.quiz_leaveDescription),
-            actions: [
-                TextButton(
-                onPressed: () => Navigator.of(ctx).pop(false),
-                child: Text(l10n.quiz_keepGoingButton),
-                ),
-                TextButton(
-                onPressed: () => Navigator.of(ctx).pop(true),
-                child: Text(l10n.quiz_leaveButton),
-                ),
-            ],
+            builder: (ctx) => MyConfirmationDialog(
+            dialogType: 'confirm',
+            title: l10n.quiz_leaveTitle,
+            message: l10n.quiz_leaveDescription,
+            confirmLabel: l10n.quiz_leaveButton,
+            cancelLabel: l10n.quiz_keepGoingButton,
+            onConfirm: () async {
+              shouldLeave = true;
+              return ReturnResult(
+                state: true,
+                message: 'Leaving quiz',
+              );
+            },
+           
             ),
         );
-        if (leave == true && context.mounted) {
+        if (shouldLeave && context.mounted) {
             Navigator.of(context).pop();
         }
         }
