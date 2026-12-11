@@ -1964,6 +1964,7 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get sos_retryLocation;
 
+
   /// No description provided for @privacy_permissionsLater.
   ///
   /// In en, this message translates to:
@@ -2317,6 +2318,121 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Private and locally stored'**
   String get contacts_private_storage;
+
+  /// No description provided for @quiz_topLevelReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached the top level!'**
+  String get quiz_topLevelReached;
+
+  /// No description provided for @quiz_keepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going to reach {next}!'**
+  String quiz_keepGoing(String next);
+
+  /// No description provided for @quiz_leaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave quiz?'**
+  String get quiz_leaveTitle;
+
+  /// No description provided for @quiz_leaveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress in this quiz will be lost.'**
+  String get quiz_leaveDescription;
+
+  /// No description provided for @quiz_keepGoingButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get quiz_keepGoingButton;
+
+  /// No description provided for @quiz_leaveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get quiz_leaveButton;
+
+  /// No description provided for @quiz_noQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions for this quiz yet. Coming soon!'**
+  String get quiz_noQuestions;
+
+  /// No description provided for @quiz_correctFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Wohooo, Correct! Well done.'**
+  String get quiz_correctFeedback;
+
+  /// No description provided for @quiz_incorrectFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite!your answer is WRONG :/ The correct answer is: {answer}'**
+  String quiz_incorrectFeedback(String answer);
+
+  /// No description provided for @quiz_nextQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question ->'**
+  String get quiz_nextQuestion;
+
+  /// No description provided for @quiz_greatJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Great job!'**
+  String get quiz_greatJob;
+
+  /// No description provided for @quiz_goodEffort.
+  ///
+  /// In en, this message translates to:
+  /// **'Good effort!'**
+  String get quiz_goodEffort;
+
+  /// No description provided for @quiz_keepLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep learning, you\'ll get there!'**
+  String get quiz_keepLearning;
+
+  /// No description provided for @quiz_resultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz Completed!'**
+  String get quiz_resultsTitle;
+
+  /// No description provided for @quiz_resultsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You did your best. Here is your result!'**
+  String get quiz_resultsDescription;
+
+  /// No description provided for @quiz_correctLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'CORRECT'**
+  String get quiz_correctLabel;
+
+  /// No description provided for @quiz_scoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}% score'**
+  String quiz_scoreLabel(int score);
+
+  /// No description provided for @quiz_backToQuizzes.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to quizzes'**
+  String get quiz_backToQuizzes;
+
+  /// No description provided for @quiz_disclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This quiz is for learning and does not replace professional first-aid training or emergency services.'**
+  String get quiz_disclaimer;
+
 }
 
 class _AppLocalizationsDelegate

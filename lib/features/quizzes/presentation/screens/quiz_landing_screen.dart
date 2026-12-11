@@ -5,7 +5,9 @@ import '../../data/models/quiz_category.dart';
 import '../../data/mastery_levels.dart';
 import 'quiz_flow_screen.dart';
 import '../../../../core/widgets/app_top_bar.dart';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:as3ifni/features/quizzes/logic/quiz_home_cubit.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 class QuizLandingScreen extends StatefulWidget {
   const QuizLandingScreen({super.key});
 
@@ -17,10 +19,17 @@ class QuizLandingScreen extends StatefulWidget {
 class _QuizLandingScreenState extends State<QuizLandingScreen> {
     String selectedDifficulty='Beginner';
     int numbertoShow=5;
-    
+    final QuizHomeCubit _home = QuizHomeCubit();
+
+  @override
+  void dispose() {
+    _home.close();
+    super.dispose();
+  }
 
     @override
 Widget build(BuildContext context) {
+  final l10n = AppLocalizations.of(context)!;
   return SafeArea(
     child: Scaffold(
       backgroundColor: QuizzColors.bg,
@@ -37,7 +46,7 @@ Widget build(BuildContext context) {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'LEARN BY DOING',
+                l10n.quiz_eyebrow,
                 style: TextStyle(
                   color: QuizzColors.teal,
                   fontSize: 11,
@@ -46,7 +55,7 @@ Widget build(BuildContext context) {
               ),
               SizedBox(height: 6),
               Text(
-                'Train your emergency instincts',
+                l10n.quiz_title,
                 style: TextStyle(
                   color: QuizzColors.navy,
                   fontSize: 26,
@@ -54,14 +63,17 @@ Widget build(BuildContext context) {
               ),
               SizedBox(height: 6),
               Text(
-                'Short quizzes, clear explanations, and progress you can see.',
+                l10n.quiz_description,
                 style: TextStyle(
                   color: Colors.grey.shade600,
                   fontSize: 13,
                 ),
               ),
               SizedBox(height: 18),
-              const _ProgressCard(percent: 0.68),
+              BlocBuilder<QuizHomeCubit,double>(
+                bloc:_home,
+                builder:(context,percent)=> _ProgressCard(percent:percent),
+              ),
               SizedBox(height: 18),
               _Difficulty(
                 selected: selectedDifficulty,
@@ -109,7 +121,8 @@ Widget build(BuildContext context) {
                             number: numbertoShow,
                           ),
                         ),
-                      );
+                      ).then((_)=> _home.load()); //runs when the quiz screen closes
+                      //after returning from a quiz, reload the mastery value
                     },
                   ),
                 ),
@@ -131,6 +144,7 @@ class _ProgressCard extends StatelessWidget{
 const _ProgressCard({required this.percent});
     @override
     Widget build(BuildContext context){
+       final l10n = AppLocalizations.of(context)!;
         final next = nextLevelName(percent);
         return Container(
             padding:const EdgeInsets.all(20),
@@ -162,7 +176,7 @@ const _ProgressCard({required this.percent});
                                 color: Colors.white,
                                 fontSize:21,
                                 fontWeight: FontWeight.w800,),),
-                                Text('mastery',
+                                Text(	l10n.quiz_mastery,
                                 style: TextStyle(
                                 color: Colors.grey,
                                 fontWeight: FontWeight.w500,
@@ -179,7 +193,7 @@ const _ProgressCard({required this.percent});
                          crossAxisAlignment: CrossAxisAlignment.start,
                          children: [
                             Text(
-                            'YOUR PROGRESS',
+                            l10n.quiz_yourProgress,
                             style: TextStyle(color: QuizzColors.teal, fontSize: 10),
                             ),
                             SizedBox(height: 5),
@@ -193,10 +207,14 @@ const _ProgressCard({required this.percent});
                             ),
                             SizedBox(height: 5),
                             Text(
-                            next == null? 'You reached the top level!'
-                                :'Keep going to reach $next!',
-                            style: TextStyle(color: Colors.white70, fontSize: 11),
-                            ),
+                                next == null
+                                    ? l10n.quiz_topLevelReached
+                                    : l10n.quiz_keepGoing(next),
+                                style: const TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 11,
+                                ),
+                              ),
                         ],
                     ),),
                    
@@ -213,7 +231,13 @@ class _Difficulty extends StatelessWidget {
     const _Difficulty({required this.selected,required this.onChanged});
     @override
     Widget build(BuildContext context){
-        const levels= ['Beginner','Intermediate','Advanced'];
+      final l10n = AppLocalizations.of(context)!;
+        const levels = ['Beginner', 'Intermediate', 'Advanced'];
+        final labels = {
+          'Beginner': l10n.quiz_beginner,
+          'Intermediate': l10n.quiz_intermediate,
+          'Advanced': l10n.quiz_advanced,
+        };
         return Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
@@ -237,7 +261,7 @@ class _Difficulty extends StatelessWidget {
                                         borderRadius:BorderRadius.circular(11),
                                     ),
                                     child:Text(
-                                        level,
+                                        labels[level]!,
                                     style: TextStyle(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w800,  
@@ -258,8 +282,27 @@ class _CategoryCard extends StatelessWidget {
   final VoidCallback onTap;
   const _CategoryCard({required this.category, required this.onTap});
   
+  String _localizedCategory(AppLocalizations l10n) {
+    switch (category.title.toLowerCase()) {
+      case 'general first aid':
+        return l10n.quiz_generalFirstAid;
+      case 'emergency situations':
+        return l10n.quiz_emergencySituations;
+      case 'burns & injuries':
+        return l10n.quiz_burnsInjuries;
+      case 'cpr & choking':
+        return l10n.quiz_cprChoking;
+      case 'fire safety':
+        return l10n.quiz_fireSafety;
+      case 'public safety':
+        return l10n.quiz_publicSafety;
+      default:
+        return category.title;
+    }
+  }
   @override
     Widget build(BuildContext context) {
+      final l10n = AppLocalizations.of(context)!;
     return GestureDetector(
         onTap: onTap,
         child: Container(
@@ -274,7 +317,7 @@ class _CategoryCard extends StatelessWidget {
                 Icon(category.icon ,color:QuizzColors.navy ,size:22),
                 const Spacer(),
                  Text(
-                    category.title,
+                    _localizedCategory(l10n),
                     style: const TextStyle(
                     color: QuizzColors.navy,
                     fontSize: 13,
@@ -283,14 +326,14 @@ class _CategoryCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                    '5 questions',
+                    l10n.quiz_questionsCount(5),
                     style: TextStyle(color: Colors.grey.shade600, fontSize: 10),
                 ),
                 const SizedBox(height: 8),
-                const Row(
+                Row(
                     children: [
                     Text(
-                        'Start',
+                        l10n.quiz_start,
                         style: TextStyle(
                         color: QuizzColors.navy,
                         fontSize: 12,

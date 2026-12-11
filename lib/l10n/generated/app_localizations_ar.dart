@@ -1023,6 +1023,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sos_retryLocation => 'إعادة المحاولة';
 
   @override
+
   String get privacy_permissionsLater => 'سيتوفر الربط بأذونات الجهاز لاحقاً.';
 
   @override
@@ -1217,4 +1218,68 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get contacts_private_storage => 'خاصة ومحفوظة محليًا';
+
+  String get quiz_topLevelReached => 'لقد وصلت إلى أعلى مستوى!';
+
+  @override
+  String quiz_keepGoing(String next) {
+    return 'واصل التقدم للوصول إلى $next!';
+  }
+
+  @override
+  String get quiz_leaveTitle => 'مغادرة الاختبار؟';
+
+  @override
+  String get quiz_leaveDescription => 'سيتم فقدان تقدمك في هذا الاختبار.';
+
+  @override
+  String get quiz_keepGoingButton => 'متابعة';
+
+  @override
+  String get quiz_leaveButton => 'مغادرة';
+
+  @override
+  String get quiz_noQuestions => 'لا توجد أسئلة لهذا الاختبار حاليًا. قريبًا!';
+
+  @override
+  String get quiz_correctFeedback => 'إجابة صحيحة! أحسنت.';
+
+  @override
+  String quiz_incorrectFeedback(String answer) {
+    return 'ليس تمامًا!إجابتك خاطئة /:الإجابة الصحيحة هي: $answer';
+  }
+
+  @override
+  String get quiz_nextQuestion => '<- السؤال التالي';
+
+  @override
+  String get quiz_greatJob => 'عمل رائع!';
+
+  @override
+  String get quiz_goodEffort => 'أحسنت المحاولة!';
+
+  @override
+  String get quiz_keepLearning => 'واصل التعلم، ستصل إلى هدفك!';
+
+  @override
+  String get quiz_resultsTitle => 'اكتمل الاختبار!';
+
+  @override
+  String get quiz_resultsDescription => 'لقد بذلت قصارى جهدك. إليك نتيجتك!';
+
+  @override
+  String get quiz_correctLabel => 'إجابات صحيحة';
+
+  @override
+  String quiz_scoreLabel(int score) {
+    return 'النتيجة $score٪';
+  }
+
+  @override
+  String get quiz_backToQuizzes => 'العودة إلى الاختبارات';
+
+  @override
+  String get quiz_disclaimer =>
+      'هذا الاختبار للتعلم ولا يغني عن التدريب المهني على الإسعافات الأولية أو خدمات الطوارئ.';
+
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:as3ifni/features/quizzes/data/quiz_data.dart';
 import 'quiz_state.dart';
+import 'package:as3ifni/features/quizzes/data/quiz_results_db.dart';
 
 class QuizCubit extends Cubit<QuizState>{
     final String category;
@@ -34,9 +35,19 @@ class QuizCubit extends Cubit<QuizState>{
         ));
     }
     
-    void next() {
+    Future<void> next() async  {
         if (!state.submitted) return;
         if (state.index == state.questions.length - 1) {
+            try{
+                await QuizResultsDB.instance.insertRecord({
+                    'category': category,
+                    'difficulty': level,
+                    'score': state.score,
+                    'total': state.questions.length,
+                    'taken_at': DateTime.now().toIso8601String(),
+                });
+            }catch (_) {
+            }
         emit(state.copyWith(finished: true));
         } else {
         emit(QuizState(

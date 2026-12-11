@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import '../widgets/quiz_colors.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
 class QuizResultsScreen extends StatelessWidget {
   final int score;
@@ -16,17 +17,16 @@ class QuizResultsScreen extends StatelessWidget {
     required this.onBack,
   });
 
-  String get _message {
-    final ratio = total == 0 ? 0.0 : score / total;
-    if (ratio >= 0.8) return 'Great job!';
-    if (ratio >= 0.5) return 'Good effort!';
-    return "Keep learning, you'll get there!";
-  }
+ String _message(AppLocalizations l10n, double ratio) {
+  if (ratio >= 0.8) return l10n.quiz_greatJob;
+  if (ratio >= 0.5) return l10n.quiz_goodEffort;
+  return l10n.quiz_keepLearning;
+}
 
   @override
   Widget build(BuildContext context) {
     final ratio = total == 0 ? 0.0 : score / total;
-
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: QuizzColors.bg,
       body: SafeArea(
@@ -53,8 +53,8 @@ class QuizResultsScreen extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              const Text(
-                'Quiz Completed!',
+               Text(
+                l10n.quiz_resultsTitle,
                 style: TextStyle(
                   color: QuizzColors.navy,
                   fontSize: 28,
@@ -65,7 +65,7 @@ class QuizResultsScreen extends StatelessWidget {
               const SizedBox(height: 8),
 
               Text(
-                'You did your best. Here is your result!',
+                l10n.quiz_resultsDescription,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.grey.shade600,
@@ -112,7 +112,7 @@ class QuizResultsScreen extends StatelessWidget {
                                 ),
                               ),
                               Text(
-                                'CORRECT',
+                                l10n.quiz_correctLabel,
                                 style: TextStyle(
                                   color: Colors.grey.shade500,
                                   fontSize: 12,
@@ -128,7 +128,7 @@ class QuizResultsScreen extends StatelessWidget {
                     const SizedBox(height: 24),
 
                     Text(
-                      _message,
+                      _message(l10n, ratio),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         color: QuizzColors.navy,
@@ -140,7 +140,7 @@ class QuizResultsScreen extends StatelessWidget {
                     const SizedBox(height: 8),
 
                     Text(
-                      '${(ratio * 100).round()}% score',
+                      l10n.quiz_scoreLabel((ratio * 100).round()),
                       style: TextStyle(
                         color: Colors.grey.shade600,
                         fontSize: 15,
@@ -166,8 +166,8 @@ class QuizResultsScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                     ),
                   ),
-                  child: const Text(
-                    'Try again',
+                  child: Text(
+                    l10n.quiz_retry,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -192,8 +192,8 @@ class QuizResultsScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                     ),
                   ),
-                  child: const Text(
-                    'Back to quizzes',
+                  child:  Text(
+                    l10n.quiz_backToQuizzes,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -205,8 +205,7 @@ class QuizResultsScreen extends StatelessWidget {
               const SizedBox(height: 16),
 
               Text(
-                'This quiz is for learning and does not replace '
-                'professional first-aid training or emergency services.',
+                l10n.quiz_disclaimer,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.grey.shade600,
