@@ -29,10 +29,14 @@ class _QuizLandingScreenState extends State<QuizLandingScreen> {
 
     @override
 Widget build(BuildContext context) {
+  //the current app theme(retrieve from material app)
+  final theme = Theme.of(context);
+  //Get the colors defined by the current theme
+  final colors = theme.colorScheme;
   final l10n = AppLocalizations.of(context)!;
   return SafeArea(
     child: Scaffold(
-      backgroundColor: QuizzColors.bg,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
 
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(64),
@@ -48,7 +52,7 @@ Widget build(BuildContext context) {
               Text(
                 l10n.quiz_eyebrow,
                 style: TextStyle(
-                  color: QuizzColors.teal,
+                  color: colors.secondary,// Get the teal color from home theme
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                 ),
@@ -57,7 +61,7 @@ Widget build(BuildContext context) {
               Text(
                 l10n.quiz_title,
                 style: TextStyle(
-                  color: QuizzColors.navy,
+                  color: colors.onSurface,// Use the text color from the current app theme
                   fontSize: 26,
                 ),
               ),
@@ -65,7 +69,7 @@ Widget build(BuildContext context) {
               Text(
                 l10n.quiz_description,
                 style: TextStyle(
-                  color: Colors.grey.shade600,
+                  color: colors.onSurfaceVariant,
                   fontSize: 13,
                 ),
               ),
@@ -145,7 +149,7 @@ const _ProgressCard({required this.percent});
     @override
     Widget build(BuildContext context){
        final l10n = AppLocalizations.of(context)!;
-        final next = nextLevelName(percent);
+      final next = nextLevelName(percent);
         return Container(
             padding:const EdgeInsets.all(20),
             decoration:BoxDecoration(
@@ -178,7 +182,7 @@ const _ProgressCard({required this.percent});
                                 fontWeight: FontWeight.w800,),),
                                 Text(	l10n.quiz_mastery,
                                 style: TextStyle(
-                                color: Colors.grey,
+                                color: Colors.white70,
                                 fontWeight: FontWeight.w500,
                                 fontSize:7,),),
                                 ],),
@@ -200,7 +204,7 @@ const _ProgressCard({required this.percent});
                             Text(
                             levelName(percent),
                             style: TextStyle(
-                                color: Colors.white,
+                                color: QuizzColors.teal,
                                 fontSize: 17,
                                 fontWeight: FontWeight.w700,
                             ),
@@ -225,12 +229,15 @@ const _ProgressCard({required this.percent});
 }
 
 class _Difficulty extends StatelessWidget {
+  
+    
     final String selected;
     final ValueChanged<String> onChanged;//onchanged in the gestureD expects ValueChanged<String>
 
     const _Difficulty({required this.selected,required this.onChanged});
     @override
     Widget build(BuildContext context){
+      final colors = Theme.of(context).colorScheme;
       final l10n = AppLocalizations.of(context)!;
         const levels = ['Beginner', 'Intermediate', 'Advanced'];
         final labels = {
@@ -241,7 +248,7 @@ class _Difficulty extends StatelessWidget {
         return Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-                color: QuizzColors.grayish,
+                color: colors.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(14),
             ),
             child:Row(
@@ -257,7 +264,7 @@ class _Difficulty extends StatelessWidget {
                                     padding: const EdgeInsets.symmetric(vertical: 10),
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
-                                        color:level==selected?Colors.white:Colors.white.withValues(alpha: 0),
+                                        color:level==selected?colors.surface:Colors.white.withValues(alpha: 0),
                                         borderRadius:BorderRadius.circular(11),
                                     ),
                                     child:Text(
@@ -265,7 +272,7 @@ class _Difficulty extends StatelessWidget {
                                     style: TextStyle(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w800,  
-                                            color: level==selected?QuizzColors.teal:Colors.grey.shade600,
+                                            color: level==selected?colors.secondary:colors.onSurfaceVariant,
                                                 ),
                                  ),
                         
@@ -318,7 +325,7 @@ class _CategoryCard extends StatelessWidget {
                 const SizedBox(height: 10),
                  Text(
                     _localizedCategory(l10n),
-                    style: const TextStyle(
+                    style: TextStyle(
                     color: QuizzColors.navy,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -327,7 +334,7 @@ class _CategoryCard extends StatelessWidget {
                 const SizedBox(height: 5),
                 Text(
                     l10n.quiz_questionsCount(5),
-                    style: TextStyle(color: Colors.grey.shade600, fontSize: 10),
+                    style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontSize: 10),
                 ),
                 const Spacer(),
                 Row(
