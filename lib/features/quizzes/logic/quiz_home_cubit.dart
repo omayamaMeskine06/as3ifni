@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:as3ifni/features/quizzes/data/quiz_results_db.dart';
+import 'package:as3ifni/features/quizzes/data/quiz_data.dart';
 
 class QuizHomeCubit extends Cubit<double> {
   QuizHomeCubit() : super(0) {
@@ -18,4 +19,13 @@ class QuizHomeCubit extends Cubit<double> {
       emit(0);
     }
   }
+
+    int questionCount(String category, String difficulty, int limit) {
+        final available = quizQuestions.where((q) =>
+            q.category.toLowerCase() == category.toLowerCase() &&
+            q.difficulty.toLowerCase() == difficulty.toLowerCase()
+        ).length;
+
+        return available < limit ? available : limit;
+        }
 }

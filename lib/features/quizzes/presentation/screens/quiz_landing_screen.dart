@@ -128,6 +128,11 @@ Widget build(BuildContext context) {
                       ).then((_)=> _home.load()); //runs when the quiz screen closes
                       //after returning from a quiz, reload the mastery value
                     },
+                    questionCount: _home.questionCount(
+                        categories[i].title,
+                        selectedDifficulty,
+                        numbertoShow,
+                      ),
                   ),
                 ),
               ),
@@ -285,9 +290,10 @@ class _Difficulty extends StatelessWidget {
 
 }
 class _CategoryCard extends StatelessWidget {
+  final int questionCount;
   final QuizCategory category;
   final VoidCallback onTap;
-  const _CategoryCard({required this.category, required this.onTap});
+  const _CategoryCard({required this.category, required this.onTap,required this.questionCount});
   
   String _localizedCategory(AppLocalizations l10n) {
     switch (category.title.toLowerCase()) {
@@ -333,7 +339,7 @@ class _CategoryCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 5),
                 Text(
-                    l10n.quiz_questionsCount(5),
+                    l10n.quiz_questionsCount(questionCount),
                     style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontSize: 10),
                 ),
                 const Spacer(),
