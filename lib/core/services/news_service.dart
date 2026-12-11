@@ -4,10 +4,10 @@ import '../../features/news/data/news_db.dart';
 
 class NewsService{
     //temp flask backend address
-    static const String baseUrl = 'http://127.0.0.1:5000';
+    static const String baseUrl = 'https://as3ifni.onrender.com';
 
     //fetch news form flask
-    Future<List<dynamic>> fetchNews() async{
+    Future<List<dynamic>> getNews() async{
         final response = await http.get(
             Uri.parse('$baseUrl/news.get'),
         );
