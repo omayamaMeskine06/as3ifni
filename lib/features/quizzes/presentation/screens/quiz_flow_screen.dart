@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import '../../data/quiz_data.dart';
-import '../../data/models/quiz_question.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:as3ifni/features/quizzes/logic/quiz_cubit.dart';
+import 'package:as3ifni/features/quizzes/logic/quiz_state.dart';
 import '../widgets/quiz_colors.dart';
 import 'quiz_question_screen.dart';
 import 'quiz_results_screen.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
-class QuizFlowScreen extends StatefulWidget{
+class QuizFlowScreen extends StatelessWidget{
         final String category;
         final String level;
         final int number;
@@ -16,100 +18,83 @@ class QuizFlowScreen extends StatefulWidget{
         });
 
         @override
-        State<QuizFlowScreen> createState() => _QuizFlowScreenState();
-}
+        Widget build(BuildContext context) {
+          
+          return BlocProvider(
+            create: (_)=>  QuizCubit(category: category, level: level, count: number),
+            child: const _QuizFlowView(),
+          );
+}}
 
-class _QuizFlowScreenState extends State<QuizFlowScreen>{
-    late List<QuizQuestion> _picked;
-    int _index =0;
-    int _score = 0;
-    bool _finished = false;
-    void _start(){
-        final set = quizQuestions.where((q)=>
-        q.category.toLowerCase()==widget.category.toLowerCase()
-        && q.difficulty.toLowerCase()==widget.level.toLowerCase()
-        ).toList()..shuffle();
-        _picked=set.take(widget.number).toList();
-        _index=0;
-        _score = 0;
-        _finished = false;
+class _QuizFlowView extends StatelessWidget{
+    const _QuizFlowView();
 
-    }
-    void _onNext(bool isCorrect){
-        setState((){
-         if(isCorrect){_score++;}
-         if(_index == _picked.length - 1){_finished=true;}
-         else {_index++;}
-        });
-    }
-    @override 
-    initState(){
-        super.initState();
-        _start();
-        
-    }
-    Future<void> _confirmExit() async {
+  
+    Future<void> _confirmExit(BuildContext context) async {
+      final l10n = AppLocalizations.of(context)!;
         final leave = await showDialog<bool>(
             context: context,
             builder: (ctx) => AlertDialog(
-            title: const Text('Leave quiz?'),
-            content: const Text('Your progress in this quiz will be lost.'),
+            title: Text(l10n.quiz_leaveTitle),
+            content: Text(l10n.quiz_leaveDescription),
             actions: [
                 TextButton(
                 onPressed: () => Navigator.of(ctx).pop(false),
-                child: const Text('Keep going'),
+                child: Text(l10n.quiz_keepGoingButton),
                 ),
                 TextButton(
                 onPressed: () => Navigator.of(ctx).pop(true),
-                child: const Text('Leave'),
+                child: Text(l10n.quiz_leaveButton),
                 ),
             ],
             ),
         );
-        if (leave == true && mounted) {
+        if (leave == true && context.mounted) {
             Navigator.of(context).pop();
         }
         }
 
     @override
   Widget build(BuildContext context) {
-    final bool inQuiz = _picked.isNotEmpty && !_finished;
-    final Widget body;
-    if (_picked.isEmpty) {
-      body= const Scaffold(
-        backgroundColor: QuizzColors.bg,
-        body: Center(
-          child: Text(
-            'No questions for this quiz yet,coming soon :).',
-            style: TextStyle(color: QuizzColors.navy, fontSize: 16),
-          ),
-        ),
-      );
-    }
-    else if (_finished) {
-        body= QuizResultsScreen(
-            score: _score,
-            total: _picked.length,
-            onRestart: () => setState(_start),
-            onBack: () => Navigator.of(context).pop(),
-        );
-    }else{
+    final l10n = AppLocalizations.of(context)!;
+    return BlocBuilder<QuizCubit,QuizState>(
+      builder: (context,state){
+        final bool inQuiz = state.questions.isNotEmpty && !state.finished;
+        final Widget body;
+        if (state.questions.isEmpty) {
+          body= Scaffold(
+            backgroundColor: QuizzColors.bg,
+            body: Center(
+              child: Text(
+                l10n.quiz_noQuestions,
+                style: TextStyle(color: QuizzColors.navy, fontSize: 16),
+              ),
+            ),
+          );
+        }else if (state.finished) {
+          body= QuizResultsScreen(
+              score: state.score,
+              total: state.questions.length,
+              onRestart: () => context.read<QuizCubit>().start(),
+              onBack: () => Navigator.of(context).pop(),
+          );
+      }
+       
+   
+    else{
     body= QuizQuestionScreen(
-      key: ValueKey(_index),
-      question: _picked[_index],
-      number: _index + 1,
-      total: _picked.length,
-      onNext: _onNext,
-      onClose:_confirmExit,
+      onClose:()=>_confirmExit(context),
     );}
+
     return PopScope(
     canPop: !inQuiz,
     onPopInvokedWithResult: (didPop, result) {
-      if (!didPop) _confirmExit();
+      if (!didPop) _confirmExit(context);
     },
     child: body,
     );
     
-    
+     },
+    );
     }
 } 

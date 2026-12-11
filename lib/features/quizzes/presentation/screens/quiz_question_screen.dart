@@ -1,42 +1,29 @@
 import 'package:flutter/material.dart';
-import '../../data/models/quiz_question.dart';
 import '../widgets/quiz_colors.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:as3ifni/features/quizzes/logic/quiz_cubit.dart';
+import 'package:as3ifni/features/quizzes/data/models/quiz_question.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
 
-class QuizQuestionScreen extends StatefulWidget{
-    final QuizQuestion question;
-    final int number;
-    final int total;
-    final void Function(bool isCorrect) onNext;
+class QuizQuestionScreen extends StatelessWidget{
+  
     final VoidCallback? onClose;
 
     
-    const QuizQuestionScreen({super.key,
-    required this.question,
-    required this.number,
-    required this.total,
-    required this.onNext,
-    this.onClose,
-  });
-  @override
-  State<QuizQuestionScreen> createState()=>_QuizQuestionScreenState();
-  
-  }
-  class _QuizQuestionScreenState extends State<QuizQuestionScreen>{
-    int? selectIndex;
-    bool submitted = false;
-    OptionResult _resultFor(int i) {
-        if (!submitted) return OptionResult.none;
-        if (i == widget.question.correctIndex) return OptionResult.correct;
-        if (i == selectIndex) return OptionResult.wrong;
-        return OptionResult.none;
-    }
+    const QuizQuestionScreen({super.key,this.onClose });
    
     @override
     Widget build(BuildContext context) {
-        final question = widget.question;
-        final number = widget.number;
-        final  total = widget.total;
+        final cubit = context.read<QuizCubit>();
+        final state =context.watch<QuizCubit>().state;
+        final question = state.current;
+        final number = state.index+1;
+        final total = state.questions.length;
+        final submitted=state.submitted;
+        final selectIndex=state.selected;
+        final l10n = AppLocalizations.of(context)!;
+
         return Scaffold(
         backgroundColor: QuizzColors.bg,
         body: SafeArea(
@@ -51,22 +38,27 @@ class QuizQuestionScreen extends StatefulWidget{
                             
                             Row(
                                 children: [
-                                    if (widget.onClose != null)
+                                    if (onClose != null)
                                     GestureDetector(
-                                        onTap: widget.onClose,
+                                        onTap: onClose,
                                         child: const Padding(
                                         padding: EdgeInsets.only(right: 8),
                                         child: Icon(Icons.close, size: 20, color: QuizzColors.navy),
                                         ),
                                     ),
                                     Text(
-                                    'Question $number of $total',
+                                    l10n.quiz_questionCount(number, total),
                                     style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
                                     ),
                                 ],
                                 ),
                             Text(
-                            question.difficulty,
+                            switch (question.difficulty.toLowerCase()) {
+                                    'beginner' => l10n.quiz_beginner,
+                                    'intermediate' => l10n.quiz_intermediate,
+                                    'advanced' => l10n.quiz_advanced,
+                                    _ => question.difficulty,
+                                    },
                             style: const TextStyle(
                                 color: QuizzColors.teal,
                                 fontSize: 12,
@@ -99,13 +91,13 @@ class QuizQuestionScreen extends StatefulWidget{
                             color: QuizzColors.mint,
                             borderRadius: BorderRadius.circular(20),
                         ),
-                        child: const Column(
+                        child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                             Icon(Icons.shield_outlined, color: QuizzColors.teal, size: 45),
                             SizedBox(height: 6),
                             Text(
-                                'Safety first',
+                                l10n.quiz_safetyFirst,
                                 style: TextStyle(
                                 color: Colors.red,
                                 fontSize: 14,
@@ -117,7 +109,7 @@ class QuizQuestionScreen extends StatefulWidget{
                         ),
                         SizedBox(height: 6),
                         Text(
-                            question.category.toUpperCase(),
+                            _categoryLabel(question.category, l10n).toUpperCase(),
                             style: const TextStyle(
                                 color: QuizzColors.teal,
                                 fontSize: 13,
@@ -142,11 +134,15 @@ class QuizQuestionScreen extends StatefulWidget{
                                 child:_Options(letter:'ABCD'[i],
                                 content:question.options[i],
                                 isSelected: selectIndex==i,
-                                result: _resultFor(i),
-                                onTap:submitted?null
-                                :(){setState((){selectIndex=i;});},),
+                                // How this tile should look: normal, green ✓ (correct), or coral ✗ (wrong).
+                                // _resultFor decides it from the question, the tile number, the user's pick, and whether Submit was pressed.
+                                result: _resultFor(question,i,selectIndex,submitted),
+                                // After Submit the tile is locked (null = tap does nothing).
+                                // Before Submit, tapping tells the Cubit "the user picked tile i", and the screen redraws.
+                                onTap:submitted?null:()=>cubit.select(i),
+                                //it was :(){setState((){selectIndex=i;});},),
 
-                            ),
+                            ),),
                             if (submitted)
                                 Container(
                                     width: double.infinity,
@@ -160,8 +156,8 @@ class QuizQuestionScreen extends StatefulWidget{
                                     ),
                                     child: Text(
                                     selectIndex == question.correctIndex
-                                        ? 'Correct! Well done.'
-                                        : 'Not quite, your answer is WRONG :(. Correct answer: ${question.options[question.correctIndex]}',
+                                        ? l10n.quiz_correctFeedback
+                                        : l10n.quiz_incorrectFeedback(question.options[question.correctIndex]),
                                     style: const TextStyle(
                                         color: QuizzColors.navy,
                                         fontWeight: FontWeight.w600,
@@ -179,11 +175,9 @@ class QuizQuestionScreen extends StatefulWidget{
                                         ? null
                                         : () {
                                             if (!submitted) {
-                                            setState(() {
-                                                submitted = true;
-                                            });
+                                            cubit.submit();
                                             } else {
-                                            widget.onNext(selectIndex == question.correctIndex);
+                                            cubit.next();
                                             }
                                         },
                                     style: ElevatedButton.styleFrom(
@@ -199,8 +193,8 @@ class QuizQuestionScreen extends StatefulWidget{
                                     ),
                                     child: Text(
                                     !submitted
-                                        ? 'Submit answer'
-                                        : (number == total ? 'See results' : 'Next question'),
+                                        ? l10n.quiz_submitAnswer
+                                        : (number == total ? 	l10n.quiz_viewResults : l10n.quiz_nextQuestion),
                                     style: const TextStyle(fontWeight: FontWeight.w700),
                                     ),
                                 ),
@@ -214,6 +208,35 @@ class QuizQuestionScreen extends StatefulWidget{
         );
     }
 }
+ OptionResult _resultFor(
+    QuizQuestion question,
+    int i,
+    int? selectIndex,
+    bool submitted,
+    ) {
+        if (!submitted) return OptionResult.none;
+        if (i == question.correctIndex) return OptionResult.correct;
+        if (i == selectIndex) return OptionResult.wrong;
+        return OptionResult.none;
+    }
+    String _categoryLabel(String category, AppLocalizations l10n) {
+        switch (category.toLowerCase()) {
+            case 'general first aid':
+            return l10n.quiz_generalFirstAid;
+            case 'emergency situations':
+            return l10n.quiz_emergencySituations;
+            case 'burns & injuries':
+            return l10n.quiz_burnsInjuries;
+            case 'cpr & choking':
+            return l10n.quiz_cprChoking;
+            case 'fire safety':
+            return l10n.quiz_fireSafety;
+            case 'public safety':
+            return l10n.quiz_publicSafety;
+            default:
+            return category;
+        }
+        }
 enum OptionResult { none, correct, wrong }
 class   _Options extends StatelessWidget{
     final String letter;
