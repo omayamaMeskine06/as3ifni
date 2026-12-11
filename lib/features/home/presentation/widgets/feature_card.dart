@@ -1,6 +1,6 @@
 import 'package:as3ifni/core/theme/app_palette.dart';
 import 'package:flutter/material.dart';
-import 'package:as3ifni/core/theme/app_palette.dart';
+
 
 class FeatureCard extends StatelessWidget {
   final Color backgroundColor;

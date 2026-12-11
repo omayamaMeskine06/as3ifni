@@ -7,9 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Bottom sheet opened by the "Call help" button of a guide.
-/// It shows the emergency numbers (teammate's widget) and the trusted
-/// contacts (teammate's ContactsCubit). Nothing is saved or changed here.
 Future<void> showCallHelpSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
@@ -19,8 +16,7 @@ Future<void> showCallHelpSheet(BuildContext context) {
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
-    // The cubit loads the contacts as soon as it is created,
-    // and is closed automatically when the sheet closes.
+    
     builder: (_) => BlocProvider(
       create: (_) => ContactsCubit(),
       child: const _CallHelpSheet(),
@@ -58,12 +54,12 @@ class _CallHelpSheet extends StatelessWidget {
                   color: context.text)),
           const SizedBox(height: 16),
 
-          // 1. Emergency services (teammate's widget, with its own call buttons)
+          // Omayma's cubit loads the emergency numbers from the API
           _SectionLabel(t.firstAid_callEmergencyServices),
           const EmergencyNumbersSection(),
           const SizedBox(height: 20),
 
-          // 2. Trusted contacts (teammate's cubit)
+          // Omayma's cubit
           _SectionLabel(t.home_trustedContacts),
           BlocBuilder<ContactsCubit, Map<String, dynamic>>(
             builder: (context, state) {
@@ -158,7 +154,6 @@ class _ContactRow extends StatelessWidget {
   const _ContactRow({required this.contact});
 
   Future<void> _dial(BuildContext context) async {
-    // Taken before the await, so no context is used after the sheet closes.
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final errorText = AppLocalizations.of(context)!.firstAid_callError;
