@@ -10,6 +10,7 @@ import 'features/news/presentation/screens/news_screen.dart';
 import 'features/settings/presentation/screens/language_screen.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'features/settings/logic/theme_cubit.dart';
 import 'features/settings/logic/locale_cubit.dart';
 import 'l10n/generated/app_localizations.dart';
@@ -29,12 +30,23 @@ import 'features/news/logic/news_cubit.dart';
 
 import 'features/settings/logic/settings_cubit.dart';
 
+
+import 'package:firebase_core/firebase_core.dart';
+
+import 'firebase_options.dart';
+import 'core/services/fcm_service.dart';
+
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await DBHelper.getDatabase();
- final themeCubit = await ThemeCubit.create();
- final localeCubit = await LocaleCubit.create();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  FcmService.init().catchError(
+    (_) {},
+  ); // never blocks or crashes the app offline
+  final themeCubit = await ThemeCubit.create();
+  final localeCubit = await LocaleCubit.create();
   await GuideAssets.ready;
   runApp(
     MultiBlocProvider(
@@ -48,9 +60,8 @@ Future<void> main() async {
 
       ],
       child: const MyApp(),
-    )
+    ),
   );
-
 }
 
 class MyApp extends StatelessWidget {
@@ -60,12 +71,13 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ThemeCubit, ThemeMode>(
       builder: (context, currentTheme) {
-      return BlocBuilder<LocaleCubit, Locale>(
-        builder: (context, currentLocale) {
+        return BlocBuilder<LocaleCubit, Locale>(
+          builder: (context, currentLocale) {
             return MaterialApp(
               title: 'As3ifni',
               debugShowCheckedModeBanner: false,
-
+              navigatorKey: FcmService.navigatorKey,
+              scaffoldMessengerKey: FcmService.messengerKey,
               theme: AppTheme.lightTheme,
               darkTheme: AppTheme.darkTheme,
               themeMode: currentTheme,
@@ -93,7 +105,7 @@ class MyApp extends StatelessWidget {
                 '/privacy-permissions': (context) =>
                     const PrivacyPermissionsScreen(),
                 '/about': (context) => const AboutScreen(),
-                '/quiz':(context)=> const QuizLandingScreen(),
+                '/quiz': (context) => const QuizLandingScreen(),
                 '/first-aid': (context) => const FirstAidScreen(),
               },
             );
