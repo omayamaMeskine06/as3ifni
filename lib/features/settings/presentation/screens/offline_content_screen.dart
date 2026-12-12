@@ -1,9 +1,10 @@
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:as3ifni/core/widgets/app_top_bar.dart';
 import 'package:as3ifni/core/theme/app_palette.dart';
+import 'package:as3ifni/features/first_aid/data/first_aid_data.dart';
+import 'package:as3ifni/features/first_aid/data/first_aid_translations_ar.dart';
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
 
 class OfflineContentScreen extends StatelessWidget {
@@ -18,84 +19,11 @@ class OfflineContentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
-    final guides = [
-      _GuideInfo(
-        title: l10n.aid_bleeding,
-        description: l10n.aid_bleedingDescription,
-        icon: Icons.water_drop_outlined,
-      ),
-      _GuideInfo(
-        title: l10n.aid_burns,
-        description: l10n.aid_burnsDescription,
-        icon: Icons.local_fire_department_outlined,
-      ),
-      _GuideInfo(
-        title: l10n.aid_choking,
-        description: l10n.aid_chokingDescription,
-        icon: Icons.air,
-      ),
-      _GuideInfo(
-        title: l10n.aid_fractures,
-        description: l10n.aid_fracturesDescription,
-        icon: Icons.personal_injury_outlined,
-      ),
-      _GuideInfo(
-        title: l10n.aid_fainting,
-        description: l10n.aid_faintingDescription,
-        icon: Icons.accessibility_new,
-      ),
-      _GuideInfo(
-        title: l10n.aid_heartAttack,
-        description: l10n.aid_heartAttackDescription,
-        icon: Icons.favorite_border,
-      ),
-      _GuideInfo(
-        title: l10n.aid_seizures,
-        description: l10n.aid_seizuresDescription,
-        icon: Icons.health_and_safety_outlined,
-      ),
-      _GuideInfo(
-        title: l10n.aid_wounds,
-        description: l10n.aid_woundsDescription,
-        icon: Icons.healing_outlined,
-      ),
-      _GuideInfo(
-        title: l10n.aid_poisoning,
-        description: l10n.aid_poisoningDescription,
-        icon: Icons.science_outlined,
-      ),
-      _GuideInfo(
-        title: l10n.aid_allergicReactions,
-        description: l10n.aid_allergicReactionsDescription,
-        icon: Icons.warning_amber_rounded,
-      ),
-      _GuideInfo(
-        title: l10n.aid_drowning,
-        description: l10n.aid_drowningDescription,
-        icon: Icons.pool_outlined,
-      ),
-      _GuideInfo(
-        title: l10n.aid_electricShock,
-        description: l10n.aid_electricShockDescription,
-        icon: Icons.electric_bolt_outlined,
-      ),
-      _GuideInfo(
-        title: l10n.aid_heatstroke,
-        description: l10n.aid_heatstrokeDescription,
-        icon: Icons.thermostat_outlined,
-      ),
-      _GuideInfo(
-        title: l10n.aid_hypothermia,
-        description: l10n.aid_hypothermiaDescription,
-        icon: Icons.ac_unit,
-      ),
-      _GuideInfo(
-        title: l10n.aid_cpr,
-        description: l10n.aid_cprDescription,
-        icon: Icons.favorite,
-      ),
-    ];
+    // The full list of guides available in the app: always in sync with
+    // the First Aid feature, because it is the same source.
+    final guides = firstAidGuides;
 
     return SafeArea(
       child: Scaffold(
@@ -116,7 +44,7 @@ class OfflineContentScreen extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 8,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 1.2,
+                        letterSpacing: isArabic ? 0 : 1.2,
                         color: _teal,
                       ),
                     ),
@@ -147,7 +75,6 @@ class OfflineContentScreen extends StatelessWidget {
 
                     // Storage summary card
                     _buildStorageCard(
-                      context: context,
                       l10n: l10n,
                       guideCount: guides.length,
                     ),
@@ -180,9 +107,16 @@ class OfflineContentScreen extends StatelessWidget {
 
                     const SizedBox(height: 10),
 
-                    // Guide cards (one card per guide)
+                    // One card per guide
                     for (final guide in guides) ...[
-                      _buildGuideCard(context, guide),
+                      _buildGuideCard(
+                        context,
+                        title: (isArabic ? guideTextsAr[guide.id]?.title : null) ??
+                            guide.title,
+                        description:
+                            (isArabic ? guideTextsAr[guide.id]?.description : null) ??
+                                guide.description,
+                      ),
                       const SizedBox(height: 8),
                     ],
                   ],
@@ -196,7 +130,6 @@ class OfflineContentScreen extends StatelessWidget {
   }
 
   Widget _buildStorageCard({
-    required BuildContext context,
     required AppLocalizations l10n,
     required int guideCount,
   }) {
@@ -267,8 +200,12 @@ class OfflineContentScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildGuideCard(BuildContext context, _GuideInfo guide) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+  Widget _buildGuideCard(
+    BuildContext context, {
+    required String title,
+    required String description,
+  }) {
+    final isDark = context.isDark;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 11),
@@ -290,13 +227,11 @@ class OfflineContentScreen extends StatelessWidget {
             width: 28,
             height: 28,
             decoration: BoxDecoration(
-              color: isDark
-                  ? const Color(0xFF193B38)
-                  : const Color(0xFFE3F4F1),
+              color: isDark ? const Color(0xFF193B38) : const Color(0xFFE3F4F1),
               borderRadius: BorderRadius.circular(9),
             ),
-            child: Icon(
-              guide.icon,
+            child: const Icon(
+              Icons.medical_services_outlined,
               size: 15,
               color: _teal,
             ),
@@ -309,7 +244,7 @@ class OfflineContentScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  guide.title,
+                  title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.plusJakartaSans(
@@ -322,7 +257,7 @@ class OfflineContentScreen extends StatelessWidget {
                 const SizedBox(height: 3),
 
                 Text(
-                  guide.description,
+                  description,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.plusJakartaSans(
@@ -337,39 +272,14 @@ class OfflineContentScreen extends StatelessWidget {
 
           const SizedBox(width: 8),
 
-          InkWell(
-            onTap: () {},
-            borderRadius: BorderRadius.circular(8),
-            child: Container(
-              width: 24,
-              height: 24,
-              decoration: BoxDecoration(
-                color: isDark
-                    ? const Color(0xFF30394B)
-                    : const Color(0xFFEEF0F6),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(
-                Icons.delete_outline,
-                color: context.muted,
-                size: 14,
-              ),
-            ),
+          // The guides are bundled in the app: available offline, not removable.
+          const Icon(
+            Icons.check_circle_outline,
+            color: _teal,
+            size: 16,
           ),
         ],
       ),
     );
   }
-}
-
-class _GuideInfo {
-  const _GuideInfo({
-    required this.title,
-    required this.description,
-    required this.icon,
-  });
-
-  final String title;
-  final String description;
-  final IconData icon;
 }

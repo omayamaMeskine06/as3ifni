@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
-import 'package:as3ifni/core/theme/app_palette.dart';
+
 import 'feature_card.dart';
 
 class FeatureGrid extends StatelessWidget {

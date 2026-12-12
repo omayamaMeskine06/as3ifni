@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:as3ifni/l10n/generated/app_localizations.dart';
@@ -13,6 +12,8 @@ import '../widgets/settings_row.dart';
 import '../widgets/settings_appearance_switch.dart';
 import '../widgets/settings_footer.dart';
 
+import 'package:as3ifni/features/settings/logic/settings_cubit.dart';
+
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -21,8 +22,6 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  
-
   int _trustedContactsCount = 0;
   bool _isLoadingContacts = true;
   bool _contactsLoadFailed = false;
@@ -35,7 +34,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _loadTrustedContactsCount() async {
     try {
-            final contacts = await context.read<ContactsCubit>().fetch();
+      final contacts = await context.read<ContactsCubit>().fetch();
 
       if (!mounted) return;
 
@@ -85,7 +84,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-
+    final offlineGuides = context.select<SettingsCubit, int>(
+      (cubit) => (cubit.state['data'] as Map)['offlineGuides'] as int,
+    );
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
 
@@ -93,10 +94,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         bottom: false,
         child: Column(
           children: [
-            AppTopBar(
-              title: l10n.nav_settings,
-              showBackButton: false,
-            ),
+            AppTopBar(title: l10n.nav_settings, showBackButton: false),
 
             Expanded(
               child: SingleChildScrollView(
@@ -114,7 +112,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         SettingsRow(
                           icon: Icons.translate,
                           title: l10n.settings_language,
-                          subtitle: l10n.language_english,
+                          subtitle:
+                              Localizations.localeOf(context).languageCode ==
+                                  'ar'
+                              ? l10n.language_arabic
+                              : l10n.language_english,
                           onTap: () {
                             Navigator.pushNamed(context, '/language');
                           },
@@ -122,7 +124,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         SettingsRow(
                           icon: Icons.wb_sunny_outlined,
                           title: l10n.settings_appearance,
-                          subtitle: l10n.settings_lightMode,
+                          subtitle:
+                              Theme.of(context).brightness == Brightness.dark
+                              ? l10n.settings_darkMode
+                              : l10n.settings_lightMode,
                           trailing: const SettingsAppearanceSwitch(),
                         ),
                       ],
@@ -142,12 +147,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         SettingsRow(
                           icon: Icons.download_outlined,
                           title: l10n.offline_title,
-                          subtitle: l10n.settings_downloadedGuides(15),
+                          subtitle: l10n.settings_downloadedGuides(
+                            offlineGuides,
+                          ),
                           onTap: () {
-                            Navigator.pushNamed(
-                              context,
-                              '/offline-content',
-                            );
+                            Navigator.pushNamed(context, '/offline-content');
                           },
                         ),
                       ],

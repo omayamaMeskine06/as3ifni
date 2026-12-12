@@ -452,5 +452,7 @@
   "contacts_loadError": "تعذّر تحميل جهات الاتصال.",
   "contacts_removeTitle": "إزالة جهة الاتصال؟",
   "contacts_removeAction": "إزالة",
-  "contacts_saved_successfully": "تم حفظ جهة الاتصال"
+  "contacts_saved_successfully": "تم حفظ جهة الاتصال",
+    "privacy_locationAllowed": "الوصول إلى الموقع مسموح.",
+  "privacy_allowLocation": "السماح بالوصول إلى الموقع"
 }
