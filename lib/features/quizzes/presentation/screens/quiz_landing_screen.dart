@@ -41,7 +41,7 @@ Widget build(BuildContext context) {
     child: Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
 
-      appBar: const PreferredSize(
+      appBar:  PreferredSize(
         preferredSize: Size.fromHeight(64),
         child: AppTopBar(title: l10n.home_quizzes),
       ),
