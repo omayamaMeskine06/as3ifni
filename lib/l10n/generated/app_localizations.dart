@@ -1082,6 +1082,30 @@ abstract class AppLocalizations {
   /// **'News & emergency alerts'**
   String get news_title;
 
+  /// No description provided for @news_latest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest News'**
+  String get news_latest;
+
+  /// No description provided for @news_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No news yet.'**
+  String get news_empty;
+
+  /// No description provided for @news_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the news.'**
+  String get news_error;
+
+  /// No description provided for @news_retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get news_retry;
+
   /// No description provided for @news_description.
   ///
   /// In en, this message translates to:

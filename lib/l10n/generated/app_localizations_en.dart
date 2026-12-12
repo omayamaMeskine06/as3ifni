@@ -532,6 +532,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get news_title => 'News & emergency alerts';
 
   @override
+  String get news_latest => 'Latest News';
+
+  @override
+  String get news_empty => 'No news yet.';
+
+  @override
+  String get news_error => 'Could not load the news.';
+
+  @override
+  String get news_retry => 'Try again';
+
+  @override
   String get news_description => 'Source and timestamp shown on every update.';
 
   @override

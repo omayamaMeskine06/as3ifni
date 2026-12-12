@@ -527,6 +527,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get news_title => 'الأخبار وتنبيهات الطوارئ';
 
   @override
+  String get news_latest => 'آخر الأخبار';
+
+  @override
+  String get news_empty => 'لا توجد أخبار حالياً.';
+
+  @override
+  String get news_error => 'تعذّر تحميل الأخبار.';
+
+  @override
+  String get news_retry => 'إعادة المحاولة';
+
+  @override
   String get news_description => 'يُعرض مصدر كل تحديث وتوقيته.';
 
   @override
