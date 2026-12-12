@@ -82,6 +82,10 @@ class _NewsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    // Current app language: 'en' or 'ar'.
+    final lang = Localizations.localeOf(context).languageCode;
+    final title = item.titleFor(lang);
+    final summary = item.summaryFor(lang);
     final meta = [item.source, _date(context)]
         .where((s) => s.isNotEmpty)
         .join(' • ');
@@ -112,17 +116,17 @@ class _NewsCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  item.title,
+                  title,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                     color: scheme.onSurface,
                   ),
                 ),
-                if (item.summary.isNotEmpty) ...[
+                if (summary.isNotEmpty) ...[
                   const SizedBox(height: 5),
                   Text(
-                    item.summary,
+                    summary,
                     style: TextStyle(
                       fontSize: 12,
                       color: scheme.onSurfaceVariant,

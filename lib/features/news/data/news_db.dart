@@ -8,11 +8,12 @@ class NewsDB extends DBBaseTable {
   String get tableName => 'news';
 
   static const sqlTable = '''
-    -- Yasmine owns this table: adjust the columns, then reinstall the app.
     CREATE TABLE IF NOT EXISTS news (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       title TEXT NOT NULL,
+      title_ar TEXT,
       summary TEXT,
+      summary_ar TEXT,
       source TEXT,
       published_at TEXT)
   ''';
