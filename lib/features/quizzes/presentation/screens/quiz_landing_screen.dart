@@ -43,7 +43,7 @@ Widget build(BuildContext context) {
 
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(64),
-        child: AppTopBar(title: 'Knowledge Quizez'),
+        child: AppTopBar(title: l10n.home_quizzes),
       ),
 
       body: SingleChildScrollView(
