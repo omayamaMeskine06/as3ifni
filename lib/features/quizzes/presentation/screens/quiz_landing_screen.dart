@@ -113,7 +113,7 @@ Widget build(BuildContext context) {
                     crossAxisCount: 2,
                     mainAxisSpacing: 12,
                     crossAxisSpacing: 12,
-                    mainAxisExtent: 160,
+                    mainAxisExtent: 148,
                   ),
                   shrinkWrap: true,
                   itemCount: categories.length,
